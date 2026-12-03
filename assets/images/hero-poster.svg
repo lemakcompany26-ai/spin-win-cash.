@@ -1,0 +1,41 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#030817"/>
+      <stop offset=".55" stop-color="#102d58"/>
+      <stop offset="1" stop-color="#030817"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#e8ae38" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#e8ae38" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x2="1" y2="1">
+      <stop stop-color="#fff0a3"/>
+      <stop offset=".5" stop-color="#d89a27"/>
+      <stop offset="1" stop-color="#81500c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="1190" cy="450" r="500" fill="url(#glow)"/>
+  <g transform="translate(1190 450)">
+    <circle r="290" fill="#07111f" stroke="url(#gold)" stroke-width="22"/>
+    <circle r="250" fill="#173b67" stroke="#fff0a3" stroke-width="5"/>
+    <g fill="#dca42f" stroke="#fff0a3" stroke-width="3">
+      <path d="M0 0 L0 -245 A245 245 0 0 1 173 -173 Z"/>
+      <path d="M0 0 L173 -173 A245 245 0 0 1 245 0 Z" fill="#143e73"/>
+      <path d="M0 0 L245 0 A245 245 0 0 1 173 173 Z"/>
+      <path d="M0 0 L173 173 A245 245 0 0 1 0 245 Z" fill="#143e73"/>
+      <path d="M0 0 L0 245 A245 245 0 0 1 -173 173 Z"/>
+      <path d="M0 0 L-173 173 A245 245 0 0 1 -245 0 Z" fill="#143e73"/>
+      <path d="M0 0 L-245 0 A245 245 0 0 1 -173 -173 Z"/>
+      <path d="M0 0 L-173 -173 A245 245 0 0 1 0 -245 Z" fill="#143e73"/>
+    </g>
+    <circle r="85" fill="url(#gold)" stroke="#fff0a3" stroke-width="8"/>
+    <circle r="43" fill="#07111f"/>
+    <path d="M0 -310 L-28 -270 L28 -270 Z" fill="#fff0a3"/>
+  </g>
+  <text x="105" y="355" fill="#ffffff" font-size="76" font-weight="900" font-family="Arial">SPIN &amp; WIN</text>
+  <text x="105" y="445" fill="#ffc857" font-size="82" font-weight="900" font-family="Arial">CASH</text>
+  <text x="110" y="510" fill="#d5e3f5" font-size="25" font-family="Arial">THE GAME STARTS HERE</text>
+</svg>
