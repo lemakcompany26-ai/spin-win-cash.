@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>My Account | Spin & Win Cash</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html">SPIN <span>&</span> WIN CASH</a>
+    <nav><a href="index.html">Home</a><a href="spin.html">Play</a><button class="nav-button" id="logoutButton">Sign Out</button></nav>
+  </header>
+
+  <main class="page-wrap">
+    <section class="section-heading">
+      <span class="eyebrow">PERSONAL DASHBOARD</span>
+      <h1>My Account</h1>
+      <p>Review your profile, recorded rewards and withdrawal requests.</p>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><span>Wallet balance</span><strong id="walletBalance">₦0.00</strong></article>
+      <article class="stat-card"><span>Confirmed rewards</span><strong id="totalRewards">₦0.00</strong></article>
+      <article class="stat-card"><span>Pending withdrawals</span><strong id="pendingWithdrawals">₦0.00</strong></article>
+    </section>
+
+    <section class="account-grid">
+      <article class="panel">
+        <h2>Profile information</h2>
+        <form id="profileForm">
+          <label>Full name<input name="fullName" id="fullName" required maxlength="100"></label>
+          <label>Email<input name="email" id="email" type="email" disabled></label>
+          <label>Phone / WhatsApp<input name="phone" id="phone" type="tel" maxlength="25"></label>
+          <button class="btn" type="submit">Save Profile</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <h2>Bank details</h2>
+        <p class="small-note">Only enter bank details through this secure account page. Your full account number should never be displayed publicly.</p>
+        <form id="bankForm">
+          <label>Bank name<input name="bankName" id="bankName" required maxlength="100"></label>
+          <label>Account name<input name="accountName" id="accountName" required maxlength="100"></label>
+          <label>Account number<input name="accountNumber" id="accountNumber" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></label>
+          <button class="btn" type="submit">Save Bank Details</button>
+        </form>
+      </article>
+    </section>
+
+    <section class="panel withdrawal-panel">
+      <h2>Request withdrawal</h2>
+      <p class="muted">Only confirmed, eligible balances can be requested. No payment is required to unlock a withdrawal.</p>
+      <form id="withdrawalForm" class="withdrawal-form">
+        <label>Amount (₦)<input type="number" name="amount" min="1" step="1" required placeholder="Enter amount"></label>
+        <button class="btn" type="submit">Submit Request</button>
+      </form>
+      <p class="form-message" id="accountMessage" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Withdrawal history</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Date</th><th>Amount</th><th>Status</th><th>Reference</th></tr></thead>
+          <tbody id="withdrawalRows"><tr><td colspan="4">Sign in to view your history.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><a href="terms.html">Terms & Conditions</a> · <a href="spin.html">Play</a></footer>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/account.js"></script>
+</body>
+</html>
