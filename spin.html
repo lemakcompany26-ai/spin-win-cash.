@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>Play | Spin & Win Cash</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html">SPIN <span>&</span> WIN CASH</a>
+    <nav><a href="index.html">Home</a><a href="account.html">My Account</a></nav>
+  </header>
+
+  <main class="page-wrap">
+    <section class="section-heading">
+      <span class="eyebrow">GAME CENTRE</span>
+      <h1>Spin & Win</h1>
+      <p>Check the published rules before participating. The server records and determines valid results.</p>
+    </section>
+
+    <section class="game-layout">
+      <article class="panel wheel-panel">
+        <h2>Prize wheel</h2>
+        <p class="muted">Available rewards and odds are controlled by the game rules.</p>
+        <div class="wheel-wrap">
+          <div class="wheel-pointer"></div>
+          <div class="wheel" id="prizeWheel" aria-label="Prize wheel">
+            <div class="wheel-labels">
+              <span>₦1,000</span><span>₦2,000</span><span>₦5,000</span>
+              <span>₦10,000</span><span>₦20,000</span><span>₦50,000</span>
+              <span>₦100,000</span><span>Try Again</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-full" id="spinButton">Spin Now</button>
+        <p class="form-message" id="spinMessage" aria-live="polite"></p>
+        <p class="small-note">The wheel animation is visual only. Your confirmed result comes from the server.</p>
+      </article>
+
+      <article class="panel quiz-panel">
+        <h2>Knowledge quiz</h2>
+        <div class="quiz-progress"><span id="questionProgress">Question 0 of 40</span><span id="scoreProgress">Score: 0</span></div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <div id="quizArea">
+          <p class="muted">Sign in to load an available quiz.</p>
+        </div>
+        <p class="form-message" id="quizMessage" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <section class="panel community-panel">
+      <div class="panel-heading">
+        <div><h2>Community chat</h2><p class="muted">Messages are subject to moderation.</p></div>
+        <span class="live-indicator">Community</span>
+      </div>
+      <div class="chat-messages" id="chatMessages" aria-live="polite">
+        <p class="muted">Sign in to view community messages.</p>
+      </div>
+      <form id="chatForm" class="chat-form">
+        <input type="text" id="chatInput" maxlength="1000" placeholder="Write a message..." required>
+        <button class="btn" type="submit">Send</button>
+      </form>
+      <p class="small-note">Do not share passwords, bank details or sensitive personal information in chat.</p>
+    </section>
+  </main>
+
+  <footer class="footer"><a href="terms.html">Terms & Conditions</a> · <a href="account.html">Account</a></footer>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/spin.js"></script>
+</body>
+</html>
