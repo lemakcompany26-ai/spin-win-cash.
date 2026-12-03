@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081426">
+  <meta name="description" content="Spin & Win Cash - Play, answer challenges and manage your rewards.">
+
+  <title>SPIN & WIN CASH</title>
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script defer src="assets/js/api.js"></script>
+  <script defer src="assets/js/common.js"></script>
+  <script defer src="assets/js/landing.js"></script>
+</head>
+
+<body>
+
+<header class="site-header">
+
+  <a class="brand" href="index.html">
+    <span class="brand-mark">S</span>
+    <span>SPIN <b>&</b> WIN CASH</span>
+  </a>
+
+  <button class="menu-toggle" aria-label="Toggle navigation">
+    ☰
+  </button>
+
+  <nav class="nav-links">
+    <a class="active" href="index.html">Home</a>
+    <a href="spin.html">Play</a>
+    <a href="account.html">My Account</a>
+
+    <button class="btn btn-outline auth-open" data-auth="login">
+      Sign In
+    </button>
+
+    <button class="btn btn-primary auth-open" data-auth="register">
+      Create Account
+    </button>
+  </nav>
+
+</header>
+
+
+<main>
+
+  <!-- HERO SECTION -->
+
+  <section class="hero">
+
+    <video
+      class="hero-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      poster="assets/images/hero-poster.jpg">
+
+      <source src="assets/videos/hero.mp4" type="video/mp4">
+
+    </video>
+
+    <div class="hero-shade"></div>
+
+    <div class="hero-content container">
+
+      <p class="eyebrow">PLAY • ANSWER • EARN</p>
+
+      <h1>
+        Your next spin<br>
+        <span>could be rewarding.</span>
+      </h1>
+
+      <p class="hero-copy">
+        Take part in skill challenges, spin for eligible rewards
+        and follow every transaction from your account.
+      </p>
+
+      <div class="hero-actions">
+
+        <a href="spin.html" class="btn btn-primary btn-large">
+          Start Playing →
+        </a>
+
+        <a href="#how-it-works" class="btn btn-glass btn-large">
+          How It Works
+        </a>
+
+      </div>
+
+      <p class="fine-print">
+        Rewards, eligibility and odds are subject to published game rules.
+      </p>
+
+    </div>
+
+    <div class="hero-bottom container">
+
+      <div>
+        <strong id="stat-players">—</strong>
+        <span>Registered Players</span>
+      </div>
+
+      <div>
+        <strong id="stat-rewards">—</strong>
+        <span>Rewards Paid</span>
+      </div>
+
+      <div>
+        <strong id="stat-questions">40</strong>
+        <span>Quiz Questions</span>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT SECTION -->
+
+  <section class="section container" id="about">
+
+    <div class="section-heading">
+
+      <p class="eyebrow">WELCOME</p>
+
+      <h2>
+        Welcome to <span>Spin & Win Cash</span>
+      </h2>
+
+      <p>
+        A straightforward rewards experience.
+        Understand the rules, complete the challenge
+        and track your eligible rewards transparently.
+      </p>
+
+    </div>
+
+    <div class="feature-grid">
+
+      <article class="feature-card">
+
+        <div class="feature-icon">◎</div>
+
+        <h3>Spin Fairly</h3>
+
+        <p>
+          Each result is determined and recorded by the
+          secure game service, not by the browser.
+        </p>
+
+      </article>
+
+
+      <article class="feature-card">
+
+        <div class="feature-icon">✓</div>
+
+        <h3>Answer Challenges</h3>
+
+        <p>
+          Work through the quiz and see your score,
+          pass requirement and next step.
+        </p>
+
+      </article>
+
+
+      <article class="feature-card">
+
+        <div class="feature-icon">₦</div>
+
+        <h3>Track Rewards</h3>
+
+        <p>
+          Review reward eligibility, payout requests
+          and transaction status in one account.
+        </p>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- HOW IT WORKS -->
+
+  <section class="section section-dark" id="how-it-works">
+
+    <div class="container">
+
+      <div class="section-heading light">
+
+        <p class="eyebrow">THREE SIMPLE STEPS</p>
+
+        <h2>How It Works</h2>
+
+        <p>
+          There are no hidden release fees.
+          Never pay money to unlock a prize you have already been told you won.
+        </p>
+
+      </div>
+
+
+      <div class="steps-grid">
+
+        <div class="step">
+
+          <span>01</span>
+
+          <h3>Create Your Account</h3>
+
+          <p>
+            Register with your details and keep your account information secure.
+          </p>
+
+        </div>
+
+
+        <div class="step">
+
+          <span>02</span>
+
+          <h3>Play and Answer</h3>
+
+          <p>
+            Review the rules and complete the available game and quiz activities.
+          </p>
+
+        </div>
+
+
+        <div class="step">
+
+          <span>03</span>
+
+          <h3>Request Payout</h3>
+
+          <p>
+            If your reward is eligible, submit your payout details
+            and follow its status.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- EXPERIENCE -->
+
+  <section class="section container">
+
+    <div class="split-panel">
+
+      <div>
+
+        <p class="eyebrow">THE EXPERIENCE</p>
+
+        <h2>Built for a clear, simple experience.</h2>
+
+        <p>
+          Access the game, community and account tools from your
+          phone or computer. Important rules and reward conditions
+          should always be visible before you play.
+        </p>
+
+        <a href="spin.html" class="text-link">
+          Explore the game →
+        </a>
+
+      </div>
+
+
+      <div class="visual-card">
+
+        <div class="visual-wheel">₦</div>
+
+        <span class="visual-caption">
+          Your game. Your progress. Clear rules.
+        </span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- COMMUNITY -->
+
+  <section class="section section-soft">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">COMMUNITY</p>
+
+        <h2>Player Community</h2>
+
+        <p>
+          Messages shown here are loaded from the live community service.
+          Report inappropriate content to the moderators.
+        </p>
+
+      </div>
+
+      <div id="landing-community" class="community-preview">
+
+        <p class="muted">Loading community updates…</p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CALL TO ACTION -->
+
+  <section class="section container">
+
+    <div class="cta-panel">
+
+      <div>
+
+        <p class="eyebrow">READY WHEN YOU ARE</p>
+
+        <h2>Join the game today.</h2>
+
+        <p>Create an account to access your player dashboard.</p>
+
+      </div>
+
+      <a
+        class="btn btn-primary btn-large auth-open"
+        data-auth="register"
+        href="account.html">
+
+        Create Account →
+
+      </a>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+  <div class="container footer-row">
+
+    <a class="brand" href="index.html">
+      <span class="brand-mark">S</span>
+      <span>SPIN <b>&</b> WIN CASH</span>
+    </a>
+
+    <div class="footer-links">
+
+      <a href="#how-it-works">How It Works</a>
+      <a href="spin.html">Play</a>
+      <a href="account.html">Account</a>
+      <a href="terms.html">Terms & Rules</a>
+
+    </div>
+
+    <span>
+      © <span data-year></span> Spin & Win Cash
+    </span>
+
+  </div>
+
+</footer>
+
+
+<!-- AUTHENTICATION DIALOG -->
+
+<dialog class="auth-dialog" id="auth-dialog">
+
+  <form method="dialog" class="dialog-close-row">
+
+    <button class="icon-button" aria-label="Close">
+      ×
+    </button>
+
+  </form>
+
+
+  <div class="auth-dialog-content">
+
+    <p class="eyebrow">YOUR ACCOUNT</p>
+
+    <h2 id="auth-title">Sign In</h2>
+
+
+    <form id="auth-form">
+
+      <label id="name-field" class="form-field hidden">
+
+        Full Name
+
+        <input
+          name="name"
+          autocomplete="name">
+
+      </label>
+
+
+      <label class="form-field">
+
+        Email Address
+
+        <input
+          name="email"
+          type="email"
+          required
+          autocomplete="email">
+
+      </label>
+
+
+      <label class="form-field">
+
+        Password
+
+        <input
+          name="password"
+          type="password"
+          required
+          minlength="8"
+          autocomplete="current-password">
+
+      </label>
+
+
+      <button
+        class="btn btn-primary btn-full"
+        id="auth-submit"
+        type="submit">
+
+        Sign In
+
+      </button>
+
+
+      <p
+        class="form-message"
+        id="auth-message"
+        role="status">
+      </p>
+
+    </form>
+
+
+    <p class="auth-switch">
+
+      <span id="auth-switch-label">New here?</span>
+
+      <button
+        type="button"
+        id="auth-switch"
+        class="text-link">
+
+        Create an account
+
+      </button>
+
+    </p>
+
+  </div>
+
+</dialog>
+
+</body>
+</html>
