@@ -1,0 +1,153 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #07111f;
+  color: #f4f7ff;
+  font-family: Arial, sans-serif;
+}
+
+.header {
+  padding: 17px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #101e31;
+  border-bottom: 1px solid #273b55;
+}
+
+.brand {
+  color: white;
+  font-weight: 900;
+  text-decoration: none;
+  font-size: 20px;
+}
+
+.brand span {
+  color: #3c91ff;
+}
+
+.back {
+  color: #9bc8ff;
+  text-decoration: none;
+}
+
+.wrap {
+  width: min(760px, 92%);
+  margin: 30px auto 60px;
+}
+
+.intro {
+  margin-bottom: 24px;
+}
+
+.intro h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.intro p, .muted {
+  color: #aabbd1;
+  line-height: 1.6;
+}
+
+.panel {
+  background: #101e31;
+  border: 1px solid #2a405c;
+  border-radius: 15px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin: 16px 0 7px;
+  font-weight: 600;
+}
+
+input, select {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px;
+  border: 1px solid #3a526e;
+  border-radius: 8px;
+  background: #07111f;
+  color: white;
+  font-size: 15px;
+}
+
+button {
+  margin-top: 18px;
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #1677ff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button.secondary, button.copy-button {
+  background: #304660;
+}
+
+.payment-details {
+  margin: 18px 0;
+  padding: 17px;
+  background: #0a2945;
+  border: 1px solid #245b88;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.payment-details p {
+  line-height: 1.6;
+}
+
+.payment-details button {
+  margin-top: 5px;
+}
+
+.feedback {
+  min-height: 20px;
+  color: #9bc8ff;
+  line-height: 1.5;
+}
+
+.history-item {
+  border: 1px solid #304660;
+  border-radius: 9px;
+  padding: 13px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.history-item p {
+  margin: 7px 0;
+  color: #c1cee0;
+  line-height: 1.5;
+}
+
+.status {
+  color: #9bc8ff !important;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+@media (max-width: 520px) {
+  .panel {
+    padding: 16px;
+  }
+
+  .intro h1 {
+    font-size: 25px;
+  }
+}
