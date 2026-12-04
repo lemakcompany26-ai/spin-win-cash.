@@ -5,13 +5,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#081426">
-  <meta name="description" content="Spin & Win Cash - Play, answer challenges and manage your rewards.">
+  <meta name="description" content="Spin & Win Cash. Enjoy free spins, learn how to play and explore our rewards experience.">
 
-  <title>SPIN & WIN CASH</title>
+  <title>SPIN & WIN CASH | Free Spin Rewards</title>
 
   <link rel="stylesheet" href="assets/css/styles.css">
 
-  <script defer src="assets/js/api.js"></script>
   <script defer src="assets/js/common.js"></script>
   <script defer src="assets/js/landing.js"></script>
 </head>
@@ -19,73 +18,62 @@
 <body>
 
 <header class="site-header">
-
   <a class="brand" href="index.html">
     <span class="brand-mark">S</span>
     <span>SPIN <b>&</b> WIN CASH</span>
   </a>
 
-  <button class="menu-toggle" aria-label="Toggle navigation">
-    ☰
-  </button>
+  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
 
   <nav class="nav-links">
-    <a class="active" href="index.html">Home</a>
-    <a href="spin.html">Play</a>
-    <a href="account.html">My Account</a>
-
-    <button class="btn btn-outline auth-open" data-auth="login">
-      Sign In
-    </button>
-
-    <button class="btn btn-primary auth-open" data-auth="register">
-      Create Account
-    </button>
+    <a class="active" href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#features">Features</a>
+    <a href="#how-it-works">How to Play</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-primary" href="spin.html">FREE SPIN →</a>
   </nav>
-
 </header>
-
 
 <main>
 
-  <!-- HERO SECTION -->
+  <!-- HERO -->
+  <section class="hero" id="home">
 
-  <section class="hero">
+    <video
+      class="hero-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster="assets/images/hero-poster.svg">
 
-    
-<video
-  class="hero-video"
-  autoplay
-  muted
-  loop
-  playsinline
-  preload="metadata"
-  poster="assets/images/hero-poster.svg"
->
-  <source src="assets/videos/hero.mp4" type="video/mp4">
-  Your browser does not support background video.
-</video>
+      <source src="assets/videos/hero.mp4" type="video/mp4">
+    </video>
 
     <div class="hero-shade"></div>
 
     <div class="hero-content container">
 
-      <p class="eyebrow">PLAY • ANSWER • EARN</p>
+      <p class="eyebrow">WELCOME TO SPIN & WIN CASH</p>
 
       <h1>
-        Your next spin<br>
-        <span>could be rewarding.</span>
+        Your excitement.<br>
+        <span>Your chance to spin!</span>
       </h1>
 
       <p class="hero-copy">
-        Take part in skill challenges, spin for eligible rewards
-        and follow every transaction from your account.
+        Welcome to an exciting free-to-play spinning experience.
+        Explore the game, enjoy the experience and discover
+        what the spinning wheel has in store.
       </p>
 
       <div class="hero-actions">
 
         <a href="spin.html" class="btn btn-primary btn-large">
-          Start Playing →
+          SPIN FOR FREE →
         </a>
 
         <a href="#how-it-works" class="btn btn-glass btn-large">
@@ -95,7 +83,8 @@
       </div>
 
       <p class="fine-print">
-        Rewards, eligibility and odds are subject to published game rules.
+        No registration required. No payment required to spin.
+        Rewards are subject to the published game rules.
       </p>
 
     </div>
@@ -103,18 +92,18 @@
     <div class="hero-bottom container">
 
       <div>
-        <strong id="stat-players">—</strong>
-        <span>Registered Players</span>
+        <strong>FREE</strong>
+        <span>Entry to Play</span>
       </div>
 
       <div>
-        <strong id="stat-rewards">—</strong>
-        <span>Rewards Paid</span>
+        <strong>0 ₦</strong>
+        <span>Spin Entry Fee</span>
       </div>
 
       <div>
-        <strong id="stat-questions">40</strong>
-        <span>Quiz Questions</span>
+        <strong>10</strong>
+        <span>FAQ Answers</span>
       </div>
 
     </div>
@@ -122,22 +111,22 @@
   </section>
 
 
-  <!-- ABOUT SECTION -->
-
+  <!-- ABOUT -->
   <section class="section container" id="about">
 
     <div class="section-heading">
 
-      <p class="eyebrow">WELCOME</p>
+      <p class="eyebrow">WHO WE ARE</p>
 
       <h2>
         Welcome to <span>Spin & Win Cash</span>
       </h2>
 
       <p>
-        A straightforward rewards experience.
-        Understand the rules, complete the challenge
-        and track your eligible rewards transparently.
+        Spin & Win Cash is a free-to-play online spinning
+        experience where visitors can explore the platform,
+        enjoy the wheel and participate without creating
+        an account.
       </p>
 
     </div>
@@ -145,44 +134,30 @@
     <div class="feature-grid">
 
       <article class="feature-card">
-
         <div class="feature-icon">◎</div>
-
-        <h3>Spin Fairly</h3>
-
+        <h3>Free Entertainment</h3>
         <p>
-          Each result is determined and recorded by the
-          secure game service, not by the browser.
+          Enjoy the spinning experience without paying
+          an entry fee.
         </p>
-
       </article>
 
-
       <article class="feature-card">
-
         <div class="feature-icon">✓</div>
-
-        <h3>Answer Challenges</h3>
-
+        <h3>Simple Experience</h3>
         <p>
-          Work through the quiz and see your score,
-          pass requirement and next step.
+          Visit the website, understand the rules
+          and start playing.
         </p>
-
       </article>
 
-
       <article class="feature-card">
-
         <div class="feature-icon">₦</div>
-
-        <h3>Track Rewards</h3>
-
+        <h3>Reward Information</h3>
         <p>
-          Review reward eligibility, payout requests
-          and transaction status in one account.
+          Explore the available reward categories
+          and understand the eligibility requirements.
         </p>
-
       </article>
 
     </div>
@@ -190,67 +165,217 @@
   </section>
 
 
-  <!-- HOW IT WORKS -->
+  <!-- SERVICES -->
+  <section class="section section-dark" id="services">
 
+    <div class="container">
+
+      <div class="section-heading light">
+
+        <p class="eyebrow">WHAT WE OFFER</p>
+
+        <h2>Our Services</h2>
+
+        <p>
+          Everything is organized to make your experience
+          straightforward and enjoyable.
+        </p>
+
+      </div>
+
+      <div class="feature-grid">
+
+        <article class="feature-card">
+          <div class="feature-icon">🎡</div>
+          <h3>Spin & Win</h3>
+          <p>
+            Access the spinning wheel and participate
+            in the free game.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🏆</div>
+          <h3>Rewards Information</h3>
+          <p>
+            View available prizes, reward conditions
+            and eligibility information.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">💬</div>
+          <h3>Live Community</h3>
+          <p>
+            Interact with other visitors through
+            the community comment section.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">📜</div>
+          <h3>Game History</h3>
+          <p>
+            Review available game results and
+            published reward records.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🎤</div>
+          <h3>Voice Messages</h3>
+          <p>
+            Share voice messages in the community
+            where this feature is enabled.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🖼️</div>
+          <h3>Image Sharing</h3>
+          <p>
+            Share permitted images with the community
+            under the platform's moderation rules.
+          </p>
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FEATURES -->
+  <section class="section container" id="features">
+
+    <div class="section-heading">
+
+      <p class="eyebrow">WHY USE OUR PLATFORM?</p>
+
+      <h2>Platform Features</h2>
+
+      <p>
+        Discover the tools and features designed
+        for a convenient gaming experience.
+      </p>
+
+    </div>
+
+    <div class="feature-grid">
+
+      <article class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Mobile Friendly</h3>
+        <p>
+          Access the platform using smartphones,
+          tablets and computers.
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Easy Navigation</h3>
+        <p>
+          Find the game, community and important
+          information easily.
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Game Protection</h3>
+        <p>
+          Game results should be validated by
+          the server to protect fair participation.
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">🌍</div>
+        <h3>Open Access</h3>
+        <p>
+          No account creation or login is required
+          to visit and play.
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>Community Interaction</h3>
+        <p>
+          Participate in community discussions
+          and share your experience.
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>Clear Rules</h3>
+        <p>
+          Read the game rules and reward conditions
+          before participating.
+        </p>
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- HOW TO PLAY -->
   <section class="section section-dark" id="how-it-works">
 
     <div class="container">
 
       <div class="section-heading light">
 
-        <p class="eyebrow">THREE SIMPLE STEPS</p>
+        <p class="eyebrow">GETTING STARTED</p>
 
-        <h2>How It Works</h2>
+        <h2>How to Play</h2>
 
         <p>
-          There are no hidden release fees.
-          Never pay money to unlock a prize you have already been told you won.
+          Getting started is simple. No registration
+          or payment is required for free spins.
         </p>
 
       </div>
 
-
       <div class="steps-grid">
 
         <div class="step">
-
           <span>01</span>
-
-          <h3>Create Your Account</h3>
-
+          <h3>Visit the Website</h3>
           <p>
-            Register with your details and keep your account information secure.
+            Open Spin & Win Cash using your phone
+            or computer.
           </p>
-
         </div>
 
-
         <div class="step">
-
           <span>02</span>
-
-          <h3>Play and Answer</h3>
-
+          <h3>Read the Rules</h3>
           <p>
-            Review the rules and complete the available game and quiz activities.
+            Understand the game instructions,
+            available prizes and conditions.
           </p>
-
         </div>
-
 
         <div class="step">
-
           <span>03</span>
-
-          <h3>Request Payout</h3>
-
+          <h3>Start Your Free Spin</h3>
           <p>
-            If your reward is eligible, submit your payout details
-            and follow its status.
+            Open the spinning wheel and participate
+            without paying an entry fee.
           </p>
-
         </div>
 
+      </div>
+
+      <div class="hero-actions" style="justify-content:center;margin-top:35px;">
+        <a href="spin.html" class="btn btn-primary btn-large">
+          PLAY NOW — IT'S FREE →
+        </a>
       </div>
 
     </div>
@@ -259,7 +384,6 @@
 
 
   <!-- EXPERIENCE -->
-
   <section class="section container">
 
     <div class="split-panel">
@@ -268,27 +392,26 @@
 
         <p class="eyebrow">THE EXPERIENCE</p>
 
-        <h2>Built for a clear, simple experience.</h2>
+        <h2>One destination. An exciting experience.</h2>
 
         <p>
-          Access the game, community and account tools from your
-          phone or computer. Important rules and reward conditions
-          should always be visible before you play.
+          Explore the website, enjoy the spinning wheel,
+          discover the available rewards and connect
+          with the community.
         </p>
 
         <a href="spin.html" class="text-link">
-          Explore the game →
+          Explore the spinning wheel →
         </a>
 
       </div>
-
 
       <div class="visual-card">
 
         <div class="visual-wheel">₦</div>
 
         <span class="visual-caption">
-          Your game. Your progress. Clear rules.
+          Spin. Enjoy. Discover.
         </span>
 
       </div>
@@ -298,28 +421,115 @@
   </section>
 
 
-  <!-- COMMUNITY -->
-
-  <section class="section section-soft">
+  <!-- FAQ -->
+  <section class="section section-soft" id="faq">
 
     <div class="container">
 
       <div class="section-heading">
 
-        <p class="eyebrow">COMMUNITY</p>
+        <p class="eyebrow">NEED HELP?</p>
 
-        <h2>Player Community</h2>
+        <h2>Frequently Asked Questions</h2>
 
         <p>
-          Messages shown here are loaded from the live community service.
-          Report inappropriate content to the moderators.
+          Find answers to common questions about
+          Spin & Win Cash.
         </p>
 
       </div>
 
-      <div id="landing-community" class="community-preview">
+      <div class="faq-list">
 
-        <p class="muted">Loading community updates…</p>
+        <details class="faq-item">
+          <summary>1. What is Spin & Win Cash?</summary>
+          <p>
+            Spin & Win Cash is an online free-to-play
+            spinning game where visitors can participate
+            in the available game and explore its rewards.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>2. Do I need to register?</summary>
+          <p>
+            No. You do not need to create an account,
+            provide a password or log in to access
+            the free spinning experience.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>3. Is spinning free?</summary>
+          <p>
+            Yes. There is no payment required to enter
+            the free spinning game.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>4. How do I start playing?</summary>
+          <p>
+            Visit the homepage, read the published rules
+            and tap the FREE SPIN button to open the game.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>5. Can I win cash prizes?</summary>
+          <p>
+            The platform may offer cash rewards according
+            to its published prize structure. Actual
+            rewards depend on the verified game result
+            and applicable eligibility conditions.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>6. How are spin results determined?</summary>
+          <p>
+            Valid game results should be generated and
+            verified by the game server. The displayed
+            wheel animation represents the confirmed result.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>7. How can I receive an eligible reward?</summary>
+          <p>
+            Follow the official reward instructions.
+            Any reward claim must be checked against
+            the platform's published eligibility rules.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>8. Can I comment on the website?</summary>
+          <p>
+            Yes. The community section supports
+            participation through available text,
+            voice and image features, subject to
+            moderation and technical availability.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>9. Can I play on my mobile phone?</summary>
+          <p>
+            Yes. The website is designed to work
+            on supported mobile browsers, tablets
+            and desktop computers.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>10. How do I contact support?</summary>
+          <p>
+            Use the official contact information
+            published on this website to report
+            problems or request assistance.
+          </p>
+        </details>
 
       </div>
 
@@ -328,29 +538,26 @@
   </section>
 
 
-  <!-- CALL TO ACTION -->
-
+  <!-- FINAL CTA -->
   <section class="section container">
 
     <div class="cta-panel">
 
       <div>
 
-        <p class="eyebrow">READY WHEN YOU ARE</p>
+        <p class="eyebrow">YOUR TURN TO PLAY</p>
 
-        <h2>Join the game today.</h2>
+        <h2>Ready for your free spin?</h2>
 
-        <p>Create an account to access your player dashboard.</p>
+        <p>
+          No login. No registration. No payment
+          required to start playing.
+        </p>
 
       </div>
 
-      <a
-        class="btn btn-primary btn-large auth-open"
-        data-auth="register"
-        href="account.html">
-
-        Create Account →
-
+      <a href="spin.html" class="btn btn-primary btn-large">
+        START FREE SPIN →
       </a>
 
     </div>
@@ -361,7 +568,6 @@
 
 
 <!-- FOOTER -->
-
 <footer class="site-footer">
 
   <div class="container footer-row">
@@ -372,120 +578,22 @@
     </a>
 
     <div class="footer-links">
-
-      <a href="#how-it-works">How It Works</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
       <a href="spin.html">Play</a>
-      <a href="account.html">Account</a>
       <a href="terms.html">Terms & Rules</a>
-
     </div>
 
     <span>
-      © <span data-year></span> Spin & Win Cash
+      © <span data-year></span> Spin & Win Cash.
+      All rights reserved.
     </span>
 
   </div>
 
 </footer>
-
-
-<!-- AUTHENTICATION DIALOG -->
-
-<dialog class="auth-dialog" id="auth-dialog">
-
-  <form method="dialog" class="dialog-close-row">
-
-    <button class="icon-button" aria-label="Close">
-      ×
-    </button>
-
-  </form>
-
-
-  <div class="auth-dialog-content">
-
-    <p class="eyebrow">YOUR ACCOUNT</p>
-
-    <h2 id="auth-title">Sign In</h2>
-
-
-    <form id="auth-form">
-
-      <label id="name-field" class="form-field hidden">
-
-        Full Name
-
-        <input
-          name="name"
-          autocomplete="name">
-
-      </label>
-
-
-      <label class="form-field">
-
-        Email Address
-
-        <input
-          name="email"
-          type="email"
-          required
-          autocomplete="email">
-
-      </label>
-
-
-      <label class="form-field">
-
-        Password
-
-        <input
-          name="password"
-          type="password"
-          required
-          minlength="8"
-          autocomplete="current-password">
-
-      </label>
-
-
-      <button
-        class="btn btn-primary btn-full"
-        id="auth-submit"
-        type="submit">
-
-        Sign In
-
-      </button>
-
-
-      <p
-        class="form-message"
-        id="auth-message"
-        role="status">
-      </p>
-
-    </form>
-
-
-    <p class="auth-switch">
-
-      <span id="auth-switch-label">New here?</span>
-
-      <button
-        type="button"
-        id="auth-switch"
-        class="text-link">
-
-        Create an account
-
-      </button>
-
-    </p>
-
-  </div>
-
-</dialog>
 
 </body>
 </html>
