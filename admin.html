@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cash & Win | Admin Dashboard</title>
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <main class="container">
+    <section id="loginPanel" class="panel login-panel">
+      <h1>Cash & Win</h1>
+      <p>Administrator Login</p>
+      <form id="loginForm">
+        <label>Email</label>
+        <input id="adminEmail" type="email"
+          placeholder="Administrator email" required>
+        <label>Password</label>
+        <input id="adminPassword" type="password"
+          placeholder="Password" required>
+        <button type="submit">Sign in</button>
+        <p id="loginError" class="error"></p>
+      </form>
+    </section>
+
+    <section id="dashboardPanel" hidden>
+      <header class="topbar">
+        <div>
+          <h1>Cash & Win Admin</h1>
+          <p id="adminIdentity"></p>
+        </div>
+        <button id="logoutButton" class="secondary">Logout</button>
+      </header>
+
+      <section class="stats">
+        <article class="stat">
+          <span>Pending deposits</span>
+          <strong id="pendingDeposits">0</strong>
+        </article>
+        <article class="stat">
+          <span>Pending payouts</span>
+          <strong id="pendingPayouts">0</strong>
+        </article>
+        <article class="stat">
+          <span>Total spins</span>
+          <strong id="totalSpins">0</strong>
+        </article>
+        <article class="stat">
+          <span>Winners</span>
+          <strong id="totalWinners">0</strong>
+        </article>
+      </section>
+
+      <nav class="tabs">
+        <button data-tab="deposits">Deposits</button>
+        <button data-tab="payouts">Withdrawals</button>
+        <button data-tab="comments">Comments</button>
+      </nav>
+
+      <section id="deposits" class="panel tab-panel">
+        <h2>Manual deposit requests</h2>
+        <div id="depositList"></div>
+      </section>
+
+      <section id="payouts" class="panel tab-panel" hidden>
+        <h2>Withdrawal requests</h2>
+        <div id="payoutList"></div>
+      </section>
+
+      <section id="comments" class="panel tab-panel" hidden>
+        <h2>Community moderation</h2>
+        <div id="commentList"></div>
+      </section>
+
+      <p id="dashboardMessage" role="status"></p>
+    </section>
+  </main>
+
+  <script src="assets/js/admin.js" defer></script>
+</body>
+</html>
