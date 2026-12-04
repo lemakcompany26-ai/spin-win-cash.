@@ -5,78 +5,704 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07111f">
-  <title>Play | Spin & Win Cash</title>
-  <link rel="stylesheet" href="assets/css/styles.css">
-</head>
-<body>
-  
-<div class="game-background">
-  <video autoplay muted loop playsinline poster="assets/images/hero-poster.svg">
-    <source src="assets/videos/hero.mp4" type="video/mp4">
-  </video>
-</div>
 
-  <header class="navbar">
-    <a class="brand" href="index.html">SPIN <span>&</span> WIN CASH</a>
-    <nav><a href="index.html">Home</a><a href="account.html">My Account</a></nav>
+  <title>Play & Win | Spin & Win Cash</title>
+
+  <meta name="description" content="Play the Spin & Win Cash quiz, unlock the prize wheel and participate in our free game.">
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <style>
+    :root {
+      --game-bg: #07111f;
+      --game-panel: #101e31;
+      --game-gold: #ffc857;
+      --game-blue: #1677ff;
+      --game-white: #ffffff;
+      --game-muted: #a9b8ca;
+      --game-border: rgba(255,255,255,.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--game-bg);
+      color: var(--game-white);
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .game-background {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background: var(--game-bg);
+    }
+
+    .game-background video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .13;
+    }
+
+    .game-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        135deg,
+        rgba(3,10,22,.95),
+        rgba(5,20,42,.88)
+      );
+      pointer-events: none;
+    }
+
+    .game-navbar {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 6%;
+      background: rgba(5,14,27,.94);
+      border-bottom: 1px solid var(--game-border);
+    }
+
+    .game-brand {
+      color: white;
+      font-size: 19px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .game-brand span {
+      color: var(--game-gold);
+    }
+
+    .game-navbar a.home-link {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .page-wrap {
+      width: min(1050px, 92%);
+      margin: 35px auto;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      color: var(--game-gold);
+      font-size: 12px;
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+
+    .section-heading h1 {
+      font-size: clamp(30px, 6vw, 48px);
+      margin: 12px 0;
+    }
+
+    .section-heading p,
+    .muted {
+      color: var(--game-muted);
+      line-height: 1.6;
+    }
+
+    .game-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background: rgba(16,30,49,.96);
+      border: 1px solid var(--game-border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 35px rgba(0,0,0,.22);
+    }
+
+    .panel h2 {
+      margin-top: 0;
+      font-size: 22px;
+    }
+
+    .wheel-panel {
+      text-align: center;
+    }
+
+    .wheel-wrap {
+      width: min(310px, 100%);
+      aspect-ratio: 1;
+      margin: 28px auto;
+      position: relative;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      width: 0;
+      height: 0;
+      border-left: 17px solid transparent;
+      border-right: 17px solid transparent;
+      border-top: 36px solid var(--game-gold);
+      filter: drop-shadow(0 3px 5px #000);
+    }
+
+    .wheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 8px solid #f9bd44;
+      background: conic-gradient(
+        #1677ff 0deg 45deg,
+        #102a4b 45deg 90deg,
+        #ed9d20 90deg 135deg,
+        #174a78 135deg 180deg,
+        #1677ff 180deg 225deg,
+        #102a4b 225deg 270deg,
+        #ed9d20 270deg 315deg,
+        #174a78 315deg 360deg
+      );
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 35px rgba(255,200,87,.2);
+    }
+
+    .wheel-labels {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+    }
+
+    .wheel-labels span {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 95px;
+      margin-left: -47px;
+      margin-top: -12px;
+      color: white;
+      font-weight: 900;
+      font-size: 12px;
+      text-align: center;
+      text-shadow: 0 2px 3px #000;
+    }
+
+    .wheel-labels span:nth-child(1) {
+      transform: rotate(22.5deg) translateY(-100px);
+    }
+
+    .wheel-labels span:nth-child(2) {
+      transform: rotate(67.5deg) translateY(-100px);
+    }
+
+    .wheel-labels span:nth-child(3) {
+      transform: rotate(112.5deg) translateY(-100px);
+    }
+
+    .wheel-labels span:nth-child(4) {
+      transform: rotate(157.5deg) translateY(-100px);
+    }
+
+    .wheel-labels span:nth-child(5) {
+      transform: rotate(202.5deg) translateY(-100px);
+    }
+
+    .wheel-labels span:nth-child(6) {
+      transform: rotate(247.5deg) translateY(-100px);
+    }
+
+    .wheel-labels span:nth-child(7) {
+      transform: rotate(292.5deg) translateY(-100px);
+    }
+
+    .wheel-labels span:nth-child(8) {
+      transform: rotate(337.5deg) translateY(-100px);
+    }
+
+    .wheel-locked {
+      opacity: .45;
+      filter: grayscale(.6);
+    }
+
+    .wheel-center {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      border-radius: 50%;
+      background: #fff;
+      border: 6px solid var(--game-gold);
+      z-index: 3;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      background: var(--game-gold);
+      color: #101827;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 14px 20px;
+      cursor: pointer;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .small-note {
+      font-size: 12px;
+      color: var(--game-muted);
+      line-height: 1.6;
+    }
+
+    .form-message {
+      min-height: 22px;
+      color: var(--game-gold);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .quiz-progress {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--game-muted);
+      font-size: 13px;
+    }
+
+    .progress-track {
+      height: 9px;
+      border-radius: 20px;
+      background: #26364b;
+      overflow: hidden;
+      margin: 15px 0 25px;
+    }
+
+    #progressBar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #1677ff, #ffc857);
+      transition: width .3s;
+    }
+
+    #quizArea h3 {
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid var(--game-border);
+      color: white;
+      background: #1a2c43;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--game-gold);
+      background: #233b58;
+    }
+
+    .quiz-option:disabled {
+      opacity: .55;
+      cursor: wait;
+    }
+
+    .community-panel {
+      margin-top: 8px;
+    }
+
+    .panel-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .live-indicator {
+      color: #79e6a1;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .chat-messages {
+      min-height: 120px;
+      max-height: 350px;
+      overflow-y: auto;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(3,12,25,.65);
+      border: 1px solid var(--game-border);
+      margin: 18px 0;
+    }
+
+    .chat-message {
+      padding: 12px 5px;
+      border-bottom: 1px solid var(--game-border);
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .chat-message strong {
+      color: var(--game-gold);
+    }
+
+    .chat-message img {
+      border-radius: 10px;
+      margin-top: 10px;
+      height: auto;
+    }
+
+    .chat-message audio {
+      display: block;
+      width: min(100%, 300px);
+      margin-top: 10px;
+    }
+
+    .chat-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    .chat-form input[type="text"] {
+      min-width: 0;
+      padding: 14px;
+      background: #071525;
+      border: 1px solid var(--game-border);
+      border-radius: 10px;
+      color: white;
+      outline: none;
+    }
+
+    .chat-media-controls {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding-top: 8px;
+    }
+
+    .chat-media-controls input {
+      max-width: 100%;
+      color: var(--game-muted);
+      font-size: 12px;
+    }
+
+    .chat-media-controls button {
+      background: #1d3859;
+      color: white;
+      border: 1px solid var(--game-border);
+      border-radius: 8px;
+      padding: 10px 13px;
+      cursor: pointer;
+    }
+
+    .chat-media-controls span {
+      font-size: 12px;
+      color: var(--game-gold);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 30px 15px;
+      color: var(--game-muted);
+      border-top: 1px solid var(--game-border);
+      font-size: 13px;
+    }
+
+    .footer a {
+      color: var(--game-gold);
+      text-decoration: none;
+    }
+
+    @media (max-width: 760px) {
+      .game-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .page-wrap {
+        margin-top: 24px;
+      }
+
+      .panel {
+        padding: 18px;
+      }
+
+      .wheel-wrap {
+        width: min(290px, 100%);
+      }
+
+      .wheel-labels span {
+        font-size: 11px;
+      }
+
+      .wheel-labels span:nth-child(n) {
+        transform-origin: center center;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .chat-form {
+        grid-template-columns: 1fr;
+      }
+
+      .chat-form .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="game-background">
+    <video autoplay muted loop playsinline poster="assets/images/hero-poster.svg">
+      <source src="assets/videos/hero.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="game-overlay"></div>
+
+  <header class="game-navbar">
+    <a class="game-brand" href="index.html">
+      SPIN <span>&</span> WIN CASH
+    </a>
+
+    <a class="home-link" href="index.html">
+      ← Back Home
+    </a>
   </header>
 
   <main class="page-wrap">
+
     <section class="section-heading">
       <span class="eyebrow">GAME CENTRE</span>
-      <h1>Spin & Win</h1>
-      <p>Check the published rules before participating. The server records and determines valid results.</p>
+
+      <h1>Play. Answer. Spin.</h1>
+
+      <p>
+        Complete all 10 quiz questions to unlock the prize wheel.
+        Participation is free. Read the published reward rules before playing.
+      </p>
     </section>
 
     <section class="game-layout">
+
+      <!-- PRIZE WHEEL -->
       <article class="panel wheel-panel">
-        <h2>Prize wheel</h2>
-        <p class="muted">Available rewards and odds are controlled by the game rules.</p>
+
+        <h2>🎡 Prize Wheel</h2>
+
+        <p class="muted">
+          Complete the quiz to unlock your spin.
+        </p>
+
         <div class="wheel-wrap">
+
           <div class="wheel-pointer"></div>
-          <div class="wheel" id="prizeWheel" aria-label="Prize wheel">
+
+          <div
+            class="wheel wheel-locked"
+            id="prizeWheel"
+            aria-label="Prize wheel"
+          >
             <div class="wheel-labels">
-              <span>₦1,000</span><span>₦2,000</span><span>₦5,000</span>
-              <span>₦10,000</span><span>₦20,000</span><span>₦50,000</span>
-              <span>₦100,000</span><span>Try Again</span>
+              <span>₦1,000</span>
+              <span>₦2,000</span>
+              <span>₦5,000</span>
+              <span>₦10,000</span>
+              <span>₦20,000</span>
+              <span>₦50,000</span>
+              <span>₦100,000</span>
+              <span>Try Again</span>
             </div>
           </div>
+
+          <div class="wheel-center"></div>
+
         </div>
-        <button class="btn btn-full" id="spinButton">Spin Now</button>
-        <p class="form-message" id="spinMessage" aria-live="polite"></p>
-        <p class="small-note">The wheel animation is visual only. Your confirmed result comes from the server.</p>
+
+        <button
+          class="btn btn-full"
+          id="spinButton"
+          type="button"
+          disabled
+        >
+          Complete the quiz first
+        </button>
+
+        <p
+          class="form-message"
+          id="spinMessage"
+          aria-live="polite"
+        ></p>
+
+        <p class="small-note">
+          The server validates your spin and determines the result.
+          The wheel animation does not determine cash rewards.
+        </p>
+
       </article>
 
+      <!-- QUIZ -->
       <article class="panel quiz-panel">
-        <h2>Knowledge quiz</h2>
-        <div class="quiz-progress"><span id="questionProgress">Question 0 of 40</span><span id="scoreProgress">Score: 0</span></div>
-        <div class="progress-track"><div id="progressBar"></div></div>
-        <div id="quizArea">
-          <p class="muted">Sign in to load an available quiz.</p>
+
+        <h2>🧠 Knowledge Challenge</h2>
+
+        <p class="muted">
+          Answer 10 questions to unlock the wheel.
+        </p>
+
+        <div class="quiz-progress">
+          <span id="questionProgress">Question 0 of 10</span>
+          <span id="scoreProgress">Score: 0</span>
         </div>
-        <p class="form-message" id="quizMessage" aria-live="polite"></p>
+
+        <div class="progress-track">
+          <div id="progressBar"></div>
+        </div>
+
+        <div id="quizArea">
+          <p class="muted">Loading your quiz...</p>
+        </div>
+
+        <p
+          class="form-message"
+          id="quizMessage"
+          aria-live="polite"
+        ></p>
+
       </article>
+
     </section>
 
+    <!-- COMMUNITY COMMENTS -->
     <section class="panel community-panel">
+
       <div class="panel-heading">
-        <div><h2>Community chat</h2><p class="muted">Messages are subject to moderation.</p></div>
-        <span class="live-indicator">Community</span>
+
+        <div>
+          <h2>💬 Community Live Chat</h2>
+
+          <p class="muted">
+            Share your experience with the community.
+          </p>
+        </div>
+
+        <span class="live-indicator">
+          ● Community
+        </span>
+
       </div>
-      <div class="chat-messages" id="chatMessages" aria-live="polite">
-        <p class="muted">Sign in to view community messages.</p>
+
+      <div
+        class="chat-messages"
+        id="chatMessages"
+        aria-live="polite"
+      >
+        <p class="muted">
+          Loading community messages...
+        </p>
       </div>
+
       <form id="chatForm" class="chat-form">
-        <input type="text" id="chatInput" maxlength="1000" placeholder="Write a message..." required>
-        <button class="btn" type="submit">Send</button>
+
+        <input
+          type="text"
+          id="chatInput"
+          name="message"
+          maxlength="1000"
+          placeholder="Write a comment..."
+          autocomplete="off"
+          required
+        >
+
+        <button class="btn" type="submit">
+          Send
+        </button>
+
       </form>
-      <p class="small-note">Do not share passwords, bank details or sensitive personal information in chat.</p>
+
+      <p class="small-note">
+        Image uploads must be JPG, PNG or WebP and no larger than 5 MB.
+        Voice recording requires microphone permission. Messages and media
+        must be moderated before public display.
+      </p>
+
     </section>
+
+    <!-- RULES -->
+    <section class="panel">
+
+      <h2>📋 Important Game Rules</h2>
+
+      <ul class="muted">
+        <li>There is no registration or login requirement.</li>
+        <li>Participation in the quiz is free.</li>
+        <li>Complete the 10-question challenge before spinning.</li>
+        <li>Only server-confirmed results are valid.</li>
+        <li>Prize availability and winning odds must be published transparently.</li>
+        <li>A displayed prize is not a confirmed cash withdrawal.</li>
+        <li>Do not post passwords, bank details or private information in chat.</li>
+      </ul>
+
+      <p class="small-note">
+        Please review the
+        <a href="terms.html">Terms and Conditions</a>
+        and
+        <a href="privacy.html">Privacy Policy</a>
+        before participating.
+      </p>
+
+    </section>
+
   </main>
 
-  <footer class="footer"><a href="terms.html">Terms & Conditions</a> · <a href="account.html">Account</a></footer>
+  <footer class="footer">
+    <p>© <span id="year"></span> Spin & Win Cash. All rights reserved.</p>
+
+    <a href="index.html">Home</a>
+    ·
+    <a href="terms.html">Terms</a>
+    ·
+    <a href="privacy.html">Privacy</a>
+  </footer>
+
   <script src="assets/js/api.js"></script>
   <script src="assets/js/common.js"></script>
   <script src="assets/js/spin.js"></script>
+
 </body>
 </html>
