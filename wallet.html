@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cash & Win - Payments</title>
+  <link rel="stylesheet" href="assets/css/wallet.css">
+  <script src="assets/js/wallet.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="brand">CASH <span>& WIN</span></a>
+    <a href="spin.html" class="back">Back to game</a>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1>Payments Centre</h1>
+      <p>Submit optional quiz-skip payment, request your prize payout and track your requests.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Optional quiz-skip payment</h2>
+      <p class="muted">
+        You can complete the 40-question quiz for free instead.
+        This payment is optional and is not a withdrawal fee.
+      </p>
+
+      <label for="depositMethod">Choose payment method</label>
+      <select id="depositMethod">
+        <option value="wema_bank">Nigeria - Wema Bank (₦1,000)</option>
+        <option value="paypal">International - PayPal ($5)</option>
+      </select>
+
+      <div id="wemaDetails" class="payment-details">
+        <h3>Wema Bank transfer</h3>
+        <p>Bank: <strong>Wema Bank</strong></p>
+        <p>Account name: <strong>Cash and Win</strong></p>
+        <p>Account number: <strong>0440877006</strong></p>
+        <p>Amount: <strong>₦1,000</strong></p>
+        <button type="button" class="copy-button"
+          data-copy="0440877006">Copy account number</button>
+      </div>
+
+      <div id="paypalDetails" class="payment-details" hidden>
+        <h3>PayPal payment</h3>
+        <p>PayPal account: <strong>lemakcompany26@gmail.com</strong></p>
+        <p>Amount: <strong>$5 USD</strong></p>
+        <button type="button" class="copy-button"
+          data-copy="lemakcompany26@gmail.com">Copy PayPal email</button>
+      </div>
+
+      <form id="depositForm">
+        <label for="payerName">Payer full name</label>
+        <input id="payerName" required maxlength="120">
+
+        <label for="paymentReference">Transfer reference / PayPal transaction ID</label>
+        <input id="paymentReference" required maxlength="150">
+
+        <label for="transferDate">Payment date</label>
+        <input id="transferDate" type="date">
+
+        <button type="submit">Submit payment for verification</button>
+        <p id="depositFeedback" class="feedback" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Request your prize payout</h2>
+      <p class="muted">
+        Complete your details carefully. Payouts are reviewed and transferred manually.
+      </p>
+
+      <form id="payoutForm">
+        <label for="fullName">Full legal name</label>
+        <input id="fullName" required maxlength="100">
+
+        <label for="email">Contact email</label>
+        <input id="email" type="email" required maxlength="254">
+
+        <label for="whatsapp">WhatsApp number with country code</label>
+        <input id="whatsapp" type="tel" required maxlength="30"
+          placeholder="+234...">
+
+        <label for="country">Country</label>
+        <select id="country" required>
+          <option value="">Choose your country</option>
+          <option>Nigeria</option>
+          <option>United States</option>
+          <option>United Kingdom</option>
+          <option>Canada</option>
+          <option>Ghana</option>
+          <option>South Africa</option>
+          <option>Kenya</option>
+          <option>Other</option>
+        </select>
+
+        <div id="bankFields" hidden>
+          <label for="bankSelect">Select Nigerian bank</label>
+          <select id="bankSelect">
+            <option value="">Loading Nigerian banks...</option>
+          </select>
+
+          <label for="accountHolder">Account holder name</label>
+          <input id="accountHolder" maxlength="120">
+
+          <label for="accountNumber">10-digit account number</label>
+          <input id="accountNumber" inputmode="numeric"
+            maxlength="10" pattern="[0-9]{10}">
+        </div>
+
+        <div id="paypalFields" hidden>
+          <label for="paypalEmail">PayPal receiving email</label>
+          <input id="paypalEmail" type="email" maxlength="254">
+        </div>
+
+        <button type="submit">Submit payout request</button>
+        <p id="payoutFeedback" class="feedback" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>My payment history</h2>
+      <button id="refreshStatus" type="button" class="secondary">
+        Refresh status
+      </button>
+      <div id="history">
+        <p class="muted">Loading your payment history...</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Messages from Cash & Win</h2>
+      <div id="userMessages">
+        <p class="muted">No messages loaded.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
