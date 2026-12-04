@@ -1,173 +1,148 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07111f">
-
   <title>Play & Win | Spin & Win Cash</title>
-
-  <meta name="description" content="Play the Spin & Win Cash quiz, unlock the prize wheel and participate in our free game.">
+  <meta name="description" content="Play Spin & Win Cash, spin the prize wheel and participate in our 40-question challenge.">
 
   <link rel="stylesheet" href="assets/css/styles.css">
 
   <style>
     :root {
-      --game-bg: #07111f;
-      --game-panel: #101e31;
-      --game-gold: #ffc857;
-      --game-blue: #1677ff;
-      --game-white: #ffffff;
-      --game-muted: #a9b8ca;
-      --game-border: rgba(255,255,255,.1);
+      --bg:#07111f;
+      --panel:#101e31;
+      --gold:#ffc857;
+      --blue:#1677ff;
+      --white:#fff;
+      --muted:#a9b8ca;
+      --border:rgba(255,255,255,.1);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing:border-box; }
 
     body {
-      background: var(--game-bg);
-      color: var(--game-white);
-      margin: 0;
-      font-family: Arial, sans-serif;
+      margin:0;
+      background:var(--bg);
+      color:var(--white);
+      font-family:Arial,sans-serif;
     }
 
     .game-background {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      overflow: hidden;
-      background: var(--game-bg);
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      overflow:hidden;
+      background:var(--bg);
     }
 
     .game-background video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: .13;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      opacity:.13;
     }
 
     .game-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background: linear-gradient(
-        135deg,
-        rgba(3,10,22,.95),
-        rgba(5,20,42,.88)
-      );
-      pointer-events: none;
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      background:linear-gradient(135deg,rgba(3,10,22,.95),rgba(5,20,42,.88));
+      pointer-events:none;
     }
 
     .game-navbar {
-      min-height: 70px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 15px 6%;
-      background: rgba(5,14,27,.94);
-      border-bottom: 1px solid var(--game-border);
+      min-height:70px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:15px 6%;
+      background:rgba(5,14,27,.94);
+      border-bottom:1px solid var(--border);
     }
 
     .game-brand {
-      color: white;
-      font-size: 19px;
-      font-weight: 900;
-      text-decoration: none;
+      color:white;
+      font-size:19px;
+      font-weight:900;
+      text-decoration:none;
     }
 
-    .game-brand span {
-      color: var(--game-gold);
-    }
+    .game-brand span { color:var(--gold); }
 
-    .game-navbar a.home-link {
-      color: white;
-      text-decoration: none;
-      font-weight: 600;
+    .home-link {
+      color:white;
+      text-decoration:none;
+      font-weight:bold;
     }
 
     .page-wrap {
-      width: min(1050px, 92%);
-      margin: 35px auto;
+      width:min(1050px,92%);
+      margin:35px auto;
     }
 
     .section-heading {
-      text-align: center;
-      margin-bottom: 30px;
+      text-align:center;
+      margin-bottom:30px;
     }
 
     .eyebrow {
-      color: var(--game-gold);
-      font-size: 12px;
-      letter-spacing: 3px;
-      font-weight: bold;
+      color:var(--gold);
+      font-size:12px;
+      letter-spacing:3px;
+      font-weight:bold;
     }
 
-    .section-heading h1 {
-      font-size: clamp(30px, 6vw, 48px);
-      margin: 12px 0;
-    }
+    h1 { font-size:clamp(30px,6vw,48px); }
 
-    .section-heading p,
-    .muted {
-      color: var(--game-muted);
-      line-height: 1.6;
-    }
+    .muted { color:var(--muted); line-height:1.6; }
 
     .game-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-      align-items: start;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:22px;
+      align-items:start;
     }
 
     .panel {
-      background: rgba(16,30,49,.96);
-      border: 1px solid var(--game-border);
-      border-radius: 18px;
-      padding: 24px;
-      margin-bottom: 22px;
-      box-shadow: 0 12px 35px rgba(0,0,0,.22);
+      background:rgba(16,30,49,.96);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:24px;
+      margin-bottom:22px;
+      box-shadow:0 12px 35px rgba(0,0,0,.22);
     }
 
-    .panel h2 {
-      margin-top: 0;
-      font-size: 22px;
-    }
-
-    .wheel-panel {
-      text-align: center;
-    }
+    .wheel-panel { text-align:center; }
 
     .wheel-wrap {
-      width: min(310px, 100%);
-      aspect-ratio: 1;
-      margin: 28px auto;
-      position: relative;
+      width:min(310px,100%);
+      aspect-ratio:1;
+      margin:28px auto;
+      position:relative;
     }
 
     .wheel-pointer {
-      position: absolute;
-      top: -13px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 5;
-      width: 0;
-      height: 0;
-      border-left: 17px solid transparent;
-      border-right: 17px solid transparent;
-      border-top: 36px solid var(--game-gold);
-      filter: drop-shadow(0 3px 5px #000);
+      position:absolute;
+      top:-13px;
+      left:50%;
+      transform:translateX(-50%);
+      z-index:5;
+      width:0;
+      height:0;
+      border-left:17px solid transparent;
+      border-right:17px solid transparent;
+      border-top:36px solid var(--gold);
+      filter:drop-shadow(0 3px 5px #000);
     }
 
     .wheel {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      border: 8px solid #f9bd44;
-      background: conic-gradient(
+      width:100%;
+      height:100%;
+      border-radius:50%;
+      border:8px solid #f9bd44;
+      background:conic-gradient(
         #1677ff 0deg 45deg,
         #102a4b 45deg 90deg,
         #ed9d20 90deg 135deg,
@@ -177,532 +152,868 @@
         #ed9d20 270deg 315deg,
         #174a78 315deg 360deg
       );
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 0 35px rgba(255,200,87,.2);
+      position:relative;
+      box-shadow:0 0 35px rgba(255,200,87,.2);
+      transition:transform 5s cubic-bezier(.12,.75,.15,1);
     }
 
     .wheel-labels {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
+      position:absolute;
+      inset:0;
+      border-radius:50%;
     }
 
     .wheel-labels span {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 95px;
-      margin-left: -47px;
-      margin-top: -12px;
-      color: white;
-      font-weight: 900;
-      font-size: 12px;
-      text-align: center;
-      text-shadow: 0 2px 3px #000;
+      position:absolute;
+      left:50%;
+      top:50%;
+      width:95px;
+      margin-left:-47px;
+      margin-top:-12px;
+      color:white;
+      font-weight:900;
+      font-size:12px;
+      text-align:center;
+      text-shadow:0 2px 3px #000;
     }
 
-    .wheel-labels span:nth-child(1) {
-      transform: rotate(22.5deg) translateY(-100px);
-    }
-
-    .wheel-labels span:nth-child(2) {
-      transform: rotate(67.5deg) translateY(-100px);
-    }
-
-    .wheel-labels span:nth-child(3) {
-      transform: rotate(112.5deg) translateY(-100px);
-    }
-
-    .wheel-labels span:nth-child(4) {
-      transform: rotate(157.5deg) translateY(-100px);
-    }
-
-    .wheel-labels span:nth-child(5) {
-      transform: rotate(202.5deg) translateY(-100px);
-    }
-
-    .wheel-labels span:nth-child(6) {
-      transform: rotate(247.5deg) translateY(-100px);
-    }
-
-    .wheel-labels span:nth-child(7) {
-      transform: rotate(292.5deg) translateY(-100px);
-    }
-
-    .wheel-labels span:nth-child(8) {
-      transform: rotate(337.5deg) translateY(-100px);
-    }
-
-    .wheel-locked {
-      opacity: .45;
-      filter: grayscale(.6);
-    }
+    .wheel-labels span:nth-child(1){transform:rotate(22.5deg) translateY(-100px)}
+    .wheel-labels span:nth-child(2){transform:rotate(67.5deg) translateY(-100px)}
+    .wheel-labels span:nth-child(3){transform:rotate(112.5deg) translateY(-100px)}
+    .wheel-labels span:nth-child(4){transform:rotate(157.5deg) translateY(-100px)}
+    .wheel-labels span:nth-child(5){transform:rotate(202.5deg) translateY(-100px)}
+    .wheel-labels span:nth-child(6){transform:rotate(247.5deg) translateY(-100px)}
+    .wheel-labels span:nth-child(7){transform:rotate(292.5deg) translateY(-100px)}
+    .wheel-labels span:nth-child(8){transform:rotate(337.5deg) translateY(-100px)}
 
     .wheel-center {
-      position: absolute;
-      width: 58px;
-      height: 58px;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%,-50%);
-      border-radius: 50%;
-      background: #fff;
-      border: 6px solid var(--game-gold);
-      z-index: 3;
+      position:absolute;
+      width:58px;
+      height:58px;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      border-radius:50%;
+      background:white;
+      border:6px solid var(--gold);
+      z-index:3;
     }
 
     .btn {
-      border: none;
-      border-radius: 10px;
-      background: var(--game-gold);
-      color: #101827;
-      font-size: 15px;
-      font-weight: 900;
-      padding: 14px 20px;
-      cursor: pointer;
+      border:none;
+      border-radius:10px;
+      background:var(--gold);
+      color:#101827;
+      font-size:15px;
+      font-weight:900;
+      padding:14px 20px;
+      cursor:pointer;
     }
 
-    .btn-full {
-      width: 100%;
-    }
+    .btn-full { width:100%; }
 
     .btn:disabled {
-      opacity: .5;
-      cursor: not-allowed;
+      opacity:.5;
+      cursor:not-allowed;
     }
 
-    .small-note {
-      font-size: 12px;
-      color: var(--game-muted);
-      line-height: 1.6;
+    .secondary-btn {
+      background:#1d3859;
+      color:white;
+      border:1px solid var(--border);
     }
 
     .form-message {
-      min-height: 22px;
-      color: var(--game-gold);
-      font-size: 14px;
-      line-height: 1.5;
+      min-height:24px;
+      color:var(--gold);
+      font-size:14px;
+      line-height:1.5;
     }
 
-    .quiz-progress {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      color: var(--game-muted);
-      font-size: 13px;
-    }
-
-    .progress-track {
-      height: 9px;
-      border-radius: 20px;
-      background: #26364b;
-      overflow: hidden;
-      margin: 15px 0 25px;
-    }
-
-    #progressBar {
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, #1677ff, #ffc857);
-      transition: width .3s;
-    }
-
-    #quizArea h3 {
-      line-height: 1.5;
-      margin-bottom: 20px;
+    .small-note {
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.6;
     }
 
     .quiz-option {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 14px;
-      margin: 10px 0;
-      border-radius: 10px;
-      border: 1px solid var(--game-border);
-      color: white;
-      background: #1a2c43;
-      cursor: pointer;
-      font-size: 14px;
+      display:block;
+      width:100%;
+      text-align:left;
+      padding:14px;
+      margin:10px 0;
+      border-radius:10px;
+      border:1px solid var(--border);
+      color:white;
+      background:#1a2c43;
+      cursor:pointer;
+      font-size:14px;
     }
 
     .quiz-option:hover:not(:disabled) {
-      border-color: var(--game-gold);
-      background: #233b58;
+      border-color:var(--gold);
+      background:#233b58;
     }
 
     .quiz-option:disabled {
-      opacity: .55;
-      cursor: wait;
+      opacity:.6;
+      cursor:not-allowed;
     }
 
-    .community-panel {
-      margin-top: 8px;
+    .progress-track {
+      height:9px;
+      border-radius:20px;
+      background:#26364b;
+      overflow:hidden;
+      margin:15px 0 25px;
     }
 
-    .panel-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+    #progressBar {
+      width:0;
+      height:100%;
+      background:linear-gradient(90deg,#1677ff,#ffc857);
+      transition:width .3s;
     }
 
-    .live-indicator {
-      color: #79e6a1;
-      font-size: 12px;
-      font-weight: bold;
+    .hidden { display:none !important; }
+
+    .form-group { margin:14px 0; }
+
+    .form-group label {
+      display:block;
+      margin-bottom:7px;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .form-group input,
+    .form-group select {
+      width:100%;
+      padding:14px;
+      background:#071525;
+      border:1px solid var(--border);
+      border-radius:10px;
+      color:white;
+      outline:none;
+    }
+
+    .form-group select option {
+      background:#071525;
+      color:white;
     }
 
     .chat-messages {
-      min-height: 120px;
-      max-height: 350px;
-      overflow-y: auto;
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(3,12,25,.65);
-      border: 1px solid var(--game-border);
-      margin: 18px 0;
+      min-height:100px;
+      max-height:300px;
+      overflow-y:auto;
+      padding:12px;
+      border-radius:12px;
+      background:rgba(3,12,25,.65);
+      border:1px solid var(--border);
+      margin:18px 0;
     }
 
     .chat-message {
-      padding: 12px 5px;
-      border-bottom: 1px solid var(--game-border);
-      line-height: 1.5;
-      overflow-wrap: anywhere;
+      padding:12px 5px;
+      border-bottom:1px solid var(--border);
+      overflow-wrap:anywhere;
     }
 
-    .chat-message strong {
-      color: var(--game-gold);
-    }
-
-    .chat-message img {
-      border-radius: 10px;
-      margin-top: 10px;
-      height: auto;
-    }
-
-    .chat-message audio {
-      display: block;
-      width: min(100%, 300px);
-      margin-top: 10px;
-    }
+    .chat-message strong { color:var(--gold); }
 
     .chat-form {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:10px;
     }
 
-    .chat-form input[type="text"] {
-      min-width: 0;
-      padding: 14px;
-      background: #071525;
-      border: 1px solid var(--game-border);
-      border-radius: 10px;
-      color: white;
-      outline: none;
-    }
-
-    .chat-media-controls {
-      grid-column: 1 / -1;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      padding-top: 8px;
-    }
-
-    .chat-media-controls input {
-      max-width: 100%;
-      color: var(--game-muted);
-      font-size: 12px;
-    }
-
-    .chat-media-controls button {
-      background: #1d3859;
-      color: white;
-      border: 1px solid var(--game-border);
-      border-radius: 8px;
-      padding: 10px 13px;
-      cursor: pointer;
-    }
-
-    .chat-media-controls span {
-      font-size: 12px;
-      color: var(--game-gold);
+    .chat-form input {
+      min-width:0;
+      padding:14px;
+      background:#071525;
+      border:1px solid var(--border);
+      border-radius:10px;
+      color:white;
     }
 
     .footer {
-      text-align: center;
-      padding: 30px 15px;
-      color: var(--game-muted);
-      border-top: 1px solid var(--game-border);
-      font-size: 13px;
+      text-align:center;
+      padding:30px 15px;
+      color:var(--muted);
+      border-top:1px solid var(--border);
+      font-size:13px;
     }
 
     .footer a {
-      color: var(--game-gold);
-      text-decoration: none;
+      color:var(--gold);
+      text-decoration:none;
     }
 
-    @media (max-width: 760px) {
-      .game-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .page-wrap {
-        margin-top: 24px;
-      }
-
-      .panel {
-        padding: 18px;
-      }
-
-      .wheel-wrap {
-        width: min(290px, 100%);
-      }
-
-      .wheel-labels span {
-        font-size: 11px;
-      }
-
-      .wheel-labels span:nth-child(n) {
-        transform-origin: center center;
-      }
+    @media(max-width:760px) {
+      .game-layout { grid-template-columns:1fr; }
+      .page-wrap { margin-top:24px; }
+      .panel { padding:18px; }
+      .wheel-wrap { width:min(290px,100%); }
     }
 
-    @media (max-width: 420px) {
-      .chat-form {
-        grid-template-columns: 1fr;
-      }
-
-      .chat-form .btn {
-        width: 100%;
-      }
+    @media(max-width:420px) {
+      .chat-form { grid-template-columns:1fr; }
+      .chat-form .btn { width:100%; }
     }
   </style>
 </head>
 
 <body>
 
-  <div class="game-background">
-    <video autoplay muted loop playsinline poster="assets/images/hero-poster.svg">
-      <source src="assets/videos/hero.mp4" type="video/mp4">
-    </video>
-  </div>
+<div class="game-background">
+  <video autoplay muted loop playsinline poster="assets/images/hero-poster.svg">
+    <source src="assets/videos/hero.mp4" type="video/mp4">
+  </video>
+</div>
 
-  <div class="game-overlay"></div>
+<div class="game-overlay"></div>
 
-  <header class="game-navbar">
-    <a class="game-brand" href="index.html">
-      SPIN <span>&</span> WIN CASH
-    </a>
+<header class="game-navbar">
+  <a class="game-brand" href="index.html">SPIN <span>&</span> WIN CASH</a>
+  <a class="home-link" href="index.html">← Back Home</a>
+</header>
 
-    <a class="home-link" href="index.html">
-      ← Back Home
-    </a>
-  </header>
+<main class="page-wrap">
 
-  <main class="page-wrap">
+  <section class="section-heading">
+    <span class="eyebrow">GAME CENTRE</span>
+    <h1>Play. Spin. Win.</h1>
+    <p class="muted">
+      Start playing immediately. No compulsory quiz before your first spin.
+      All prizes are subject to server verification and published game rules.
+    </p>
+  </section>
 
-    <section class="section-heading">
-      <span class="eyebrow">GAME CENTRE</span>
+  <section class="game-layout">
 
-      <h1>Play. Answer. Spin.</h1>
+    <!-- WHEEL -->
+    <article class="panel wheel-panel">
+      <h2>🎡 Prize Wheel</h2>
+      <p class="muted">Press the button to play.</p>
 
-      <p>
-        Complete all 10 quiz questions to unlock the prize wheel.
-        Participation is free. Read the published reward rules before playing.
-      </p>
-    </section>
+      <div class="wheel-wrap">
+        <div class="wheel-pointer"></div>
 
-    <section class="game-layout">
-
-      <!-- PRIZE WHEEL -->
-      <article class="panel wheel-panel">
-
-        <h2>🎡 Prize Wheel</h2>
-
-        <p class="muted">
-          Complete the quiz to unlock your spin.
-        </p>
-
-        <div class="wheel-wrap">
-
-          <div class="wheel-pointer"></div>
-
-          <div
-            class="wheel wheel-locked"
-            id="prizeWheel"
-            aria-label="Prize wheel"
-          >
-            <div class="wheel-labels">
-              <span>₦1,000</span>
-              <span>₦2,000</span>
-              <span>₦5,000</span>
-              <span>₦10,000</span>
-              <span>₦20,000</span>
-              <span>₦50,000</span>
-              <span>₦100,000</span>
-              <span>Try Again</span>
-            </div>
+        <div class="wheel" id="prizeWheel" aria-label="Prize wheel">
+          <div class="wheel-labels">
+            <span>₦1,000</span>
+            <span>₦2,000</span>
+            <span>₦5,000</span>
+            <span>₦10,000</span>
+            <span>₦20,000</span>
+            <span>₦50,000</span>
+            <span>₦100,000</span>
+            <span>Try Again</span>
           </div>
-
-          <div class="wheel-center"></div>
-
         </div>
 
-        <button
-          class="btn btn-full"
-          id="spinButton"
-          type="button"
-          disabled
-        >
-          Complete the quiz first
-        </button>
-
-        <p
-          class="form-message"
-          id="spinMessage"
-          aria-live="polite"
-        ></p>
-
-        <p class="small-note">
-          The server validates your spin and determines the result.
-          The wheel animation does not determine cash rewards.
-        </p>
-
-      </article>
-
-      <!-- QUIZ -->
-      <article class="panel quiz-panel">
-
-        <h2>🧠 Knowledge Challenge</h2>
-
-        <p class="muted">
-          Answer 10 questions to unlock the wheel.
-        </p>
-
-        <div class="quiz-progress">
-          <span id="questionProgress">Question 0 of 10</span>
-          <span id="scoreProgress">Score: 0</span>
-        </div>
-
-        <div class="progress-track">
-          <div id="progressBar"></div>
-        </div>
-
-        <div id="quizArea">
-          <p class="muted">Loading your quiz...</p>
-        </div>
-
-        <p
-          class="form-message"
-          id="quizMessage"
-          aria-live="polite"
-        ></p>
-
-      </article>
-
-    </section>
-
-    <!-- COMMUNITY COMMENTS -->
-    <section class="panel community-panel">
-
-      <div class="panel-heading">
-
-        <div>
-          <h2>💬 Community Live Chat</h2>
-
-          <p class="muted">
-            Share your experience with the community.
-          </p>
-        </div>
-
-        <span class="live-indicator">
-          ● Community
-        </span>
-
+        <div class="wheel-center"></div>
       </div>
 
-      <div
-        class="chat-messages"
-        id="chatMessages"
-        aria-live="polite"
-      >
-        <p class="muted">
-          Loading community messages...
-        </p>
+      <button class="btn btn-full" id="spinButton" type="button">
+        SPIN NOW
+      </button>
+
+      <p class="form-message" id="spinMessage" aria-live="polite"></p>
+
+      <p class="small-note">
+        A displayed result is not a confirmed prize until validated by the
+        server. The animation does not determine the result.
+      </p>
+    </article>
+
+    <!-- GAME INFORMATION -->
+    <article class="panel">
+      <h2>🏆 Your Game Status</h2>
+      <p class="muted">Play without completing a quiz first.</p>
+
+      <div class="form-group">
+        <label>Game status</label>
+        <input id="gameStatus" value="Ready to play" readonly>
       </div>
 
-      <form id="chatForm" class="chat-form">
+      <div class="form-group">
+        <label>Confirmed prize</label>
+        <input id="confirmedPrize" value="₦0" readonly>
+      </div>
 
+      <button class="btn btn-full" id="payoutButton" disabled>
+        GO TO PAYOUT
+      </button>
+
+      <p class="small-note">
+        Payout becomes available only after the server confirms a winning result.
+      </p>
+    </article>
+
+  </section>
+
+  <!-- PAYOUT -->
+  <section class="panel hidden" id="payoutSection">
+    <h2>💰 Claim Your Confirmed Prize</h2>
+    <p class="muted">
+      Enter your details to request payment of a server-confirmed prize.
+      Never share your PIN, password or OTP.
+    </p>
+
+    <div class="form-group">
+      <label>Confirmed prize amount</label>
+      <input id="payoutAmount" readonly>
+    </div>
+
+    <form id="payoutForm">
+
+      <div class="form-group">
+        <label for="fullName">Account holder's full name</label>
+        <input id="fullName" name="fullName" maxlength="100" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone number</label>
+        <input id="phone" name="phone" type="tel" maxlength="20" required>
+      </div>
+
+      <div class="form-group">
+        <label for="bankName">Nigerian bank</label>
+        <select id="bankName" name="bankName" required>
+          <option value="">Select your bank</option>
+          <option>Access Bank</option>
+          <option>Citibank Nigeria</option>
+          <option>Ecobank Nigeria</option>
+          <option>Fidelity Bank</option>
+          <option>First Bank of Nigeria</option>
+          <option>FCMB</option>
+          <option>Globus Bank</option>
+          <option>Guaranty Trust Bank</option>
+          <option>Heritage Bank</option>
+          <option>Keystone Bank</option>
+          <option>Moniepoint MFB</option>
+          <option>OPay</option>
+          <option>Palmpay</option>
+          <option>Polaris Bank</option>
+          <option>PremiumTrust Bank</option>
+          <option>Providus Bank</option>
+          <option>Stanbic IBTC</option>
+          <option>Standard Chartered Bank</option>
+          <option>Sterling Bank</option>
+          <option>SunTrust Bank</option>
+          <option>TAJBank</option>
+          <option>Union Bank</option>
+          <option>United Bank for Africa</option>
+          <option>Unity Bank</option>
+          <option>Wema Bank</option>
+          <option>Zenith Bank</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="accountNumber">Account number</label>
         <input
+          id="accountNumber"
+          name="accountNumber"
           type="text"
-          id="chatInput"
-          name="message"
-          maxlength="1000"
-          placeholder="Write a comment..."
-          autocomplete="off"
+          inputmode="numeric"
+          pattern="[0-9]{10}"
+          maxlength="10"
+          minlength="10"
+          placeholder="Enter 10-digit account number"
           required
         >
+      </div>
 
-        <button class="btn" type="submit">
-          Send
-        </button>
+      <button class="btn btn-full" type="submit" id="submitPayout">
+        SUBMIT PAYOUT REQUEST
+      </button>
 
-      </form>
-
+      <p class="form-message" id="payoutMessage" aria-live="polite"></p>
       <p class="small-note">
-        Image uploads must be JPG, PNG or WebP and no larger than 5 MB.
-        Voice recording requires microphone permission. Messages and media
-        must be moderated before public display.
+        Your details are submitted securely to the payout API. A request is
+        not a payment confirmation. No payment or deposit is required to claim
+        a confirmed prize.
       </p>
+    </form>
+  </section>
 
-    </section>
+  <!-- OPTIONAL 40 QUESTION QUIZ -->
+  <section class="panel">
+    <h2>🧠 Optional 40-Question Challenge</h2>
+    <p class="muted">
+      You can play this separate knowledge challenge whenever you want.
+      It is not required to spin or request a confirmed prize.
+    </p>
 
-    <!-- RULES -->
-    <section class="panel">
+    <button class="btn secondary-btn" id="startQuizButton">
+      START 40-QUESTION CHALLENGE
+    </button>
 
-      <h2>📋 Important Game Rules</h2>
+    <div id="quizSection" class="hidden">
+      <div class="progress-track">
+        <div id="progressBar"></div>
+      </div>
 
-      <ul class="muted">
-        <li>There is no registration or login requirement.</li>
-        <li>Participation in the quiz is free.</li>
-        <li>Complete the 10-question challenge before spinning.</li>
-        <li>Only server-confirmed results are valid.</li>
-        <li>Prize availability and winning odds must be published transparently.</li>
-        <li>A displayed prize is not a confirmed cash withdrawal.</li>
-        <li>Do not post passwords, bank details or private information in chat.</li>
-      </ul>
+      <p class="muted" id="quizProgress">Question 0 of 40</p>
+      <h3 id="quizQuestion"></h3>
+      <div id="quizOptions"></div>
+      <p class="form-message" id="quizMessage" aria-live="polite"></p>
+      <p id="quizScore" class="muted"></p>
+    </div>
+  </section>
 
-      <p class="small-note">
-        Please review the
-        <a href="terms.html">Terms and Conditions</a>
-        and
-        <a href="privacy.html">Privacy Policy</a>
-        before participating.
-      </p>
+  <!-- COMMUNITY -->
+  <section class="panel">
+    <h2>💬 Community Chat</h2>
+    <p class="muted">Share your experience with other players.</p>
 
-    </section>
+    <div id="chatMessages" class="chat-messages">
+      <p class="muted">Community messages will appear here.</p>
+    </div>
 
-  </main>
+    <form id="chatForm" class="chat-form">
+      <input
+        id="chatInput"
+        name="message"
+        type="text"
+        maxlength="1000"
+        placeholder="Write a comment..."
+        required
+      >
+      <button class="btn" type="submit">Send</button>
+    </form>
 
-  <footer class="footer">
-    <p>© <span id="year"></span> Spin & Win Cash. All rights reserved.</p>
+    <p class="small-note">
+      Do not post passwords, OTPs, PINs or private banking details.
+    </p>
+  </section>
 
-    <a href="index.html">Home</a>
-    ·
-    <a href="terms.html">Terms</a>
-    ·
-    <a href="privacy.html">Privacy</a>
-  </footer>
+  <section class="panel">
+    <h2>📋 Game Rules</h2>
+    <ul class="muted">
+      <li>Players can start without answering compulsory quiz questions.</li>
+      <li>Only server-confirmed prizes are valid.</li>
+      <li>Prize amounts, odds and eligibility rules must be published.</li>
+      <li>Never pay a fee to unlock a prize or claim a confirmed payout.</li>
+      <li>Do not share your banking PIN, OTP or password.</li>
+    </ul>
+    <p class="small-note">
+      Read our <a href="terms.html">Terms</a> and
+      <a href="privacy.html">Privacy Policy</a>.
+    </p>
+  </section>
 
-  <script src="assets/js/api.js"></script>
-  <script src="assets/js/common.js"></script>
-  <script src="assets/js/spin.js"></script>
+</main>
+
+<footer class="footer">
+  <p>© <span id="year"></span> Spin & Win Cash. All rights reserved.</p>
+  <a href="index.html">Home</a> ·
+  <a href="terms.html">Terms</a> ·
+  <a href="privacy.html">Privacy</a>
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/common.js"></script>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+$("year").textContent = new Date().getFullYear();
+
+let confirmedWin = null;
+let spinning = false;
+let spinCount = 0;
+
+const wheel = $("prizeWheel");
+const spinButton = $("spinButton");
+const spinMessage = $("spinMessage");
+
+function showMessage(element, message) {
+  element.textContent = message;
+}
+
+function setStatus(message) {
+  $("gameStatus").value = message;
+}
+
+function getApiUrl(path) {
+  return path.startsWith("/") ? path : "/" + path;
+}
+
+async function apiRequest(path, options = {}) {
+  const response = await fetch(getApiUrl(path), {
+    credentials: "same-origin",
+    ...options,
+    headers: {
+      ...(options.body ? {"Content-Type":"application/json"} : {}),
+      ...(options.headers || {})
+    }
+  });
+
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("The server returned an invalid response.");
+  }
+
+  if (!response.ok || data.success === false) {
+    throw new Error(data.error || "Request failed. Please try again.");
+  }
+
+  return data;
+}
+
+/*
+ * The prize wheel cannot award money on its own.
+ * The server must determine and confirm the actual outcome.
+ */
+spinButton.addEventListener("click", async () => {
+  if (spinning) return;
+
+  spinning = true;
+  spinButton.disabled = true;
+  confirmedWin = null;
+  $("payoutButton").disabled = true;
+  $("payoutSection").classList.add("hidden");
+  $("confirmedPrize").value = "₦0";
+  setStatus("Checking spin eligibility...");
+  showMessage(spinMessage, "Please wait while your spin is validated.");
+
+  try {
+    const result = await apiRequest("/api/spin", {
+      method: "POST",
+      body: JSON.stringify({})
+    });
+
+    if (!result.success) {
+      throw new Error(result.error || "Spin was not approved.");
+    }
+
+    const amount = Number(result.amount ?? result.prize?.amount ?? 0);
+    const won = result.won === true || amount > 0;
+
+    if (!Number.isFinite(amount) || amount < 0) {
+      throw new Error("The server returned an invalid prize.");
+    }
+
+    spinCount++;
+
+    const segments = 8;
+    const selectedSegment = Number(result.segmentIndex);
+    const segment = Number.isInteger(selectedSegment) &&
+      selectedSegment >= 0 && selectedSegment < segments
+      ? selectedSegment
+      : Math.floor(Math.random() * segments);
+
+    const segmentAngle = 360 / segments;
+    const targetAngle = 360 - (segment * segmentAngle + segmentAngle / 2);
+
+    const currentRotation = Number(
+      wheel.dataset.rotation || 0
+    );
+
+    const finalRotation =
+      currentRotation +
+      360 * 6 +
+      ((targetAngle - (currentRotation % 360) + 360) % 360);
+
+    wheel.style.transform = `rotate(${finalRotation}deg)`;
+    wheel.dataset.rotation = String(finalRotation);
+
+    await new Promise(resolve => setTimeout(resolve, 5100));
+
+    if (won) {
+      if (!result.winId && !result.id) {
+        throw new Error(
+          "The server did not provide a verified win reference. Contact support."
+        );
+      }
+
+      confirmedWin = {
+        winId: result.winId || result.id,
+        amount
+      };
+
+      $("confirmedPrize").value =
+        "₦" + amount.toLocaleString("en-NG");
+
+      $("payoutAmount").value =
+        "₦" + amount.toLocaleString("en-NG");
+
+      $("payoutButton").disabled = false;
+      setStatus("Win confirmed by server");
+      showMessage(
+        spinMessage,
+        "Congratulations! Your prize was confirmed. Continue to payout."
+      );
+    } else {
+      setStatus("Spin completed");
+      showMessage(
+        spinMessage,
+        result.message || "No prize this time. You can try again when eligible."
+      );
+    }
+
+  } catch (error) {
+    setStatus("Unable to complete spin");
+    showMessage(spinMessage, error.message);
+  } finally {
+    spinning = false;
+    spinButton.disabled = false;
+  }
+});
+
+$("payoutButton").addEventListener("click", () => {
+  if (!confirmedWin) return;
+
+  $("payoutSection").classList.remove("hidden");
+  $("payoutSection").scrollIntoView({behavior:"smooth"});
+});
+
+/*
+ * Payouts require a verified win reference.
+ * The backend must validate ownership, amount and eligibility.
+ */
+$("payoutForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!confirmedWin) {
+    showMessage($("payoutMessage"), "No confirmed prize is available.");
+    return;
+  }
+
+  const button = $("submitPayout");
+  button.disabled = true;
+  showMessage($("payoutMessage"), "Submitting your payout request...");
+
+  const payload = {
+    winId: confirmedWin.winId,
+    fullName: $("fullName").value.trim(),
+    phone: $("phone").value.trim(),
+    bankName: $("bankName").value,
+    accountNumber: $("accountNumber").value.trim()
+  };
+
+  try {
+    const result = await apiRequest("/api/payout", {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+
+    showMessage(
+      $("payoutMessage"),
+      result.message || "Payout request submitted for verification."
+    );
+
+    $("payoutForm").reset();
+    $("payoutAmount").value =
+      "₦" + confirmedWin.amount.toLocaleString("en-NG");
+
+  } catch (error) {
+    showMessage($("payoutMessage"), error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+/* OPTIONAL 40-QUESTION CHALLENGE */
+
+const questions = [
+  {q:"What is the capital of Nigeria?",o:["Lagos","Abuja","Kano","Ibadan"],a:1},
+  {q:"Which planet is known as the Red Planet?",o:["Venus","Mars","Jupiter","Mercury"],a:1},
+  {q:"How many days are in a leap year?",o:["365","366","364","360"],a:1},
+  {q:"What is the largest ocean?",o:["Atlantic","Indian","Pacific","Arctic"],a:2},
+  {q:"Which language is used to structure web pages?",o:["HTML","SQL","Python","C++"],a:0},
+  {q:"What is 12 × 8?",o:["86","96","108","88"],a:1},
+  {q:"Which animal is the largest land mammal?",o:["Lion","Elephant","Giraffe","Rhino"],a:1},
+  {q:"How many colours are in a traditional rainbow?",o:["5","6","7","8"],a:2},
+  {q:"Which gas do plants absorb?",o:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],a:2},
+  {q:"What is the currency of Japan?",o:["Yuan","Yen","Won","Dollar"],a:1},
+  {q:"Which is the largest continent?",o:["Africa","Europe","Asia","Australia"],a:2},
+  {q:"What is H2O commonly called?",o:["Salt","Water","Oxygen","Hydrogen"],a:1},
+  {q:"Which organ pumps blood?",o:["Liver","Heart","Lungs","Kidney"],a:1},
+  {q:"How many sides does a hexagon have?",o:["5","6","7","8"],a:1},
+  {q:"Which country is famous for the Eiffel Tower?",o:["Italy","France","Spain","Germany"],a:1},
+  {q:"What is 100 divided by 4?",o:["20","25","30","40"],a:1},
+  {q:"Which device stores computer data?",o:["Monitor","SSD","Keyboard","Mouse"],a:1},
+  {q:"What is the opposite of ancient?",o:["Old","Modern","Historic","Past"],a:1},
+  {q:"Which is a primary colour of light?",o:["Red","Brown","Pink","Grey"],a:0},
+  {q:"How many hours are in one day?",o:["12","18","24","36"],a:2},
+  {q:"Which country has the city of Cairo?",o:["Egypt","Kenya","Ghana","Morocco"],a:0},
+  {q:"What is the boiling point of water at sea level?",o:["50°C","75°C","100°C","120°C"],a:2},
+  {q:"Which bird is known for mimicking sounds?",o:["Eagle","Parrot","Owl","Penguin"],a:1},
+  {q:"What is the first month of the year?",o:["March","January","June","April"],a:1},
+  {q:"Which tool is used to measure temperature?",o:["Ruler","Thermometer","Compass","Scale"],a:1},
+  {q:"Which is the fastest land animal?",o:["Cheetah","Horse","Lion","Leopard"],a:0},
+  {q:"How many minutes are in an hour?",o:["30","45","60","90"],a:2},
+  {q:"Which planet is closest to the Sun?",o:["Earth","Mercury","Mars","Saturn"],a:1},
+  {q:"What is the main language spoken in Brazil?",o:["Spanish","Portuguese","French","English"],a:1},
+  {q:"Which shape has three sides?",o:["Square","Triangle","Circle","Pentagon"],a:1},
+  {q:"What does CPU stand for?",o:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Power Unit"],a:0},
+  {q:"Which ocean is between Africa and Australia?",o:["Pacific","Atlantic","Indian","Arctic"],a:2},
+  {q:"What is the square root of 81?",o:["7","8","9","10"],a:2},
+  {q:"Which metal is liquid at room temperature?",o:["Iron","Mercury","Copper","Gold"],a:1},
+  {q:"Which season comes after summer?",o:["Spring","Winter","Autumn","Monsoon"],a:2},
+  {q:"What is the largest planet in our solar system?",o:["Earth","Saturn","Jupiter","Neptune"],a:2},
+  {q:"Which instrument has black and white keys?",o:["Guitar","Piano","Drum","Flute"],a:1},
+  {q:"What is the capital of Ghana?",o:["Accra","Kumasi","Tamale","Lagos"],a:0},
+  {q:"How many continents are commonly recognized?",o:["5","6","7","8"],a:2},
+  {q:"Which part of a plant usually absorbs water?",o:["Flower","Leaf","Root","Fruit"],a:2}
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+let quizStarted = false;
+
+$("startQuizButton").addEventListener("click", () => {
+  quizIndex = 0;
+  quizScore = 0;
+  quizStarted = true;
+  $("quizSection").classList.remove("hidden");
+  $("startQuizButton").classList.add("hidden");
+  renderQuestion();
+  $("quizSection").scrollIntoView({behavior:"smooth"});
+});
+
+function renderQuestion() {
+  if (quizIndex >= questions.length) {
+    $("quizQuestion").textContent = "Challenge completed!";
+    $("quizOptions").innerHTML = "";
+    $("quizProgress").textContent = "40 of 40 questions completed";
+    $("progressBar").style.width = "100%";
+    $("quizScore").textContent =
+      "Your score: " + quizScore + " out of 40.";
+    $("quizMessage").textContent =
+      "Thank you for completing the optional challenge.";
+    $("startQuizButton").textContent = "PLAY AGAIN";
+    $("startQuizButton").classList.remove("hidden");
+    return;
+  }
+
+  const question = questions[quizIndex];
+
+  $("quizProgress").textContent =
+    "Question " + (quizIndex + 1) + " of 40";
+
+  $("progressBar").style.width =
+    (quizIndex / 40 * 100) + "%";
+
+  $("quizQuestion").textContent = question.q;
+  $("quizOptions").innerHTML = "";
+  $("quizMessage").textContent = "";
+  $("quizScore").textContent = "Score: " + quizScore;
+
+  question.o.forEach((option,index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "quiz-option";
+    button.textContent = option;
+
+    button.addEventListener("click", () => {
+      if (button.disabled) return;
+
+      [...$("quizOptions").children].forEach(b => {
+        b.disabled = true;
+      });
+
+      if (index === question.a) {
+        quizScore++;
+        $("quizMessage").textContent = "Correct answer!";
+      } else {
+        $("quizMessage").textContent =
+          "Not quite. The correct answer is " + question.o[question.a] + ".";
+      }
+
+      $("quizScore").textContent = "Score: " + quizScore;
+
+      setTimeout(() => {
+        quizIndex++;
+        renderQuestion();
+      }, 900);
+    });
+
+    $("quizOptions").appendChild(button);
+  });
+}
+
+/* COMMUNITY API INTEGRATION */
+
+$("chatForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const input = $("chatInput");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  const button = $("chatForm").querySelector("button");
+  button.disabled = true;
+
+  try {
+    await apiRequest("/api/comments", {
+      method:"POST",
+      body:JSON.stringify({message})
+    });
+
+    input.value = "";
+    await loadComments();
+
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+async function loadComments() {
+  try {
+    const result = await apiRequest("/api/comments", {
+      method:"GET"
+    });
+
+    const container = $("chatMessages");
+    container.replaceChildren();
+
+    const comments = Array.isArray(result.comments)
+      ? result.comments
+      : [];
+
+    if (!comments.length) {
+      const empty = document.createElement("p");
+      empty.className = "muted";
+      empty.textContent = "No messages yet. Start the conversation.";
+      container.appendChild(empty);
+      return;
+    }
+
+    comments.forEach(comment => {
+      const item = document.createElement("div");
+      item.className = "chat-message";
+
+      const name = document.createElement("strong");
+      name.textContent = comment.name || "Player";
+
+      const content = document.createElement("p");
+      content.textContent = comment.message || "";
+
+      item.append(name,content);
+      container.appendChild(item);
+    });
+
+  } catch {
+    $("chatMessages").textContent =
+      "Community chat is temporarily unavailable.";
+  }
+}
+
+loadComments();
+</script>
 
 </body>
-</html>
+        </html>
