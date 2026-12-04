@@ -9,13 +9,6 @@ import {
 } from "../_lib/http.js";
 import { requireAdmin } from "../_lib/admin-auth.js";
 
-const ALLOWED = [
-  "pending_review",
-  "processing",
-  "rejected",
-  "paid"
-];
-
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return methodNotAllowed(res, ["POST"]);
@@ -36,16 +29,18 @@ export default async function handler(req, res) {
       return fail(res, 400, "Invalid payout ID.");
     }
 
-    if (!ALLOWED.includes(status)) {
+    if (!["pending_review", "processing", "rejected", "paid"].includes(status)) {
       return fail(res, 400, "Invalid payout status.");
     }
 
-    if (status === "paid" && reference.length < 4) {
-      return fail(
-        res,
-        400,
-        "Enter the actual bank transfer reference before marking paid."
-      );
+    if (status === "paid") {
+      if (reference.length < 4 || reference.length > 150) {
+        return fail(res, 400, "Enter the actual transfer reference.");
+      }
+
+      if (body.transferConfirmed !== true) {
+        return fail(res, 400, "Confirm that the transfer was actually completed.");
+      }
     }
 
     const db = sql();
@@ -54,11 +49,15 @@ export default async function handler(req, res) {
       UPDATE payout_requests
       SET
         status = ${status},
+        transfer_reference = ${
+          status === "paid" ? reference : null
+        },
         admin_notes = ${notes},
         updated_at = NOW()
       WHERE id = ${id}
         AND status <> 'paid'
-      RETURNING id, session_id, spin_id, amount, status
+      RETURNING id, session_id, spin_id, amount, currency,
+                status, transfer_reference
     `;
 
     if (!rows.length) {
@@ -82,10 +81,7 @@ export default async function handler(req, res) {
         ${"payout_" + status},
         'payout',
         ${id},
-        ${JSON.stringify({
-          transferReference: status === "paid" ? reference : null,
-          notes
-        })}
+        ${JSON.stringify({ transferReference: status === "paid" ? reference : null, notes })}
       )
     `;
 
