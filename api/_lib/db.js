@@ -20,3 +20,4 @@ export async function checkDatabase() {
   const result = await sql`SELECT NOW() AS server_time`;
   return result[0];
 }
+export const sql = getDb;
