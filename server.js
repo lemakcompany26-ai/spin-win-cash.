@@ -4,6 +4,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 
 import sessionHandler from "./api/session.js";
+import spinHandler from "./api/game/spin.js";
 
 dotenv.config();
 
@@ -32,20 +33,12 @@ app.get("/", (req, res) => {
   });
 });
 
-// Existing session API
 app.all("/api/session", async (req, res) => {
-  try {
-    await sessionHandler(req, res);
-  } catch (error) {
-    console.error("Session route error:", error);
+  await sessionHandler(req, res);
+});
 
-    if (!res.headersSent) {
-      res.status(500).json({
-        success: false,
-        error: "Session service temporarily unavailable."
-      });
-    }
-  }
+app.all("/api/game/spin", async (req, res) => {
+  await spinHandler(req, res);
 });
 
 const PORT = process.env.PORT || 10000;
