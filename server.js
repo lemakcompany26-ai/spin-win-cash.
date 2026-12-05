@@ -1,7 +1,11 @@
 
 import express from "express";
 import cors from "cors";
-import cookieParser from "cookie-parser";
+import dotenv from "dotenv";
+
+import sessionHandler from "./api/session.js";
+
+dotenv.config();
 
 const app = express();
 
@@ -13,10 +17,9 @@ app.use(cors({
 }));
 
 app.use(express.json({ limit: "1mb" }));
-app.use(cookieParser());
 
 app.get("/health", (req, res) => {
-  res.json({
+  res.status(200).json({
     success: true,
     message: "Cash & Win backend is running"
   });
@@ -29,8 +32,24 @@ app.get("/", (req, res) => {
   });
 });
 
+// Existing session API
+app.all("/api/session", async (req, res) => {
+  try {
+    await sessionHandler(req, res);
+  } catch (error) {
+    console.error("Session route error:", error);
+
+    if (!res.headersSent) {
+      res.status(500).json({
+        success: false,
+        error: "Session service temporarily unavailable."
+      });
+    }
+  }
+});
+
 const PORT = process.env.PORT || 10000;
 
 app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Cash & Win API running on port ${PORT}`);
+  console.log(`Cash & Win API listening on port ${PORT}`);
 });
