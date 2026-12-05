@@ -6,7 +6,7 @@ import dotenv from "dotenv";
 import sessionHandler from "./api/session.js";
 import spinHandler from "./api/game/spin.js";
 import quizCurrentHandler from "./api/quiz/current.js";
-
+import quizAnswerHandler from "./api/quiz/answer.js";
 dotenv.config();
 
 const app = express();
@@ -44,6 +44,10 @@ app.all("/api/game/spin", async (req, res) => {
 
 app.all("/api/quiz/current", async (req, res) => {
   await quizCurrentHandler(req, res);
+});
+
+app.all("/api/quiz/answer", async (req, res) => {
+  await quizAnswerHandler(req, res);
 });
 
 const PORT = process.env.PORT || 10000;
