@@ -14,6 +14,7 @@ import spinHandler from "./api/game/spin.js";
 import quizCurrentHandler from "./api/quiz/current.js";
 import quizAnswerHandler from "./api/quiz/answer.js";
 
+import communityPresenceHandler from "./api/community/presence.js";
 import communityMessagesHandler from "./api/community/messages.js";
 
 import depositSubmitHandler from "./api/deposit/submit.js";
@@ -122,6 +123,12 @@ registerRoute(
   "/api/community/messages",
   ["GET", "POST"],
   communityMessagesHandler
+);
+
+registerRoute(
+  "/api/community/presence",
+  ["GET", "POST"],
+  communityPresenceHandler
 );
 
 // DEPOSITS AND PAYOUTS
