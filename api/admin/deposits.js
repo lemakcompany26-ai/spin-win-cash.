@@ -1,5 +1,6 @@
 
 import { sql } from "../_lib/db.js";
+
 import {
   setJson,
   methodNotAllowed,
@@ -34,17 +35,43 @@ export default async function handler(req, res) {
         transfer_date,
         status,
         admin_notes,
-        created_at
+        receipt_public_id,
+        receipt_filename,
+        receipt_mime_type,
+        receipt_bytes,
+        receipt_uploaded_at,
+        created_at,
+        updated_at
       FROM manual_deposit_requests
-      ORDER BY created_at DESC
+      ORDER BY
+        CASE WHEN status = 'pending_review' THEN 0 ELSE 1 END,
+        created_at DESC
       LIMIT 200
     `;
 
+    const deposits = rows.map(row => ({
+      ...row,
+      receipt: row.receipt_public_id
+        ? {
+            available: true,
+            filename: row.receipt_filename,
+            mimeType: row.receipt_mime_type,
+            sizeBytes: Number(row.receipt_bytes || 0),
+            uploadedAt: row.receipt_uploaded_at
+          }
+        : {
+            available: false
+          }
+    }));
+
     return setJson(res, 200, {
       success: true,
-      deposits: rows
+      total: deposits.length,
+      deposits
     });
+
   } catch (error) {
+    console.error("Admin deposits error:", error);
     return serverError(res, error);
   }
 }
