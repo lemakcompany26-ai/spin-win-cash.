@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05070d">
+  <title>Contact Us | Spin & Win Cash</title>
+  <meta name="description" content="Contact Spin & Win Cash support for assistance with your account, spins, quiz, payments and prize requests.">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    .contact-hero {
+      padding: 85px 20px 65px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(38,125,255,.22), transparent 55%),
+        #05070d;
+    }
+
+    .contact-hero h1 {
+      font-size: clamp(36px, 6vw, 58px);
+      margin: 15px 0;
+      line-height: 1.1;
+    }
+
+    .contact-hero p {
+      max-width: 650px;
+      margin: auto;
+      color: var(--muted);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .contact-card {
+      padding: 28px;
+      background: linear-gradient(145deg, #121e32, #090f1a);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+
+    .contact-card h3 {
+      margin-top: 0;
+      color: var(--cyan);
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .contact-icon {
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      background: rgba(38,125,255,.15);
+      color: var(--cyan);
+      border-radius: 13px;
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .contact-form {
+      padding: 30px;
+      background: linear-gradient(145deg, #121e32, #090f1a);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    .contact-form h2 {
+      margin-top: 0;
+    }
+
+    .contact-form textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .contact-form .btn {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .contact-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 760px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-form,
+      .contact-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="navbar site-header">
+  <a href="index.html" class="brand">
+    <span class="brand-mark">S</span>
+    <span>SPIN & WIN CASH</span>
+  </a>
+
+  <button class="menu-toggle" aria-label="Open navigation">☰</button>
+
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#about">About</a>
+    <a href="spin.html">Play Game</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="contact-hero">
+    <span class="eyebrow">WE ARE HERE TO HELP</span>
+    <h1>Let's Talk <span class="gold-text">.</span></h1>
+    <p>
+      Have a question, need assistance or want to report a problem?
+      Contact the Spin & Win Cash support team. We are ready to listen.
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+
+      <div>
+        <div class="contact-card">
+          <div class="contact-icon">✉</div>
+          <h3>Email Support</h3>
+          <p>Send us your questions and support requests.</p>
+          <a class="blue-text" href="mailto:cash%26win.cash@support.com">
+            cash&win.cash@support.com
+          </a>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">☎</div>
+          <h3>Call Support</h3>
+          <p>Contact our support line for assistance.</p>
+          <a class="blue-text" href="tel:+16813075876">
+            +1 681 307 5876
+          </a>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">◉</div>
+          <h3>WhatsApp Support</h3>
+          <p>Message our support team on WhatsApp.</p>
+          <a class="btn btn-outline"
+             href="https://wa.me/16813075876"
+             target="_blank"
+             rel="noopener noreferrer">
+            Chat on WhatsApp
+          </a>
+        </div>
+
+        <div class="contact-card">
+          <h3>What can we help with?</h3>
+          <p>• Spin and game issues</p>
+          <p>• Country and currency selection</p>
+          <p>• Quiz and verification questions</p>
+          <p>• Payment receipt submissions</p>
+          <p>• Prize and payout enquiries</p>
+          <p>• Account security and privacy</p>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <span class="eyebrow">SEND A MESSAGE</span>
+        <h2>Contact Support</h2>
+        <p class="muted">
+          Complete the form below. Your email application will open
+          with your message ready to send.
+        </p>
+
+        <form id="contactForm">
+          <label for="name">Full Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your full name"
+            maxlength="100"
+            required
+          >
+
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            maxlength="150"
+            required
+          >
+
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject" required>
+            <option value="">Select a subject</option>
+            <option>General Enquiry</option>
+            <option>Game or Spin Problem</option>
+            <option>Quiz or Verification</option>
+            <option>Payment Receipt</option>
+            <option>Prize or Payout</option>
+            <option>Privacy or Security</option>
+            <option>Other</option>
+          </select>
+
+          <label for="message">Your Message</label>
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Explain how we can help you..."
+            maxlength="3000"
+            required
+          ></textarea>
+
+          <button type="submit" class="btn">
+            Send Message →
+          </button>
+
+          <p class="contact-note">
+            This form opens your email application. It does not
+            automatically submit information to our server.
+            Do not include passwords, OTPs or private banking credentials.
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container text-center">
+      <span class="eyebrow">OUR COMMITMENT</span>
+      <h2>Every Message Matters</h2>
+      <p>
+        We aim to provide clear communication, respectful support
+        and transparent information to our community.
+      </p>
+
+      <div class="contact-links" style="justify-content:center">
+        <a href="privacy.html" class="btn btn-outline">Privacy Policy</a>
+        <a href="terms.html" class="btn btn-outline">Terms & Conditions</a>
+        <a href="spin.html" class="btn">Play Now</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-row">
+    <div>
+      <a href="index.html" class="brand">SPIN & WIN CASH</a>
+      <p>Entertainment, opportunity and a vision to make a difference.</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <hr>
+    <p>© <span id="year"></span> Spin & Win Cash. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="assets/js/landing.js"></script>
+
+<script>
+  document.getElementById("contactForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value;
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !subject || !message) {
+      alert("Please complete all fields.");
+      return;
+    }
+
+    const body =
+      "Name: " + name + "\n" +
+      "Email: " + email + "\n\n" +
+      "Message:\n" + message;
+
+    const mailto =
+      "mailto:cash%26win.cash@support.com" +
+      "?subject=" + encodeURIComponent("Spin & Win Cash - " + subject) +
+      "&body=" + encodeURIComponent(body);
+
+    window.location.href = mailto;
+  });
+</script>
+
+</body>
+</html>
