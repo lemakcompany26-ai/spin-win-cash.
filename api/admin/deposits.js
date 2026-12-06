@@ -35,34 +35,51 @@ export default async function handler(req, res) {
         transfer_date,
         status,
         admin_notes,
-        receipt_public_id,
         receipt_filename,
         receipt_mime_type,
         receipt_bytes,
         receipt_uploaded_at,
         created_at,
-        updated_at
+        updated_at,
+        CASE
+          WHEN receipt_public_id IS NOT NULL THEN TRUE
+          ELSE FALSE
+        END AS receipt_available
       FROM manual_deposit_requests
       ORDER BY
-        CASE WHEN status = 'pending_review' THEN 0 ELSE 1 END,
+        CASE
+          WHEN status = 'pending_review' THEN 0
+          ELSE 1
+        END,
         created_at DESC
       LIMIT 200
     `;
 
-    const deposits = rows.map(row => ({
-      ...row,
-      receipt: row.receipt_public_id
-        ? {
-            available: true,
-            filename: row.receipt_filename,
-            mimeType: row.receipt_mime_type,
-            sizeBytes: Number(row.receipt_bytes || 0),
-            uploadedAt: row.receipt_uploaded_at
-          }
-        : {
-            available: false
-          }
-    }));
+    const deposits = rows.map(row => {
+      const {
+        receipt_available,
+        receipt_filename,
+        receipt_mime_type,
+        receipt_bytes,
+        receipt_uploaded_at,
+        ...deposit
+      } = row;
+
+      return {
+        ...deposit,
+        receipt: receipt_available
+          ? {
+              available: true,
+              filename: receipt_filename,
+              mimeType: receipt_mime_type,
+              sizeBytes: Number(receipt_bytes || 0),
+              uploadedAt: receipt_uploaded_at
+            }
+          : {
+              available: false
+            }
+      };
+    });
 
     return setJson(res, 200, {
       success: true,
