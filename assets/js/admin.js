@@ -2,19 +2,22 @@
 const $ = id => document.getElementById(id);
 
 async function api(url, options = {}) {
+  const headers = { ...(options.headers || {}) };
+
+  if (!(options.body instanceof FormData)) {
+    headers["Content-Type"] = "application/json";
+  }
+
   const response = await fetch(url, {
     credentials: "same-origin",
     ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...(options.headers || {})
-    }
+    headers
   });
 
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    throw new Error(data.error || "Request failed.");
+    throw new Error(data.message || data.error || "Request failed.");
   }
 
   return data;
@@ -114,28 +117,79 @@ async function loadDeposits() {
   const data = await api("/api/admin/deposits");
 
   $("depositList").innerHTML = data.deposits.length
-    ? data.deposits.map(item => recordCard(
-        `${item.currency} ${item.amount} — ${item.payment_method}`,
-        `
-          <p>Name: ${escapeHtml(item.depositor_name)}</p>
-          <p>Reference: ${escapeHtml(item.transfer_reference)}</p>
-          <p>Date: ${escapeHtml(item.transfer_date || "Not supplied")}</p>
-          <p>Status: ${escapeHtml(item.status)}</p>
-          <p>ID: ${escapeHtml(item.id)}</p>
-        `,
-        item.status === "pending_review" ? `
-          <button class="success"
-            onclick="reviewDeposit('${item.id}','approved')">
-            Approve after bank verification
-          </button>
-          <button class="danger"
-            onclick="reviewDeposit('${item.id}','rejected')">
-            Reject
-          </button>
-        ` : ""
-      )).join("")
+    ? data.deposits.map(item => {
+        const receipt = item.receipt?.available
+          ? `
+            <p>
+              Receipt: ${escapeHtml(item.receipt.filename)}
+              (${escapeHtml(item.receipt.mimeType || "File")})
+            </p>
+            <p>
+              Size: ${(
+                Number(item.receipt.sizeBytes || 0) / 1024
+              ).toFixed(1)} KB
+            </p>
+            <button type="button"
+              onclick="viewReceipt('${item.id}')">
+              View payment receipt
+            </button>
+          `
+          : "<p>No receipt uploaded.</p>";
+
+        return recordCard(
+          `${item.currency} ${item.amount} — ${item.payment_method}`,
+          `
+            <p>Name: ${escapeHtml(item.depositor_name)}</p>
+            <p>Reference: ${escapeHtml(item.transfer_reference)}</p>
+            <p>Date: ${escapeHtml(item.transfer_date || "Not supplied")}</p>
+            <p>Status: ${escapeHtml(item.status)}</p>
+            <p>ID: ${escapeHtml(item.id)}</p>
+            ${receipt}
+          `,
+          item.status === "pending_review" ? `
+            <button class="success"
+              onclick="reviewDeposit('${item.id}','approved')">
+              Approve after bank verification
+            </button>
+            <button class="danger"
+              onclick="reviewDeposit('${item.id}','rejected')">
+              Reject
+            </button>
+          ` : ""
+        );
+      }).join("")
     : "<p>No deposit requests yet.</p>";
 }
+
+window.viewReceipt = async id => {
+  try {
+    showMessage("Opening secure receipt...");
+
+    const data = await api(
+      `/api/admin/receipt-view?id=${encodeURIComponent(id)}`
+    );
+
+    if (!data.success || !data.receipt?.url) {
+      throw new Error("Receipt link could not be generated.");
+    }
+
+    const opened = window.open(
+      data.receipt.url,
+      "_blank",
+      "noopener,noreferrer"
+    );
+
+    if (!opened) {
+      await navigator.clipboard.writeText(data.receipt.url);
+      showMessage("Popup blocked. Temporary receipt link copied.");
+      return;
+    }
+
+    showMessage("Receipt opened. Its secure link expires in 5 minutes.");
+  } catch (error) {
+    showMessage(error.message);
+  }
+};
 
 window.reviewDeposit = async (id, decision) => {
   let bankVerified = false;
