@@ -896,3 +896,128 @@ hr {
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
 }
+
+/* WINNING CELEBRATION */
+.win-celebration{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(2,8,18,.94);
+  backdrop-filter:blur(9px);
+  overflow:hidden;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .25s ease,visibility .25s ease;
+}
+.win-celebration.active{
+  opacity:1;
+  visibility:visible;
+}
+.win-card{
+  position:relative;
+  z-index:3;
+  width:min(480px,100%);
+  padding:30px 20px;
+  text-align:center;
+  border:2px solid rgba(255,200,87,.7);
+  border-radius:25px;
+  background:linear-gradient(145deg,#142d49,#071525);
+  box-shadow:0 0 60px rgba(255,200,87,.25);
+  transform:scale(.65);
+  transition:transform .45s cubic-bezier(.2,.9,.3,1.3);
+}
+.win-celebration.active .win-card{transform:scale(1)}
+.trophy-icon{
+  font-size:clamp(65px,18vw,105px);
+  line-height:1.2;
+  animation:trophyBounce .8s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 20px rgba(255,200,87,.55));
+}
+@keyframes trophyBounce{
+  from{transform:translateY(0) rotate(-5deg)}
+  to{transform:translateY(-12px) rotate(5deg)}
+}
+.win-title{
+  margin:12px 0 5px;
+  color:#ffd45a;
+  font-size:clamp(30px,8vw,48px);
+  font-weight:1000;
+  text-shadow:0 3px 20px rgba(255,200,87,.3);
+}
+.win-subtitle{
+  color:#fff;
+  font-size:16px;
+  font-weight:800;
+}
+.win-amount{
+  margin:20px 0 10px;
+  color:#42efa8;
+  font-size:clamp(32px,10vw,55px);
+  font-weight:1000;
+  opacity:0;
+  transform:scale(.3) translateY(25px);
+  text-shadow:0 0 25px rgba(50,210,150,.4);
+  overflow-wrap:anywhere;
+}
+.win-amount.reveal{
+  animation:moneyReveal .7s cubic-bezier(.15,.9,.3,1.4) forwards;
+}
+@keyframes moneyReveal{
+  0%{opacity:0;transform:scale(.3) translateY(25px)}
+  70%{opacity:1;transform:scale(1.12) translateY(-5px)}
+  100%{opacity:1;transform:scale(1) translateY(0)}
+}
+.win-status{
+  color:#d8e8f8;
+  font-size:12px;
+  line-height:1.6;
+}
+.naira-rain{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+.naira-note{
+  position:absolute;
+  top:-100px;
+  color:#a8ffc9;
+  font-size:25px;
+  font-weight:1000;
+  text-shadow:0 2px 8px #000;
+  animation:nairaFall linear forwards;
+}
+@keyframes nairaFall{
+  0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0}
+  10%{opacity:1}
+  100%{transform:translate3d(var(--drift),115vh,0) rotate(720deg);opacity:.15}
+}
+.confetti-piece{
+  position:absolute;
+  top:-20px;
+  width:9px;
+  height:15px;
+  animation:confettiFall linear forwards;
+}
+@keyframes confettiFall{
+  to{transform:translate3d(var(--drift),110vh,0) rotate(800deg);opacity:0}
+}
+#payoutSection.win-payout-open{
+  border:2px solid rgba(50,210,150,.55);
+  box-shadow:0 0 35px rgba(50,210,150,.12);
+  animation:payoutAppear .6s ease both;
+}
+@keyframes payoutAppear{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .trophy-icon,.naira-note,.confetti-piece,.win-amount.reveal{
+    animation:none!important;
+  }
+  .win-card{transition:none}
+}
