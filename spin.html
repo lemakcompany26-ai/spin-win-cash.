@@ -641,19 +641,35 @@ function setStatus(message) {
   $("gameStatus").value = message;
 }
 
-function getApiUrl(path) {
-  return path.startsWith("/") ? path : "/" + path;
-}
 
 async function apiRequest(path, options = {}) {
-  const response = await fetch(getApiUrl(path), {
-    credentials: "same-origin",
+  const response = await fetch(`${API_BASE}${path}`, {
     ...options,
+    credentials: "include",
+    cache: "no-store",
     headers: {
-      ...(options.body ? {"Content-Type":"application/json"} : {}),
+      Accept: "application/json",
+      ...(options.body ? {"Content-Type": "application/json"} : {}),
       ...(options.headers || {})
     }
   });
+
+  let data;
+
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("The server returned an invalid response.");
+  }
+
+  if (!response.ok || data.success === false) {
+    throw new Error(
+      data.error || data.message || "Request failed. Please try again."
+    );
+  }
+
+  return data;
+}
 
   let data;
   try {
