@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cash & Win - Payments</title>
+  <meta name="theme-color" content="#071426">
+  <title>Cash & Win - Payments Centre</title>
   <link rel="stylesheet" href="assets/css/wallet.css">
   <script src="assets/js/wallet.js" defer></script>
 </head>
@@ -17,20 +18,24 @@
   <main class="wrap">
     <section class="intro">
       <h1>Payments Centre</h1>
-      <p>Submit optional quiz-skip payment, request your prize payout and track your requests.</p>
+      <p>
+        Manage optional quiz-skip payments, request your prize payout
+        and track messages from our administration team.
+      </p>
     </section>
 
+    <!-- OPTIONAL QUIZ SKIP PAYMENT -->
     <section class="panel">
       <h2>Optional quiz-skip payment</h2>
       <p class="muted">
-        You can complete the 40-question quiz for free instead.
-        This payment is optional and is not a withdrawal fee.
+        You can complete the 40-question challenge for free.
+        Payment is optional and is not a withdrawal fee.
       </p>
 
       <label for="depositMethod">Choose payment method</label>
       <select id="depositMethod">
         <option value="wema_bank">Nigeria - Wema Bank (₦1,000)</option>
-        <option value="paypal">International - PayPal ($5)</option>
+        <option value="paypal">International - PayPal ($5 USD)</option>
       </select>
 
       <div id="wemaDetails" class="payment-details">
@@ -39,23 +44,35 @@
         <p>Account name: <strong>Cash and Win</strong></p>
         <p>Account number: <strong>0440877006</strong></p>
         <p>Amount: <strong>₦1,000</strong></p>
-        <button type="button" class="copy-button"
-          data-copy="0440877006">Copy account number</button>
+        <button
+          type="button"
+          class="copy-button"
+          data-copy="0440877006">
+          Copy account number
+        </button>
       </div>
 
       <div id="paypalDetails" class="payment-details" hidden>
         <h3>PayPal payment</h3>
-        <p>PayPal account: <strong>lemakcompany26@gmail.com</strong></p>
+        <p>PayPal account:
+          <strong>lemakcompany26@gmail.com</strong>
+        </p>
         <p>Amount: <strong>$5 USD</strong></p>
-        <button type="button" class="copy-button"
-          data-copy="lemakcompany26@gmail.com">Copy PayPal email</button>
+        <button
+          type="button"
+          class="copy-button"
+          data-copy="lemakcompany26@gmail.com">
+          Copy PayPal email
+        </button>
       </div>
 
       <form id="depositForm">
         <label for="payerName">Payer full name</label>
         <input id="payerName" required maxlength="120">
 
-        <label for="paymentReference">Transfer reference / PayPal transaction ID</label>
+        <label for="paymentReference">
+          Transfer reference / PayPal transaction ID
+        </label>
         <input id="paymentReference" required maxlength="150">
 
         <label for="transferDate">Payment date</label>
@@ -66,76 +83,172 @@
       </form>
     </section>
 
+    <!-- PRIZE PAYOUT -->
     <section class="panel">
       <h2>Request your prize payout</h2>
       <p class="muted">
-        Complete your details carefully. Payouts are reviewed and transferred manually.
+        Select where you want to receive your prize.
+        Your request will be reviewed and processed manually.
       </p>
+
+      <div class="payment-details">
+        <p><strong>Selected country:</strong>
+          <span id="selectedCountry">Loading...</span>
+        </p>
+        <p><strong>Prize currency:</strong>
+          <span id="selectedCurrency">Loading...</span>
+        </p>
+        <p class="muted">
+          Your country and prize currency are taken from your wheel session.
+        </p>
+      </div>
 
       <form id="payoutForm">
         <label for="fullName">Full legal name</label>
-        <input id="fullName" required maxlength="100">
+        <input
+          id="fullName"
+          required
+          maxlength="100"
+          autocomplete="name">
 
         <label for="email">Contact email</label>
-        <input id="email" type="email" required maxlength="254">
+        <input
+          id="email"
+          type="email"
+          required
+          maxlength="254"
+          autocomplete="email">
 
         <label for="whatsapp">WhatsApp number with country code</label>
-        <input id="whatsapp" type="tel" required maxlength="30"
-          placeholder="+234...">
+        <input
+          id="whatsapp"
+          type="tel"
+          required
+          maxlength="30"
+          placeholder="+234..."
+          autocomplete="tel">
 
-        <label for="country">Country</label>
-        <select id="country" required>
-          <option value="">Choose your country</option>
-          <option>Nigeria</option>
-          <option>United States</option>
-          <option>United Kingdom</option>
-          <option>Canada</option>
-          <option>Ghana</option>
-          <option>South Africa</option>
-          <option>Kenya</option>
-          <option>Other</option>
+        <label for="payoutMethod">Choose payout destination</label>
+        <select id="payoutMethod" required>
+          <option value="">Select payout destination</option>
+          <option value="bank_transfer">Local bank transfer</option>
+          <option value="paypal">PayPal</option>
+          <option value="crypto">Bitcoin (BTC) wallet</option>
+          <option value="other">Other destination</option>
         </select>
 
+        <!-- LOCAL BANK -->
         <div id="bankFields" hidden>
-          <label for="bankSelect">Select Nigerian bank</label>
+          <h3>Bank account details</h3>
+
+          <label for="bankSelect">Select bank</label>
           <select id="bankSelect">
-            <option value="">Loading Nigerian banks...</option>
+            <option value="">Loading available banks...</option>
           </select>
 
           <label for="accountHolder">Account holder name</label>
-          <input id="accountHolder" maxlength="120">
+          <input
+            id="accountHolder"
+            maxlength="100"
+            autocomplete="name">
 
-          <label for="accountNumber">10-digit account number</label>
-          <input id="accountNumber" inputmode="numeric"
-            maxlength="10" pattern="[0-9]{10}">
+          <label for="accountNumber">Account number</label>
+          <input
+            id="accountNumber"
+            inputmode="numeric"
+            maxlength="10"
+            pattern="[0-9]{10}"
+            placeholder="Enter account number">
         </div>
 
+        <!-- PAYPAL -->
         <div id="paypalFields" hidden>
+          <h3>PayPal details</h3>
+
           <label for="paypalEmail">PayPal receiving email</label>
-          <input id="paypalEmail" type="email" maxlength="254">
+          <input
+            id="paypalEmail"
+            type="email"
+            maxlength="254"
+            placeholder="your-paypal@email.com">
+        </div>
+
+        <!-- BITCOIN -->
+        <div id="cryptoFields" hidden>
+          <h3>Bitcoin wallet details</h3>
+
+          <label for="cryptoNetwork">Network</label>
+          <select id="cryptoNetwork">
+            <option value="Bitcoin">Bitcoin (BTC) mainnet</option>
+          </select>
+
+          <label for="bitcoinAddress">BTC receiving wallet address</label>
+          <input
+            id="bitcoinAddress"
+            maxlength="150"
+            placeholder="Enter your Bitcoin address"
+            autocomplete="off">
+          <p class="muted">
+            Only provide a Bitcoin wallet address. Double-check it
+            carefully before submitting.
+          </p>
+        </div>
+
+        <!-- OTHER DESTINATION -->
+        <div id="otherFields" hidden>
+          <h3>Other payout destination</h3>
+
+          <label for="otherDestination">Destination name</label>
+          <input
+            id="otherDestination"
+            maxlength="120"
+            placeholder="Enter payment service or destination">
+
+          <label for="otherDetails">Payment details</label>
+          <textarea
+            id="otherDetails"
+            maxlength="1000"
+            rows="4"
+            placeholder="Enter the details needed to send your payment"></textarea>
         </div>
 
         <button type="submit">Submit payout request</button>
+
         <p id="payoutFeedback" class="feedback" role="status"></p>
       </form>
     </section>
 
+    <!-- PAYMENT HISTORY -->
     <section class="panel">
       <h2>My payment history</h2>
+
       <button id="refreshStatus" type="button" class="secondary">
         Refresh status
       </button>
+
       <div id="history">
         <p class="muted">Loading your payment history...</p>
       </div>
     </section>
 
+    <!-- ADMIN MESSAGES -->
     <section class="panel">
       <h2>Messages from Cash & Win</h2>
+
       <div id="userMessages">
         <p class="muted">No messages loaded.</p>
       </div>
     </section>
+
+    <footer class="panel">
+      <h3>Customer support</h3>
+      <p>Email: cash&win.cash@support.com</p>
+      <p>Call / WhatsApp: +16813075876</p>
+      <a href="https://wa.me/16813075876" target="_blank"
+         rel="noopener noreferrer">
+        Contact support on WhatsApp
+      </a>
+    </footer>
   </main>
 </body>
 </html>
