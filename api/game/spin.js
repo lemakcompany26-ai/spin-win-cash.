@@ -10,7 +10,7 @@ import {
 } from "../_lib/http.js";
 
 import { sql } from "../_lib/db.js";
-import { requireSession } from "../_lib/session.js";
+import { getOrCreateSession } from "../_lib/session.js";
 
 const PRIZES = [
   { label: "1,000", amount: 1000, weight: 30 },
@@ -22,11 +22,6 @@ const PRIZES = [
   { label: "100,000", amount: 100000, weight: 1 },
   { label: "Try Again", amount: 0, weight: 13 }
 ];
-
-const DEFAULT_COUNTRY = "NG";
-const DEFAULT_COUNTRY_NAME = "Nigeria";
-const DEFAULT_CURRENCY = "NGN";
-const DEFAULT_SYMBOL = "₦";
 
 function choosePrize() {
   const totalWeight = PRIZES.reduce(
@@ -59,13 +54,15 @@ export default async function handler(req, res) {
   }
 
   try {
-    const session = await requireSession(req);
+    // Automatically create or retrieve an anonymous session.
+    const session = await getOrCreateSession(req, res);
 
     if (!session) {
-      return fail(res, 401, "Please refresh your session.");
+      return fail(res, 500, "Unable to initialize the game.");
     }
 
-    const body = readJson(req);
+    // The server always determines the prize.
+    const body = readJson(req) || {};
 
     if (
       body.prize !== undefined ||
@@ -80,28 +77,23 @@ export default async function handler(req, res) {
     }
 
     const db = sql();
-
     const prize = choosePrize();
 
-    const status = prize.amount > 0
-      ? "pending_verification"
-      : "no_prize";
+    const status =
+      prize.amount > 0
+        ? "pending_verification"
+        : "no_prize";
 
-    const displayedAmount = prize.amount;
-
-    // Assign Nigeria/NGN automatically and consume the spin
-    // only if the session has not already spun.
     const saved = await db`
       WITH updated_session AS (
         UPDATE game_sessions
         SET
-          country_code = ${DEFAULT_COUNTRY},
-          country_name = ${DEFAULT_COUNTRY_NAME},
-          currency = ${DEFAULT_CURRENCY},
-          currency_symbol = ${DEFAULT_SYMBOL},
-          spin_count = spin_count + 1
+          country_code = 'NG',
+          country_name = 'Nigeria',
+          currency = 'NGN',
+          currency_symbol = '₦',
+          spin_count = COALESCE(spin_count, 0) + 1
         WHERE id = ${session.id}
-          AND COALESCE(spin_count, 0) = 0
         RETURNING id
       )
       INSERT INTO game_spins (
@@ -120,9 +112,9 @@ export default async function handler(req, res) {
         ${prize.amount},
         ${prize.segmentIndex},
         ${status},
-        ${DEFAULT_CURRENCY},
+        'NGN',
         1,
-        ${displayedAmount}
+        ${prize.amount}
       FROM updated_session
       RETURNING
         id,
@@ -132,24 +124,21 @@ export default async function handler(req, res) {
     `;
 
     if (!saved.length) {
-      return fail(
-        res,
-        409,
-        "This session has already used its spin."
-      );
+      return fail(res, 500, "Unable to save this spin.");
     }
 
     return setJson(res, 200, {
       success: true,
       spinId: saved[0].id,
       segmentIndex: prize.segmentIndex,
-      prizeLabel: prize.amount > 0
-        ? `${DEFAULT_SYMBOL}${displayedAmount.toLocaleString("en-NG")}`
-        : "Try Again",
+      prizeLabel:
+        prize.amount > 0
+          ? `₦${prize.amount.toLocaleString("en-NG")}`
+          : "Try Again",
       prizeAmount: prize.amount,
-      displayedPrizeAmount: displayedAmount,
-      currency: DEFAULT_CURRENCY,
-      currencySymbol: DEFAULT_SYMBOL,
+      displayedPrizeAmount: prize.amount,
+      currency: "NGN",
+      currencySymbol: "₦",
       exchangeRate: 1,
       won: prize.amount > 0,
       resultStatus: status
