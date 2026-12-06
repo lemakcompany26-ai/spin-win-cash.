@@ -21,17 +21,23 @@ import depositSubmitHandler from "./api/deposit/submit.js";
 import payoutSubmitHandler from "./api/payout/submit.js";
 import accountStatusHandler from "./api/account/status.js";
 
+import adminLoginHandler from "./api/admin/login.js";
+import adminMeHandler from "./api/admin/me.js";
+import adminLogoutHandler from "./api/admin/logout.js";
+
 import adminDashboardHandler from "./api/admin/dashboard.js";
 import adminDepositsHandler from "./api/admin/deposits.js";
 import adminDepositReviewHandler from "./api/admin/deposit-review.js";
 import adminPayoutsHandler from "./api/admin/payouts.js";
 import adminPayoutUpdateHandler from "./api/admin/payout-update.js";
 import adminReceiptViewHandler from "./api/admin/receipt-view.js";
+import adminCommentsHandler from "./api/admin/comments.js";
 
 const app = express();
 
 app.set("trust proxy", 1);
 
+// CORS
 app.use((req, res, next) => {
   const allowedOrigin = process.env.FRONTEND_URL;
   const origin = req.headers.origin;
@@ -75,11 +81,12 @@ app.get("/", (req, res) => {
   });
 });
 
-// Safely connect existing API handlers
+// API route registration
 function registerRoute(path, methods, handler) {
   app.all(path, async (req, res) => {
     if (!methods.includes(req.method)) {
       res.setHeader("Allow", methods.join(", "));
+
       return res.status(405).json({
         success: false,
         error: "Method not allowed."
@@ -94,9 +101,15 @@ function registerRoute(path, methods, handler) {
   });
 }
 
-// Session and country
+// User session
 registerRoute("/api/session", ["GET"], sessionHandler);
-registerRoute("/api/country/select", ["POST"], countrySelectHandler);
+
+// Country selection
+registerRoute(
+  "/api/country/select",
+  ["POST"],
+  countrySelectHandler
+);
 
 // Banks
 registerRoute("/api/banks", ["GET"], banksHandler);
@@ -116,17 +129,57 @@ registerRoute(
 );
 
 // Deposits and payouts
-registerRoute("/api/deposit/submit", ["POST"], depositSubmitHandler);
-registerRoute("/api/payout/submit", ["POST"], payoutSubmitHandler);
+registerRoute(
+  "/api/deposit/submit",
+  ["POST"],
+  depositSubmitHandler
+);
+
+registerRoute(
+  "/api/payout/submit",
+  ["POST"],
+  payoutSubmitHandler
+);
 
 // User account history
-registerRoute("/api/account/status", ["GET"], accountStatusHandler);
+registerRoute(
+  "/api/account/status",
+  ["GET"],
+  accountStatusHandler
+);
+
+// Admin authentication
+registerRoute(
+  "/api/admin/login",
+  ["POST"],
+  adminLoginHandler
+);
+
+registerRoute(
+  "/api/admin/me",
+  ["GET"],
+  adminMeHandler
+);
+
+registerRoute(
+  "/api/admin/logout",
+  ["POST"],
+  adminLogoutHandler
+);
 
 // Admin dashboard
-registerRoute("/api/admin/dashboard", ["GET"], adminDashboardHandler);
+registerRoute(
+  "/api/admin/dashboard",
+  ["GET"],
+  adminDashboardHandler
+);
 
-// Admin deposit management
-registerRoute("/api/admin/deposits", ["GET"], adminDepositsHandler);
+// Admin deposits
+registerRoute(
+  "/api/admin/deposits",
+  ["GET"],
+  adminDepositsHandler
+);
 
 registerRoute(
   "/api/admin/deposit-review",
@@ -134,15 +187,26 @@ registerRoute(
   adminDepositReviewHandler
 );
 
-// Secure admin receipt viewing
+// Secure receipt viewing
 registerRoute(
   "/api/admin/receipt-view",
   ["GET"],
   adminReceiptViewHandler
 );
 
-// Admin payout management
-registerRoute("/api/admin/payouts", ["GET"], adminPayoutsHandler);
+// Admin payouts
+registerRoute(
+  "/api/admin/payouts",
+  ["GET"],
+  adminPayoutsHandler
+);
+
+// Admin community comments management
+registerRoute(
+  "/api/admin/comments",
+  ["GET", "POST"],
+  adminCommentsHandler
+);
 
 registerRoute(
   "/api/admin/payout-update",
@@ -150,8 +214,15 @@ registerRoute(
   adminPayoutUpdateHandler
 );
 
+// Start server
 const PORT = process.env.PORT || 10000;
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Cash & Win API listening on port ${PORT}`);
 });
+// Admin community comments management
+registerRoute(
+  "/api/admin/comments",
+  ["GET", "POST"],
+  adminCommentsHandler
+);
