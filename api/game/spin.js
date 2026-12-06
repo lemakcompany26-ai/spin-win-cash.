@@ -23,6 +23,11 @@ const PRIZES = [
   { label: "Try Again", amount: 0, weight: 13 }
 ];
 
+const DEFAULT_COUNTRY = "NG";
+const DEFAULT_COUNTRY_NAME = "Nigeria";
+const DEFAULT_CURRENCY = "NGN";
+const DEFAULT_SYMBOL = "₦";
+
 function choosePrize() {
   const totalWeight = PRIZES.reduce(
     (sum, prize) => sum + prize.weight,
@@ -76,83 +81,27 @@ export default async function handler(req, res) {
 
     const db = sql();
 
-    const sessions = await db`
-      SELECT
-        country_code,
-        country_name,
-        currency,
-        currency_symbol,
-        spin_count
-      FROM game_sessions
-      WHERE id = ${session.id}
-      LIMIT 1
-    `;
-
-    if (!sessions.length || !sessions[0].country_code ||
-        !sessions[0].currency) {
-      return fail(
-        res,
-        409,
-        "Please select your country before spinning."
-      );
-    }
-
-    if (Number(sessions[0].spin_count) !== 0) {
-      return fail(
-        res,
-        409,
-        "This session has already used its spin."
-      );
-    }
-
-    const selectedCountry = sessions[0];
-
-    const rates = await db`
-      SELECT ngn_per_unit
-      FROM currency_exchange_rates
-      WHERE currency = ${selectedCountry.currency}
-        AND active = TRUE
-      LIMIT 1
-    `;
-
-    if (!rates.length) {
-      return fail(
-        res,
-        409,
-        "This currency is not yet available. Please contact support."
-      );
-    }
-
-    const ngnPerUnit = Number(rates[0].ngn_per_unit);
-
-    if (!Number.isFinite(ngnPerUnit) || ngnPerUnit <= 0) {
-      return fail(
-        res,
-        503,
-        "The exchange rate is currently unavailable."
-      );
-    }
-
     const prize = choosePrize();
-
-    const displayedAmount = prize.amount === 0
-      ? 0
-      : Number((prize.amount / ngnPerUnit).toFixed(2));
 
     const status = prize.amount > 0
       ? "pending_verification"
       : "no_prize";
 
-    // One database statement updates the session and creates
-    // the spin together. A failed insert cannot consume the spin.
+    const displayedAmount = prize.amount;
+
+    // Assign Nigeria/NGN automatically and consume the spin
+    // only if the session has not already spun.
     const saved = await db`
       WITH updated_session AS (
         UPDATE game_sessions
-        SET spin_count = spin_count + 1
+        SET
+          country_code = ${DEFAULT_COUNTRY},
+          country_name = ${DEFAULT_COUNTRY_NAME},
+          currency = ${DEFAULT_CURRENCY},
+          currency_symbol = ${DEFAULT_SYMBOL},
+          spin_count = spin_count + 1
         WHERE id = ${session.id}
-          AND spin_count = 0
-          AND country_code IS NOT NULL
-          AND currency = ${selectedCountry.currency}
+          AND COALESCE(spin_count, 0) = 0
         RETURNING id
       )
       INSERT INTO game_spins (
@@ -171,8 +120,8 @@ export default async function handler(req, res) {
         ${prize.amount},
         ${prize.segmentIndex},
         ${status},
-        ${selectedCountry.currency},
-        ${ngnPerUnit},
+        ${DEFAULT_CURRENCY},
+        1,
         ${displayedAmount}
       FROM updated_session
       RETURNING
@@ -190,28 +139,24 @@ export default async function handler(req, res) {
       );
     }
 
-    const symbol = selectedCountry.currency_symbol;
-
     return setJson(res, 200, {
       success: true,
       spinId: saved[0].id,
       segmentIndex: prize.segmentIndex,
       prizeLabel: prize.amount > 0
-        ? `${symbol}${displayedAmount.toLocaleString("en-US", {
-            minimumFractionDigits: 0,
-            maximumFractionDigits: 2
-          })}`
+        ? `${DEFAULT_SYMBOL}${displayedAmount.toLocaleString("en-NG")}`
         : "Try Again",
       prizeAmount: prize.amount,
       displayedPrizeAmount: displayedAmount,
-      currency: saved[0].currency,
-      currencySymbol: symbol,
-      exchangeRate: ngnPerUnit,
+      currency: DEFAULT_CURRENCY,
+      currencySymbol: DEFAULT_SYMBOL,
+      exchangeRate: 1,
       won: prize.amount > 0,
       resultStatus: status
     });
 
   } catch (error) {
+    console.error("Spin error:", error);
     return serverError(res, error);
   }
 }
