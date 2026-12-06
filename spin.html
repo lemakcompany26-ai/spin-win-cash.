@@ -2,792 +2,358 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07111f">
-  <title>Play & Win | Spin & Win Cash</title>
-  <meta name="description" content="Play Spin & Win Cash and participate in the prize wheel and knowledge challenge.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<title>Play & Win | Spin & Win Cash</title>
+<meta name="description" content="Play Spin & Win Cash, spin the prize wheel and take the knowledge challenge.">
 
-  <link rel="stylesheet" href="assets/css/styles.css">
-
-  <style>
-    :root {
-      --bg:#07111f;
-      --panel:#101e31;
-      --gold:#ffc857;
-      --blue:#1677ff;
-      --white:#fff;
-      --muted:#a9b8ca;
-      --border:rgba(255,255,255,.1);
-    }
-
-    * { box-sizing:border-box; }
-
-    body {
-      margin:0;
-      background:var(--bg);
-      color:var(--white);
-      font-family:Arial,sans-serif;
-    }
-
-    .game-background {
-      position:fixed;
-      inset:0;
-      z-index:-2;
-      overflow:hidden;
-      background:var(--bg);
-    }
-
-    .game-background video {
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      opacity:.13;
-    }
-
-    .game-overlay {
-      position:fixed;
-      inset:0;
-      z-index:-1;
-      background:linear-gradient(135deg,rgba(3,10,22,.95),rgba(5,20,42,.88));
-      pointer-events:none;
-    }
-
-    .game-navbar {
-      min-height:70px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding:15px 6%;
-      background:rgba(5,14,27,.94);
-      border-bottom:1px solid var(--border);
-    }
-
-    .game-brand {
-      color:white;
-      font-size:19px;
-      font-weight:900;
-      text-decoration:none;
-    }
-
-    .game-brand span { color:var(--gold); }
-
-    .home-link {
-      color:white;
-      text-decoration:none;
-      font-weight:bold;
-    }
-
-    .page-wrap {
-      width:min(1050px,92%);
-      margin:35px auto;
-    }
-
-    .section-heading {
-      text-align:center;
-      margin-bottom:30px;
-    }
-
-    .eyebrow {
-      color:var(--gold);
-      font-size:12px;
-      letter-spacing:3px;
-      font-weight:bold;
-    }
-
-    h1 { font-size:clamp(30px,6vw,48px); }
-
-    .muted { color:var(--muted); line-height:1.6; }
-
-    .game-layout {
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:22px;
-      align-items:start;
-    }
-
-    .panel {
-      background:rgba(16,30,49,.96);
-      border:1px solid var(--border);
-      border-radius:18px;
-      padding:24px;
-      margin-bottom:22px;
-      box-shadow:0 12px 35px rgba(0,0,0,.22);
-    }
-
-    .wheel-panel { text-align:center; }
-
-    .wheel-wrap {
-      width:min(310px,100%);
-      aspect-ratio:1;
-      margin:28px auto;
-      position:relative;
-    }
-
-    .wheel-pointer {
-      position:absolute;
-      top:-13px;
-      left:50%;
-      transform:translateX(-50%);
-      z-index:5;
-      width:0;
-      height:0;
-      border-left:17px solid transparent;
-      border-right:17px solid transparent;
-      border-top:36px solid var(--gold);
-      filter:drop-shadow(0 3px 5px #000);
-    }
-
-    .wheel {
-      width:100%;
-      height:100%;
-      border-radius:50%;
-      border:8px solid #f9bd44;
-      background:conic-gradient(
-        #1677ff 0deg 45deg,
-        #102a4b 45deg 90deg,
-        #ed9d20 90deg 135deg,
-        #174a78 135deg 180deg,
-        #1677ff 180deg 225deg,
-        #102a4b 225deg 270deg,
-        #ed9d20 270deg 315deg,
-        #174a78 315deg 360deg
-      );
-      position:relative;
-      box-shadow:0 0 35px rgba(255,200,87,.2);
-      transition:transform 5s cubic-bezier(.12,.75,.15,1);
-    }
-
-    .wheel-labels {
-      position:absolute;
-      inset:0;
-      border-radius:50%;
-    }
-
-    .wheel-labels span {
-      position:absolute;
-      left:50%;
-      top:50%;
-      width:95px;
-      margin-left:-47px;
-      margin-top:-12px;
-      color:white;
-      font-weight:900;
-      font-size:12px;
-      text-align:center;
-      text-shadow:0 2px 3px #000;
-    }
-
-    .wheel-labels span:nth-child(1){transform:rotate(22.5deg) translateY(-100px)}
-    .wheel-labels span:nth-child(2){transform:rotate(67.5deg) translateY(-100px)}
-    .wheel-labels span:nth-child(3){transform:rotate(112.5deg) translateY(-100px)}
-    .wheel-labels span:nth-child(4){transform:rotate(157.5deg) translateY(-100px)}
-    .wheel-labels span:nth-child(5){transform:rotate(202.5deg) translateY(-100px)}
-    .wheel-labels span:nth-child(6){transform:rotate(247.5deg) translateY(-100px)}
-    .wheel-labels span:nth-child(7){transform:rotate(292.5deg) translateY(-100px)}
-    .wheel-labels span:nth-child(8){transform:rotate(337.5deg) translateY(-100px)}
-
-    .wheel-center {
-      position:absolute;
-      width:58px;
-      height:58px;
-      top:50%;
-      left:50%;
-      transform:translate(-50%,-50%);
-      border-radius:50%;
-      background:white;
-      border:6px solid var(--gold);
-      z-index:3;
-    }
-
-    .btn {
-      border:none;
-      border-radius:10px;
-      background:var(--gold);
-      color:#101827;
-      font-size:15px;
-      font-weight:900;
-      padding:14px 20px;
-      cursor:pointer;
-    }
-
-    .btn-full { width:100%; }
-
-    .btn:disabled {
-      opacity:.5;
-      cursor:not-allowed;
-    }
-
-    .secondary-btn {
-      background:#1d3859;
-      color:white;
-      border:1px solid var(--border);
-    }
-
-    .form-message {
-      min-height:24px;
-      color:var(--gold);
-      font-size:14px;
-      line-height:1.5;
-    }
-
-    .small-note {
-      font-size:12px;
-      color:var(--muted);
-      line-height:1.6;
-    }
-
-    .quiz-option {
-      display:block;
-      width:100%;
-      text-align:left;
-      padding:14px;
-      margin:10px 0;
-      border-radius:10px;
-      border:1px solid var(--border);
-      color:white;
-      background:#1a2c43;
-      cursor:pointer;
-      font-size:14px;
-    }
-
-    .quiz-option:hover:not(:disabled) {
-      border-color:var(--gold);
-      background:#233b58;
-    }
-
-    .quiz-option:disabled {
-      opacity:.6;
-      cursor:not-allowed;
-    }
-
-    .progress-track {
-      height:9px;
-      border-radius:20px;
-      background:#26364b;
-      overflow:hidden;
-      margin:15px 0 25px;
-    }
-
-    #progressBar {
-      width:0;
-      height:100%;
-      background:linear-gradient(90deg,#1677ff,#ffc857);
-      transition:width .3s;
-    }
-
-    .hidden { display:none !important; }
-
-    .form-group { margin:14px 0; }
-
-    .form-group label {
-      display:block;
-      margin-bottom:7px;
-      font-size:13px;
-      color:var(--muted);
-    }
-
-    .form-group input,
-    .form-group select {
-      width:100%;
-      padding:14px;
-      background:#071525;
-      border:1px solid var(--border);
-      border-radius:10px;
-      color:white;
-      outline:none;
-    }
-
-    .form-group select option {
-      background:#071525;
-      color:white;
-    }
-
-    .chat-messages {
-      min-height:100px;
-      max-height:300px;
-      overflow-y:auto;
-      padding:12px;
-      border-radius:12px;
-      background:rgba(3,12,25,.65);
-      border:1px solid var(--border);
-      margin:18px 0;
-    }
-
-    .chat-message {
-      padding:12px 5px;
-      border-bottom:1px solid var(--border);
-      overflow-wrap:anywhere;
-    }
-
-    .chat-message strong { color:var(--gold); }
-
-    .chat-form {
-      display:grid;
-      grid-template-columns:1fr auto;
-      gap:10px;
-    }
-
-    .chat-form input {
-      min-width:0;
-      padding:14px;
-      background:#071525;
-      border:1px solid var(--border);
-      border-radius:10px;
-      color:white;
-    }
-
-    .footer {
-      text-align:center;
-      padding:30px 15px;
-      color:var(--muted);
-      border-top:1px solid var(--border);
-      font-size:13px;
-    }
-
-    .footer a {
-      color:var(--gold);
-      text-decoration:none;
-    }
-
-    @media(max-width:760px) {
-      .game-layout { grid-template-columns:1fr; }
-      .page-wrap { margin-top:24px; }
-      .panel { padding:18px; }
-      .wheel-wrap { width:min(290px,100%); }
-    }
-
-    @media(max-width:420px) {
-      .chat-form { grid-template-columns:1fr; }
-      .chat-form .btn { width:100%; }
-    }
-  </style>
+<style>
+:root {
+  --bg:#07111f;--surface:#101e31;--surface2:#142840;
+  --blue:#1677ff;--gold:#ffc857;--white:#fff;
+  --muted:#a9b8ca;--border:rgba(255,255,255,.09);
+  --green:#32d296;--radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:white;font-family:Arial,Helvetica,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+a{color:var(--gold)}
+.background-glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 15% 15%,rgba(22,119,255,.15),transparent 35%),radial-gradient(circle at 85% 65%,rgba(255,200,87,.08),transparent 32%),#07111f}
+.navbar{position:sticky;top:0;z-index:20;min-height:68px;display:flex;align-items:center;justify-content:space-between;padding:13px 5%;background:rgba(5,14,27,.95);border-bottom:1px solid var(--border);backdrop-filter:blur(14px)}
+.brand{color:white;text-decoration:none;font-weight:1000;font-size:19px}
+.brand span{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:16px}
+.online{color:var(--green);font-size:12px;font-weight:bold}
+.home-link{color:white;text-decoration:none;font-size:13px;font-weight:bold}
+.container{width:min(1120px,92%);margin:auto}
+.hero{text-align:center;padding:48px 10px 32px}
+.eyebrow{display:inline-block;color:var(--gold);font-size:11px;font-weight:900;letter-spacing:3px;padding:8px 13px;border:1px solid rgba(255,200,87,.25);border-radius:30px;background:rgba(255,200,87,.07)}
+.hero h1{margin:16px 0 10px;font-size:clamp(34px,6vw,55px);font-weight:1000}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:620px;margin:auto;color:var(--muted);font-size:15px;line-height:1.7}
+.hero-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-stat{padding:9px 14px;border:1px solid var(--border);border-radius:30px;color:#dce8f7;background:rgba(16,30,49,.75);font-size:12px}
+.hero-stat strong{color:var(--gold)}
+.panel{background:linear-gradient(145deg,rgba(20,40,64,.97),rgba(12,26,44,.98));border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:22px;box-shadow:0 15px 45px rgba(0,0,0,.2)}
+.panel h2{margin:0 0 8px;font-size:20px}
+.panel-description{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 20px}
+.game-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
+.wheel-panel{text-align:center;overflow:hidden}
+.wheel-wrap{width:min(330px,100%);aspect-ratio:1;margin:28px auto;position:relative}
+.wheel-pointer{position:absolute;z-index:5;top:-12px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:38px solid var(--gold);filter:drop-shadow(0 3px 5px #000)}
+.wheel{position:relative;width:100%;height:100%;border-radius:50%;border:9px solid #f4bd4c;background:conic-gradient(#1677ff 0deg 45deg,#102a4b 45deg 90deg,#ed9d20 90deg 135deg,#174a78 135deg 180deg,#1677ff 180deg 225deg,#102a4b 225deg 270deg,#ed9d20 270deg 315deg,#174a78 315deg 360deg);box-shadow:0 0 35px rgba(255,200,87,.2),inset 0 0 20px rgba(0,0,0,.25);transition:transform 5s cubic-bezier(.12,.75,.15,1)}
+.wheel-labels{position:absolute;inset:0;border-radius:50%}
+.wheel-labels span{position:absolute;top:50%;left:50%;width:100px;margin-left:-50px;margin-top:-12px;text-align:center;color:white;font-weight:900;font-size:12px;text-shadow:0 2px 4px #000}
+.wheel-labels span:nth-child(1){transform:rotate(22.5deg) translateY(-108px)}
+.wheel-labels span:nth-child(2){transform:rotate(67.5deg) translateY(-108px)}
+.wheel-labels span:nth-child(3){transform:rotate(112.5deg) translateY(-108px)}
+.wheel-labels span:nth-child(4){transform:rotate(157.5deg) translateY(-108px)}
+.wheel-labels span:nth-child(5){transform:rotate(202.5deg) translateY(-108px)}
+.wheel-labels span:nth-child(6){transform:rotate(247.5deg) translateY(-108px)}
+.wheel-labels span:nth-child(7){transform:rotate(292.5deg) translateY(-108px)}
+.wheel-labels span:nth-child(8){transform:rotate(337.5deg) translateY(-108px)}
+.wheel-center{position:absolute;z-index:3;top:50%;left:50%;width:65px;height:65px;transform:translate(-50%,-50%);border-radius:50%;border:7px solid var(--gold);background:white;box-shadow:0 0 20px rgba(0,0,0,.4)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:13px 20px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--gold),#e9a92d);color:#101827;font-weight:1000;font-size:14px;transition:.2s}
+.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.06)}
+.btn-full{width:100%}
+.btn-blue{background:linear-gradient(135deg,var(--blue),#0754c7);color:white}
+.btn-secondary{color:white;background:#1c3858;border:1px solid var(--border)}
+.button-row{display:flex;flex-wrap:wrap;gap:10px}
+.button-row .btn{flex:1}
+.message{min-height:22px;margin:12px 0 0;color:var(--gold);font-size:13px;line-height:1.5}
+.muted{color:var(--muted)}
+.small-note{color:var(--muted);font-size:11px;line-height:1.65}
+.status-card{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid var(--border);border-radius:14px;background:rgba(4,14,27,.45);margin:17px 0}
+.status-icon{width:44px;height:44px;display:grid;place-items:center;flex-shrink:0;border-radius:13px;background:rgba(22,119,255,.15);font-size:21px}
+.status-card small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
+.status-card strong{font-size:14px;overflow-wrap:anywhere}
+.info-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);font-size:13px}
+.info-row:last-child{border-bottom:0}
+.info-row span{color:var(--muted)}
+.info-row strong{color:var(--gold);text-align:right}
+.hidden{display:none!important}
+.form-group{margin:14px 0}
+.form-group label{display:block;margin-bottom:7px;color:#c3d0df;font-size:12px;font-weight:bold}
+.form-group input,.form-group select{width:100%;min-height:47px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;outline:none;background:#071525;color:white}
+.form-group input:focus,.form-group select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,119,255,.12)}
+.form-group select option{background:#071525;color:white}
+.progress-meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;margin:20px 0 8px}
+.progress-track{width:100%;height:9px;border-radius:20px;background:#26364b;overflow:hidden}
+#progressBar{width:0;height:100%;background:linear-gradient(90deg,var(--blue),var(--gold));transition:width .3s}
+.quiz-question{margin:20px 0;font-size:18px;line-height:1.5}
+.quiz-option{display:block;width:100%;margin:10px 0;padding:15px;border:1px solid var(--border);border-radius:11px;color:white;background:#1a2c43;text-align:left;font-size:13px}
+.quiz-option:hover:not(:disabled){border-color:var(--gold);background:#233b58}
+.quiz-top-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.quiz-top-actions .btn{flex:1}
+.community-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.chat-tag{color:var(--green);font-size:11px;font-weight:bold}
+.chat-messages{height:340px;overflow-y:auto;padding:15px;margin:18px 0;border:1px solid var(--border);border-radius:15px;background:#071525}
+.chat-empty{text-align:center;color:var(--muted);padding:35px 10px;font-size:13px}
+.chat-message{max-width:88%;margin:12px 0;padding:11px 13px;border:1px solid var(--border);border-radius:13px 13px 13px 3px;background:#172d47;overflow-wrap:anywhere}
+.chat-message strong{display:block;margin-bottom:5px;color:var(--gold);font-size:11px}
+.chat-message p{margin:0;color:#f0f5fc;font-size:13px;line-height:1.55;white-space:pre-wrap}
+.chat-message time{display:block;margin-top:7px;color:#8da2b9;font-size:10px;text-align:right}
+.chat-form{display:grid;grid-template-columns:1fr auto;gap:10px}
+.chat-form input{min-width:0;width:100%;padding:13px 15px;border:1px solid var(--border);border-radius:12px;background:#071525;color:white;outline:none}
+.chat-warning{margin-top:12px;color:var(--muted);font-size:11px;line-height:1.6}
+.rules-list{padding-left:20px;color:var(--muted);font-size:13px;line-height:2}
+.rules-list li::marker{color:var(--gold)}
+.footer{margin-top:35px;padding:28px 15px;border-top:1px solid var(--border);color:var(--muted);text-align:center;font-size:12px}
+.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:17px;margin-top:12px}
+.footer a{color:var(--gold);text-decoration:none}
+@media(max-width:760px){.game-grid{grid-template-columns:1fr}.hero{padding-top:35px}.panel{padding:19px}.wheel-wrap{width:min(310px,100%)}}
+@media(max-width:440px){.navbar{padding:12px 4%}.brand{font-size:16px}.online{display:none}.hero h1{font-size:36px}.chat-form{grid-template-columns:1fr}.chat-form .btn{width:100%}.quiz-top-actions,.button-row{flex-direction:column}}
+</style>
 </head>
 
 <body>
+<div class="background-glow"></div>
 
-<div class="game-background">
-  <video autoplay muted loop playsinline poster="assets/images/hero-poster.svg">
-    <source src="assets/videos/spin-wheel-100000.mp4" type="video/mp4">
-  </video>
-</div>
-
-<div class="game-overlay"></div>
-
-<header class="game-navbar">
-  <a class="game-brand" href="index.html">SPIN <span>&</span> WIN CASH</a>
-  <a class="home-link" href="index.html">← Back Home</a>
+<header class="navbar">
+  <a class="brand" href="index.html">SPIN <span>&</span> WIN CASH</a>
+  <div class="nav-right">
+    <span class="online">GAME CENTRE</span>
+    <a class="home-link" href="index.html">← Home</a>
+  </div>
 </header>
 
-<main class="page-wrap">
+<main class="container">
 
-  <section class="section-heading">
-    <span class="eyebrow">GAME CENTRE</span>
-    <h1>Play. Spin. Win.</h1>
-    <p class="muted">
-      Select your country and currency before playing. The server determines
-      every spin result. The knowledge challenge is available after a winning spin.
-    </p>
-  </section>
+<section class="hero">
+  <span class="eyebrow">WELCOME TO THE GAME CENTRE</span>
+  <h1>Play. <span>Spin.</span> Win.</h1>
+  <p>Take your chance on the prize wheel, complete the knowledge challenge and follow the eligibility process for your confirmed result.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">🎡 <strong>1 Spin</strong> per session</div>
+    <div class="hero-stat">🧠 <strong>40 Questions</strong></div>
+    <div class="hero-stat">🏆 <strong>32/40</strong> Pass mark</div>
+  </div>
+</section>
 
-  <!-- COUNTRY SELECTION -->
-  <section class="panel">
-    <h2>🌍 Select Your Country</h2>
-    <p class="muted">Choose your country before spinning. Your prize display will use its currency.</p>
+<section class="game-grid">
+  <article class="panel wheel-panel">
+    <h2>🎡 Prize Wheel</h2>
+    <p class="panel-description">Your game is initialized automatically. Press the button when it is ready.</p>
+    <div class="wheel-wrap">
+      <div class="wheel-pointer"></div>
+      <div class="wheel" id="prizeWheel">
+        <div class="wheel-labels">
+          <span>₦1,000</span><span>₦2,000</span>
+          <span>₦5,000</span><span>₦10,000</span>
+          <span>₦20,000</span><span>₦50,000</span>
+          <span>₦100,000</span><span>Try Again</span>
+        </div>
+      </div>
+      <div class="wheel-center"></div>
+    </div>
+    <button class="btn btn-full" id="spinButton" type="button" disabled>INITIALIZING GAME...</button>
+    <p class="message" id="spinMessage" aria-live="polite">Connecting to the game server...</p>
+    <p class="small-note">Your spin result is determined by the game server. The wheel animation displays the result returned by the server.</p>
+  </article>
+
+  <article class="panel">
+    <h2>🏆 Your Game Dashboard</h2>
+    <p class="panel-description">Track your spin result and eligibility progress here.</p>
+    <div class="status-card">
+      <div class="status-icon">🎮</div>
+      <div><small>GAME STATUS</small><strong id="gameStatus">Initializing game...</strong></div>
+    </div>
+    <div class="info-row"><span>Confirmed prize</span><strong id="confirmedPrize">₦0</strong></div>
+    <div class="info-row"><span>Spin allowance</span><strong id="spinAllowance">1 spin</strong></div>
+    <div class="info-row"><span>Challenge</span><strong id="challengeStatus">Not started</strong></div>
+    <div class="info-row"><span>Eligibility</span><strong id="eligibilityStatus">Pending</strong></div>
+    <button class="btn btn-blue btn-full" id="payoutButton" type="button" disabled style="margin-top:20px">CONTINUE TO PAYOUT</button>
+    <p class="small-note" style="margin-top:13px">Payout requests are subject to the server's eligibility checks and administrator review. A displayed prize is not a guarantee of payment.</p>
+  </article>
+</section>
+
+<section class="panel hidden" id="quizPanel">
+  <h2>🧠 Knowledge Challenge</h2>
+  <p class="panel-description">Answer 40 questions. You need at least 32 correct answers to pass.</p>
+  <div class="quiz-top-actions">
+    <button class="btn btn-blue" id="startQuizButton" type="button">START CHALLENGE</button>
+    <button class="btn btn-secondary" id="skipQuizButton" type="button">SKIP QUIZ — GO TO DEPOSIT</button>
+  </div>
+  <p class="small-note">If you choose the skip route, you will be redirected to the deposit page to submit the required payment proof. Your submission must be verified by an administrator.</p>
+  <div id="quizSection" class="hidden">
+    <div class="progress-meta"><span id="quizProgress">Question 0 of 40</span><span id="quizPercent">0%</span></div>
+    <div class="progress-track"><div id="progressBar"></div></div>
+    <h3 class="quiz-question" id="quizQuestion"></h3>
+    <div id="quizOptions"></div>
+    <p class="message" id="quizMessage" aria-live="polite"></p>
+    <p class="muted" id="quizScore"></p>
+  </div>
+</section>
+
+<section class="panel hidden" id="payoutSection">
+  <h2>💰 Payout Request</h2>
+  <p class="panel-description">Submit your correct contact and destination details. Your request will be checked before any payment is processed.</p>
+
+  <div class="form-group">
+    <label for="payoutAmount">Confirmed prize amount</label>
+    <input id="payoutAmount" readonly>
+  </div>
+
+  <form id="payoutForm">
+    <div class="form-group"><label for="fullName">Full name</label><input id="fullName" name="fullName" maxlength="100" autocomplete="name" required></div>
+    <div class="form-group"><label for="email">Email address</label><input id="email" name="email" type="email" maxlength="254" autocomplete="email" required></div>
+    <div class="form-group"><label for="whatsapp">WhatsApp number</label><input id="whatsapp" name="whatsapp" type="tel" maxlength="30" required></div>
 
     <div class="form-group">
-      <label for="countrySelect">Country</label>
-      <select id="countrySelect" required>
-        <option value="">Select your country</option>
-        <option value="NG">Nigeria — NGN (₦)</option>
-        <option value="US">United States — USD ($)</option>
-        <option value="GB">United Kingdom — GBP (£)</option>
-        <option value="CA">Canada — CAD (C$)</option>
-        <option value="GH">Ghana — GHS (GH₵)</option>
-        <option value="ZA">South Africa — ZAR (R)</option>
-        <option value="KE">Kenya — KES (KSh)</option>
-        <option value="IN">India — INR (₹)</option>
-        <option value="AU">Australia — AUD (A$)</option>
+      <label for="payoutMethod">Payout destination</label>
+      <select id="payoutMethod" name="payoutMethod" required>
+        <option value="">Choose payout method</option>
+        <option value="bank_transfer">Bank transfer</option>
+        <option value="paypal">PayPal</option>
+        <option value="crypto">Bitcoin (BTC)</option>
+        <option value="other">Other destination</option>
       </select>
     </div>
 
-    <button class="btn secondary-btn btn-full" id="saveCountryButton" type="button">
-      CONFIRM COUNTRY
-    </button>
-    <p class="form-message" id="countryMessage" aria-live="polite"></p>
-    <p class="small-note">Your country cannot be changed after your spin.</p>
-  </section>
-
-  <section class="game-layout">
-
-    <!-- WHEEL -->
-    <article class="panel wheel-panel">
-      <h2>🎡 Prize Wheel</h2>
-      <p class="muted">Press the button to play once.</p>
-
-      <div class="wheel-wrap">
-        <div class="wheel-pointer"></div>
-
-        <div class="wheel" id="prizeWheel" aria-label="Prize wheel">
-          <div class="wheel-labels" id="wheelLabels">
-            <span>₦1,000</span>
-            <span>₦2,000</span>
-            <span>₦5,000</span>
-            <span>₦10,000</span>
-            <span>₦20,000</span>
-            <span>₦50,000</span>
-            <span>₦100,000</span>
-            <span>Try Again</span>
-          </div>
-        </div>
-
-        <div class="wheel-center"></div>
-      </div>
-
-      <button class="btn btn-full" id="spinButton" type="button" disabled>
-        SELECT COUNTRY FIRST
-      </button>
-
-      <p class="form-message" id="spinMessage" aria-live="polite"></p>
-
-      <p class="small-note">
-        The server determines the result. Wheel animation is only a visual display.
-      </p>
-    </article>
-
-    <!-- GAME INFORMATION -->
-    <article class="panel">
-      <h2>🏆 Your Game Status</h2>
-      <p class="muted">Your game result will appear here after your spin.</p>
-
+    <div id="bankFields" class="hidden">
       <div class="form-group">
-        <label>Game status</label>
-        <input id="gameStatus" value="Select your country" readonly>
-      </div>
-
-      <div class="form-group">
-        <label>Confirmed prize</label>
-        <input id="confirmedPrize" value="0" readonly>
-      </div>
-
-      <button class="btn btn-full" id="payoutButton" disabled>
-        GO TO PAYOUT
-      </button>
-
-      <p class="small-note">
-        Payout requests are subject to the server's eligibility checks and administrator review.
-      </p>
-    </article>
-
-  </section>
-
-  <!-- QUIZ AND SKIP -->
-  <section class="panel hidden" id="quizPanel">
-    <h2>🧠 40-Question Challenge</h2>
-    <p class="muted">
-      Complete 40 questions and score at least 32 correct answers to qualify
-      through the quiz route.
-    </p>
-
-    <button class="btn" id="startQuizButton" type="button">
-      START CHALLENGE
-    </button>
-
-    <button class="btn secondary-btn" id="skipQuizButton" type="button">
-      SKIP QUIZ — GO TO DEPOSIT
-    </button>
-
-    <p class="small-note">
-      If you skip, you will be redirected to the deposit page to submit the required
-      payment proof. Your skip is not approved until the administrator verifies it.
-    </p>
-
-    <div id="quizSection" class="hidden">
-      <div class="progress-track">
-        <div id="progressBar"></div>
-      </div>
-
-      <p class="muted" id="quizProgress">Question 0 of 40</p>
-      <h3 id="quizQuestion"></h3>
-      <div id="quizOptions"></div>
-      <p class="form-message" id="quizMessage" aria-live="polite"></p>
-      <p id="quizScore" class="muted"></p>
-    </div>
-  </section>
-
-  <!-- PAYOUT -->
-  <section class="panel hidden" id="payoutSection">
-    <h2>💰 Claim Your Confirmed Prize</h2>
-    <p class="muted">
-      Enter your contact and destination details. Your payout request will be
-      submitted for administrator review.
-    </p>
-
-    <div class="form-group">
-      <label>Confirmed prize amount</label>
-      <input id="payoutAmount" readonly>
-    </div>
-
-    <form id="payoutForm">
-
-      <div class="form-group">
-        <label for="fullName">Full name</label>
-        <input id="fullName" name="fullName" maxlength="100" required>
-      </div>
-
-      <div class="form-group">
-        <label for="email">Email address</label>
-        <input id="email" name="email" type="email" maxlength="254" required>
-      </div>
-
-      <div class="form-group">
-        <label for="whatsapp">WhatsApp number</label>
-        <input id="whatsapp" name="whatsapp" type="tel" maxlength="30" required>
-      </div>
-
-      <div class="form-group">
-        <label for="payoutMethod">Select payout destination</label>
-        <select id="payoutMethod" name="payoutMethod" required>
-          <option value="">Choose payout method</option>
-          <option value="bank_transfer">Local bank transfer</option>
-          <option value="paypal">PayPal</option>
-          <option value="crypto">Bitcoin (BTC)</option>
-          <option value="other">Other destination</option>
+        <label for="bankName">Bank name</label>
+        <select id="bankName" name="bankName">
+          <option value="">Select your bank</option>
+          <option>Access Bank</option><option>Citibank Nigeria</option>
+          <option>Ecobank Nigeria</option><option>Fidelity Bank</option>
+          <option>First Bank of Nigeria</option><option>FCMB</option>
+          <option>Globus Bank</option><option>Guaranty Trust Bank</option>
+          <option>Keystone Bank</option><option>Moniepoint MFB</option>
+          <option>OPay</option><option>Palmpay</option>
+          <option>Polaris Bank</option><option>PremiumTrust Bank</option>
+          <option>Providus Bank</option><option>Stanbic IBTC</option>
+          <option>Standard Chartered Bank</option><option>Sterling Bank</option>
+          <option>SunTrust Bank</option><option>TAJBank</option>
+          <option>Union Bank</option><option>United Bank for Africa</option>
+          <option>Unity Bank</option><option>Wema Bank</option>
+          <option>Zenith Bank</option><option>Other</option>
         </select>
       </div>
-
-      <!-- BANK TRANSFER -->
-      <div id="bankFields" class="hidden">
-        <div class="form-group">
-          <label for="bankName">Bank name</label>
-          <select id="bankName" name="bankName">
-            <option value="">Select your bank</option>
-            <option>Access Bank</option>
-            <option>Citibank Nigeria</option>
-            <option>Ecobank Nigeria</option>
-            <option>Fidelity Bank</option>
-            <option>First Bank of Nigeria</option>
-            <option>FCMB</option>
-            <option>Globus Bank</option>
-            <option>Guaranty Trust Bank</option>
-            <option>Keystone Bank</option>
-            <option>Moniepoint MFB</option>
-            <option>OPay</option>
-            <option>Palmpay</option>
-            <option>Polaris Bank</option>
-            <option>PremiumTrust Bank</option>
-            <option>Providus Bank</option>
-            <option>Stanbic IBTC</option>
-            <option>Standard Chartered Bank</option>
-            <option>Sterling Bank</option>
-            <option>SunTrust Bank</option>
-            <option>TAJBank</option>
-            <option>Union Bank</option>
-            <option>United Bank for Africa</option>
-            <option>Unity Bank</option>
-            <option>Wema Bank</option>
-            <option>Zenith Bank</option>
-            <option>Other</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="bankCode">Bank code (optional)</label>
-          <input id="bankCode" name="bankCode" maxlength="30">
-        </div>
-
-        <div class="form-group">
-          <label for="accountHolder">Account holder name</label>
-          <input id="accountHolder" name="accountHolder" maxlength="100">
-        </div>
-
-        <div class="form-group">
-          <label for="accountNumber">Account number</label>
-          <input id="accountNumber" name="accountNumber" maxlength="50">
-        </div>
-      </div>
-
-      <!-- PAYPAL -->
-      <div id="paypalFields" class="hidden">
-        <div class="form-group">
-          <label for="paypalEmail">PayPal email</label>
-          <input id="paypalEmail" name="paypalEmail" type="email" maxlength="254">
-        </div>
-      </div>
-
-      <!-- BITCOIN -->
-      <div id="cryptoFields" class="hidden">
-        <div class="form-group">
-          <label for="cryptoNetwork">Network</label>
-          <input id="cryptoNetwork" name="cryptoNetwork" value="Bitcoin" readonly>
-        </div>
-
-        <div class="form-group">
-          <label for="bitcoinAddress">Bitcoin wallet address</label>
-          <input id="bitcoinAddress" name="bitcoinAddress" maxlength="200">
-        </div>
-      </div>
-
-      <!-- OTHER DESTINATION -->
-      <div id="otherFields" class="hidden">
-        <div class="form-group">
-          <label for="otherDestination">Destination type</label>
-          <input id="otherDestination" name="otherDestination" maxlength="100"
-                 placeholder="Enter destination type">
-        </div>
-
-        <div class="form-group">
-          <label for="otherDetails">Destination details</label>
-          <input id="otherDetails" name="otherDetails" maxlength="500"
-                 placeholder="Enter your destination details">
-        </div>
-      </div>
-
-      <button class="btn btn-full" type="submit" id="submitPayout">
-        SUBMIT PAYOUT REQUEST
-      </button>
-
-      <p class="form-message" id="payoutMessage" aria-live="polite"></p>
-
-      <p class="small-note">
-        Submission does not mean payment has been made. Your request remains
-        pending until administrator review and confirmation.
-      </p>
-    </form>
-  </section>
-
-  <!-- COMMUNITY -->
-  <section class="panel">
-    <h2>💬 Community Chat</h2>
-    <p class="muted">Share your experience with other players.</p>
-
-    <div id="chatMessages" class="chat-messages">
-      <p class="muted">Community messages will appear here.</p>
+      <div class="form-group"><label for="bankCode">Bank code (optional)</label><input id="bankCode" name="bankCode" maxlength="30"></div>
+      <div class="form-group"><label for="accountHolder">Account holder name</label><input id="accountHolder" name="accountHolder" maxlength="100"></div>
+      <div class="form-group"><label for="accountNumber">Account number</label><input id="accountNumber" name="accountNumber" maxlength="50"></div>
     </div>
 
-    <form id="chatForm" class="chat-form">
-      <input
-        id="chatInput"
-        name="message"
-        type="text"
-        maxlength="500"
-        placeholder="Write a comment..."
-        required
-      >
-      <button class="btn" type="submit">Send</button>
-    </form>
+    <div id="paypalFields" class="hidden">
+      <div class="form-group"><label for="paypalEmail">PayPal email</label><input id="paypalEmail" name="paypalEmail" type="email" maxlength="254"></div>
+    </div>
 
-    <p class="small-note">
-      Messages are submitted for review before appearing publicly.
-      Do not post passwords, OTPs, PINs or private banking details.
-    </p>
-  </section>
+    <div id="cryptoFields" class="hidden">
+      <div class="form-group"><label for="cryptoNetwork">Network</label><input id="cryptoNetwork" name="cryptoNetwork" value="Bitcoin" readonly></div>
+      <div class="form-group"><label for="bitcoinAddress">Bitcoin wallet address</label><input id="bitcoinAddress" name="bitcoinAddress" maxlength="200"></div>
+    </div>
 
-  <section class="panel">
-    <h2>📋 Game Rules</h2>
-    <ul class="muted">
-      <li>Country selection is required before spinning.</li>
-      <li>Each session is allowed one spin.</li>
-      <li>Only server-confirmed prizes are valid.</li>
-      <li>After a winning spin, complete the quiz ore skip-payment route.</li>
-      <li>Quiz pass mark: 32 correct answers out of 40.</li>
-      <li>Skipped quiz payments must be verified by an administrator.</li>
-      <li>Payout requests are subject to review.</li>
-    </ul>
-    <p class="small-note">
-      Read our <a href="terms.html">Terms</a> and
-      <a href="privacy.html">Privacy Policy</a>.
-    </p>
-  </section>
+    <div id="otherFields" class="hidden">
+      <div class="form-group"><label for="otherDestination">Destination type</label><input id="otherDestination" name="otherDestination" maxlength="100"></div>
+      <div class="form-group"><label for="otherDetails">Destination details</label><input id="otherDetails" name="otherDetails" maxlength="500"></div>
+    </div>
+
+    <button class="btn btn-full" type="submit" id="submitPayout">SUBMIT PAYOUT REQUEST</button>
+    <p class="message" id="payoutMessage" aria-live="polite"></p>
+    <p class="small-note">Submission does not mean payment has been made. Your request remains pending until administrator review and confirmation.</p>
+  </form>
+</section>
+
+<section class="panel" id="communitySection">
+  <div class="community-header">
+    <div>
+      <h2>💬 Players Community</h2>
+      <p class="panel-description" style="margin:5px 0 0">Connect and share your experience with other players.</p>
+    </div>
+    <span class="chat-tag">● COMMUNITY</span>
+  </div>
+  <div id="chatMessages" class="chat-messages" aria-live="polite">
+    <div class="chat-empty">Loading community messages...</div>
+  </div>
+  <form id="chatForm" class="chat-form">
+    <input id="chatInput" name="message" type="text" maxlength="500" placeholder="Write a message..." autocomplete="off" required>
+    <button class="btn btn-blue" type="submit" id="sendChatButton">SEND</button>
+  </form>
+  <p class="chat-warning">Keep the community respectful. Never share passwords, OTPs, PINs or private banking information. Messages appear publicly according to the community server's publishing settings.</p>
+  <p class="message" id="chatMessage" aria-live="polite"></p>
+</section>
+
+<section class="panel">
+  <h2>📋 How to Play</h2>
+  <ul class="rules-list">
+    <li>Each game session is allowed one spin.</li>
+    <li>Your prize result is determined by the game server.</li>
+    <li>After a winning spin, complete the knowledge challenge or choose the skip-payment route.</li>
+    <li>The knowledge challenge contains 40 questions.</li>
+    <li>You need at least 32 correct answers to pass.</li>
+    <li>Skipped quiz payments must be submitted and verified by an administrator.</li>
+    <li>Payout requests are subject to eligibility checks and administrator review.</li>
+    <li>A displayed prize is not a guarantee of payment.</li>
+  </ul>
+  <p class="small-note">By playing, you agree to our <a href="terms.html">Terms and Conditions</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+</section>
 
 </main>
 
 <footer class="footer">
   <p>© <span id="year"></span> Spin & Win Cash. All rights reserved.</p>
-  <a href="index.html">Home</a> ·
-  <a href="terms.html">Terms</a> ·
-  <a href="privacy.html">Privacy</a>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="contact.html">Contact</a>
+    <a href="terms.html">Terms</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
 </footer>
-
-<script src="assets/js/api.js"></script>
-<script src="assets/js/common.js"></script>
 
 <script>
 "use strict";
 
 const $ = id => document.getElementById(id);
+const API_BASE = "https://spin-win-cash-api.onrender.com";
 
 $("year").textContent = new Date().getFullYear();
 
 let confirmedWin = null;
 let spinning = false;
 let spinCompleted = false;
-let countrySelected = false;
-let selectedCountry = null;
 let quizBusy = false;
 let quizCompleted = false;
 
-const wheel = $("prizeWheel");
-const spinButton = $("spinButton");
-const spinMessage = $("spinMessage");
-
-const prizeAmountsNGN = [
-  1000, 2000, 5000, 10000,
-  20000, 50000, 100000, 0
-];
-
 function showMessage(element, message) {
-  element.textContent = message || "";
+  if (element) element.textContent = message || "";
 }
 
 function setStatus(message) {
-  $("gameStatus").value = message;
+  $("gameStatus").textContent = message;
 }
 
-function formatMoney(amount, currency, symbol) {
+function formatMoney(amount) {
   const number = Number(amount);
-
   if (!Number.isFinite(number)) return String(amount);
-
-  return (symbol || "") + number.toLocaleString(undefined, {
+  return "₦" + number.toLocaleString("en-NG", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2
-  }) + (symbol ? "" : " " + (currency || ""));
+  });
 }
 
 async function apiRequest(path, options = {}) {
-  const base = "https://spin-win-cash-api.onrender.com";
-
-  const isFormData =
-    typeof FormData !== "undefined" &&
-    options.body instanceof FormData;
-
+  const isFormData = options.body instanceof FormData;
   const headers = {
     Accept: "application/json",
-    ...(isFormData || !options.body
-      ? {}
-      : { "Content-Type": "application/json" }),
+    ...(isFormData || !options.body ? {} : {"Content-Type":"application/json"}),
     ...(options.headers || {})
   };
 
   let response;
-
   try {
-    response = await fetch(
-      `${base}${path.startsWith("/") ? path : "/" + path}`,
-      {
-        ...options,
-        headers,
-        credentials: "include",
-        cache: "no-store"
-      }
-    );
+    response = await fetch(API_BASE + path, {
+      ...options,
+      headers,
+      credentials:"include",
+      cache:"no-store"
+    });
   } catch (error) {
-    console.error("Backend connection error:", error);
-
-    throw new Error(
-      "Cannot connect to the game server. Please check the backend CORS settings and connection."
-    );
+    throw new Error("Cannot connect to the game server. Check your internet connection.");
   }
 
   const contentType = response.headers.get("content-type") || "";
@@ -796,144 +362,55 @@ async function apiRequest(path, options = {}) {
   if (contentType.includes("application/json")) {
     data = await response.json();
   } else {
-    const message = await response.text();
-    throw new Error(
-      message || `Server returned an unexpected response (${response.status}).`
-    );
+    throw new Error("Unexpected server response (" + response.status + ").");
   }
 
   if (!response.ok || data.success === false) {
-    throw new Error(
-      data.message ||
-      data.error ||
-      `Request failed (${response.status}).`
-    );
+    throw new Error(data.message || data.error || "Request failed (" + response.status + ").");
   }
 
   return data;
 }
 
-  let data;
-
-  try {
-    data = await response.json();
-  } catch {
-    throw new Error("The server returned an invalid response.");
-  }
-
-  if (!response.ok || data.success === false) {
-    throw new Error(
-      data.error || data.message || "Request failed. Please try again."
-    );
-  }
-
-  return data;
-}
-
-/* INITIALIZE SESSION */
+/* SESSION */
 
 async function initializeSession() {
+  $("spinButton").disabled = true;
+  $("spinButton").textContent = "INITIALIZING GAME...";
+  setStatus("Initializing game session...");
+
   try {
-    await apiRequest("/api/session", {method:"GET"});
-    setStatus("Select your country");
+    await apiRequest("/api/session");
+    setStatus("Ready to play");
+    $("spinButton").disabled = false;
+    $("spinButton").textContent = "SPIN NOW";
+    showMessage($("spinMessage"), "Your game is ready. Press SPIN NOW when ready.");
   } catch (error) {
-    setStatus("Session initialization required");
-    showMessage(spinMessage, error.message);
+    setStatus("Game unavailable");
+    $("spinButton").textContent = "GAME UNAVAILABLE";
+    showMessage($("spinMessage"), error.message);
   }
 }
 
-/* COUNTRY SELECTION */
+/* SPIN */
 
-$("saveCountryButton").addEventListener("click", async () => {
-  const countryCode = $("countrySelect").value;
-  const button = $("saveCountryButton");
-
-  if (!countryCode) {
-    showMessage($("countryMessage"), "Please select your country.");
-    return;
-  }
-
-  if (spinCompleted) {
-    showMessage(
-      $("countryMessage"),
-      "Your country cannot be changed after your spin."
-    );
-    return;
-  }
-
-  button.disabled = true;
-  showMessage($("countryMessage"), "Saving your country...");
-
-  try {
-    const result = await apiRequest("/api/country/select", {
-      method:"POST",
-      body:JSON.stringify({countryCode})
-    });
-
-    if (!result.country) {
-      throw new Error("The server did not return your country information.");
-    }
-
-    selectedCountry = result.country;
-    countrySelected = true;
-
-    $("countrySelect").disabled = true;
-    button.disabled = true;
-    spinButton.disabled = false;
-    spinButton.textContent = "SPIN NOW";
-
-    setStatus("Country selected: " + selectedCountry.name);
-
-    showMessage(
-      $("countryMessage"),
-      "Country saved. Currency: " +
-      selectedCountry.currency + " " + selectedCountry.symbol
-    );
-
-  } catch (error) {
-    button.disabled = false;
-    showMessage($("countryMessage"), error.message);
-  }
-});
-
-/* WHEEL LABEL CURRENCY */
-
-function updateWheelLabels(exchangeRate, currency, symbol) {
-  if (!Number.isFinite(exchangeRate) || exchangeRate <= 0) return;
-
-  const labels = $("wheelLabels").querySelectorAll("span");
-
-  prizeAmountsNGN.forEach((amount, index) => {
-    if (index === 7) {
-      labels[index].textContent = "Try Again";
-      return;
-    }
-
-    const converted = amount / exchangeRate;
-    labels[index].textContent =
-      formatMoney(converted, currency, symbol);
-  });
-}
-
-/* SERVER-CONTROLLED SPIN */
-
-spinButton.addEventListener("click", async () => {
+$("spinButton").addEventListener("click", async () => {
   if (spinning || spinCompleted) return;
 
-  if (!countrySelected) {
-    showMessage(spinMessage, "Select and confirm your country first.");
-    return;
-  }
-
   spinning = true;
-  spinButton.disabled = true;
+  $("spinButton").disabled = true;
   $("payoutButton").disabled = true;
   $("payoutSection").classList.add("hidden");
   $("quizPanel").classList.add("hidden");
 
   confirmedWin = null;
+  $("confirmedPrize").textContent = "₦0";
+  $("spinAllowance").textContent = "Checking...";
+  $("challengeStatus").textContent = "Not started";
+  $("eligibilityStatus").textContent = "Pending";
+
   setStatus("Checking spin eligibility...");
-  showMessage(spinMessage, "Please wait while the server validates your spin.");
+  showMessage($("spinMessage"), "Please wait while the server validates your spin.");
 
   try {
     const result = await apiRequest("/api/game/spin", {
@@ -941,24 +418,16 @@ spinButton.addEventListener("click", async () => {
       body:JSON.stringify({})
     });
 
-    if (
-      !Number.isInteger(Number(result.segmentIndex)) ||
-      Number(result.segmentIndex) < 0 ||
-      Number(result.segmentIndex) > 7
-    ) {
+    const segment = Number(result.segmentIndex);
+    const amount = Number(result.prizeAmount);
+    const displayedAmount = Number(result.displayedPrizeAmount ?? result.prizeAmount);
+
+    if (!Number.isInteger(segment) || segment < 0 || segment > 7) {
       throw new Error("The server returned an invalid wheel result.");
     }
 
-    const amount = Number(result.prizeAmount);
-    const displayedAmount = Number(result.displayedPrizeAmount);
-    const segment = Number(result.segmentIndex);
-
-    if (
-      !Number.isFinite(amount) ||
-      amount < 0 ||
-      !Number.isFinite(displayedAmount) ||
-      displayedAmount < 0
-    ) {
+    if (!Number.isFinite(amount) || amount < 0 ||
+        !Number.isFinite(displayedAmount) || displayedAmount < 0) {
       throw new Error("The server returned an invalid prize amount.");
     }
 
@@ -968,90 +437,77 @@ spinButton.addEventListener("click", async () => {
 
     spinCompleted = true;
 
-    $("countrySelect").disabled = true;
-    $("saveCountryButton").disabled = true;
-
-    if (result.exchangeRate) {
-      updateWheelLabels(
-        Number(result.exchangeRate),
-        result.currency,
-        result.currencySymbol
-      );
-    }
-
     const segmentAngle = 360 / 8;
-    const targetAngle =
-      360 - (segment * segmentAngle + segmentAngle / 2);
-
-    const currentRotation = Number(wheel.dataset.rotation || 0);
-
-    const finalRotation =
-      currentRotation +
-      360 * 6 +
+    const targetAngle = 360 - (segment * segmentAngle + segmentAngle / 2);
+    const currentRotation = Number($("prizeWheel").dataset.rotation || 0);
+    const finalRotation = currentRotation + 360 * 6 +
       ((targetAngle - (currentRotation % 360) + 360) % 360);
 
-    wheel.style.transform = `rotate(${finalRotation}deg)`;
-    wheel.dataset.rotation = String(finalRotation);
+    $("prizeWheel").style.transform = `rotate(${finalRotation}deg)`;
+    $("prizeWheel").dataset.rotation = String(finalRotation);
 
+    showMessage($("spinMessage"), "Your result is being displayed...");
     await new Promise(resolve => setTimeout(resolve, 5100));
+
+    $("spinAllowance").textContent = "Used";
 
     if (result.won === true && amount > 0) {
       confirmedWin = {
-        spinId: result.spinId,
+        spinId:result.spinId,
         amount,
         displayedAmount,
-        currency: result.currency,
-        currencySymbol: result.currencySymbol,
-        prizeLabel: result.prizeLabel,
-        resultStatus: result.resultStatus
+        prizeLabel:result.prizeLabel || formatMoney(displayedAmount),
+        currency:result.currency || "NGN",
+        currencySymbol:result.currencySymbol || "₦"
       };
 
-      $("confirmedPrize").value = result.prizeLabel ||
-        formatMoney(displayedAmount, result.currency, result.currencySymbol);
-
-      $("payoutAmount").value = $("confirmedPrize").value;
-
+      $("confirmedPrize").textContent = confirmedWin.prizeLabel;
+      $("payoutAmount").value = confirmedWin.prizeLabel;
       $("quizPanel").classList.remove("hidden");
       $("startQuizButton").disabled = false;
       $("skipQuizButton").disabled = false;
+      $("challengeStatus").textContent = "Available";
+      $("eligibilityStatus").textContent = "Pending";
+      setStatus("Winning spin confirmed");
 
-      setStatus("Winning spin confirmed — eligibility pending");
-
-      showMessage(
-        spinMessage,
-        "Congratulations! Your result is " +
-        (result.prizeLabel || $("confirmedPrize").value) +
-        ". Complete the quiz or choose the skip-payment route."
+      showMessage($("spinMessage"),
+        "Congratulations! Your result is " + confirmedWin.prizeLabel +
+        ". Complete the challenge or choose the skip-payment route."
       );
 
       $("quizPanel").scrollIntoView({behavior:"smooth"});
-
     } else {
-      $("confirmedPrize").value = "0 " + (result.currency || "");
+      $("confirmedPrize").textContent = "₦0";
+      $("challengeStatus").textContent = "Not available";
       setStatus("Spin completed — no prize");
-
-      showMessage(
-        spinMessage,
-        result.prizeLabel || "No prize this time."
-      );
+      showMessage($("spinMessage"), result.prizeLabel || "No prize this time. Thank you for playing.");
     }
 
   } catch (error) {
     setStatus("Unable to complete spin");
-    showMessage(spinMessage, error.message);
+    showMessage($("spinMessage"), error.message);
+
+    try {
+      const session = await apiRequest("/api/session");
+      if (Number(session.spinCount || 0) > 0) {
+        spinCompleted = true;
+        $("spinAllowance").textContent = "Used";
+        setStatus("Spin already used");
+      }
+    } catch (ignored) {}
   } finally {
     spinning = false;
-
     if (spinCompleted) {
-      spinButton.disabled = true;
-      spinButton.textContent = "SPIN ALREADY USED";
+      $("spinButton").disabled = true;
+      $("spinButton").textContent = "SPIN ALREADY USED";
     } else {
-      spinButton.disabled = !countrySelected;
+      $("spinButton").disabled = false;
+      $("spinButton").textContent = "TRY SPIN AGAIN";
     }
   }
 });
 
-/* SKIP QUIZ — DEPOSIT PAGE */
+/* QUIZ SKIP */
 
 $("skipQuizButton").addEventListener("click", () => {
   if (!confirmedWin) {
@@ -1059,106 +515,46 @@ $("skipQuizButton").addEventListener("click", () => {
     return;
   }
 
-  const proceed = confirm(
-    "You are choosing to skip the quiz. You will be redirected to the deposit page to submit the required payment proof. Your skip will remain pending until an administrator approves it. Continue?"
-  );
-
-  if (!proceed) return;
+  if (!confirm("You are choosing to skip the quiz and go to the deposit page to submit payment proof. Your submission must be verified by an administrator. Continue?")) return;
 
   window.location.href = "deposit.html?purpose=quiz_skip";
 });
 
-/* QUIZ API INTEGRATION */
+/* QUIZ */
 
 $("startQuizButton").addEventListener("click", async () => {
-  if (!confirmedWin) {
-    showMessage($("quizMessage"), "You must win a spin before taking the quiz.");
-    return;
-  }
-
-  if (quizBusy || quizCompleted) return;
+  if (!confirmedWin || quizBusy || quizCompleted) return;
 
   $("startQuizButton").disabled = true;
   $("quizSection").classList.remove("hidden");
   $("quizPanel").scrollIntoView({behavior:"smooth"});
-
   await loadCurrentQuestion();
 });
 
 function normalizeOption(option) {
   if (typeof option === "string" || typeof option === "number") {
-    return {
-      id: String(option),
-      label: String(option)
-    };
+    return {id:String(option),label:String(option)};
   }
 
-  if (!option || typeof option !== "object") {
-    return null;
-  }
+  if (!option || typeof option !== "object") return null;
 
-  const id = option.id ??
-    option.optionId ??
-    option.option_id ??
-    option.value;
+  const id = option.id ?? option.optionId ?? option.option_id ?? option.value;
+  const label = option.text ?? option.label ?? option.name ?? option.value;
 
-  const label = option.text ??
-    option.label ??
-    option.name ??
-    option.value;
-
-  if (id === undefined || label === undefined) {
-    return null;
-  }
-
-  return {
-    id: String(id),
-    label: String(label)
-  };
+  if (id === undefined || label === undefined) return null;
+  return {id:String(id),label:String(label)};
 }
 
 async function loadCurrentQuestion() {
   if (quizBusy) return;
-
   quizBusy = true;
   showMessage($("quizMessage"), "Loading your question...");
 
   try {
-    const result = await apiRequest("/api/quiz/current", {
-      method:"GET"
-    });
+    const result = await apiRequest("/api/quiz/current");
 
     if (result.completed) {
-      quizCompleted = true;
-      $("quizQuestion").textContent = "Challenge completed!";
-      $("quizOptions").replaceChildren();
-      $("progressBar").style.width = "100%";
-
-      $("quizProgress").textContent = "40 of 40 questions completed";
-
-      $("quizScore").textContent =
-        "Your score: " + result.score + " out of " + result.total +
-        ". Passing score: " + result.requiredScore + ".";
-
-      if (result.passed) {
-        showMessage(
-          $("quizMessage"),
-          "Congratulations! You passed. Your result is pending administrator review."
-        );
-
-        setStatus("Quiz passed — pending review");
-        $("payoutButton").disabled = false;
-      } else {
-        showMessage(
-          $("quizMessage"),
-          "You did not reach the passing score. You can use the skip-payment route if available."
-        );
-
-        setStatus("Quiz completed — not passed");
-      }
-
-      $("startQuizButton").textContent = "CHALLENGE COMPLETED";
-      $("startQuizButton").disabled = true;
+      displayQuizCompletion(result);
       return;
     }
 
@@ -1167,7 +563,6 @@ async function loadCurrentQuestion() {
     }
 
     renderServerQuestion(result);
-
   } catch (error) {
     showMessage($("quizMessage"), error.message);
     $("startQuizButton").disabled = false;
@@ -1182,210 +577,148 @@ function renderServerQuestion(result) {
     ? question.options.map(normalizeOption).filter(Boolean)
     : [];
 
-  if (!options.length) {
-    throw new Error("This quiz question has no valid answer options.");
-  }
+  if (!options.length) throw new Error("This question has no valid answer options.");
 
-  $("quizProgress").textContent =
-    "Question " + (result.answered + 1) + " of " + result.total;
+  const answered = Number(result.answered || 0);
+  const total = Number(result.total || 40);
 
-  $("progressBar").style.width =
-    (result.answered / result.total * 100) + "%";
-
-  $("quizQuestion").textContent = question.text;
-  $("quizScore").textContent =
-    "Score: " + result.score + " | Required: " + result.requiredScore;
-
+  $("quizProgress").textContent = `Question ${answered + 1} of ${total}`;
+  $("quizPercent").textContent = Math.round(answered / total * 100) + "%";
+  $("progressBar").style.width = Math.min(100,answered / total * 100) + "%";
+  $("quizQuestion").textContent = question.text || "Question";
+  $("quizScore").textContent = `Score: ${result.score} | Required: ${result.requiredScore}`;
   $("quizOptions").replaceChildren();
   showMessage($("quizMessage"), "");
 
   options.forEach(option => {
     const button = document.createElement("button");
-
     button.type = "button";
     button.className = "quiz-option";
     button.textContent = option.label;
-
-    button.addEventListener("click", () => {
-      submitQuizAnswer(question.id, option.id);
-    });
-
+    button.addEventListener("click", () => submitQuizAnswer(question.id,option.id));
     $("quizOptions").appendChild(button);
   });
 }
 
-async function submitQuizAnswer(questionId, optionId) {
-  if (quizBusy) return;
+function displayQuizCompletion(result) {
+  quizCompleted = true;
+  $("quizQuestion").textContent = "Challenge completed!";
+  $("quizOptions").replaceChildren();
+  $("progressBar").style.width = "100%";
+  $("quizPercent").textContent = "100%";
+  $("quizProgress").textContent = `${result.answered ?? result.total ?? 40} of ${result.total ?? 40} questions completed`;
+  $("quizScore").textContent = `Your score: ${result.score} out of ${result.total}. Passing score: ${result.requiredScore}.`;
+  $("challengeStatus").textContent = "Completed";
 
+  if (result.passed) {
+    showMessage($("quizMessage"), "Congratulations! You passed. Your result is pending administrator review.");
+    setStatus("Quiz passed — pending review");
+    $("eligibilityStatus").textContent = "Pending review";
+    $("payoutButton").disabled = false;
+  } else {
+    showMessage($("quizMessage"), "You did not reach the passing score. Check the available skip-payment route if applicable.");
+    setStatus("Quiz completed — not passed");
+    $("eligibilityStatus").textContent = "Not qualified";
+    $("payoutButton").disabled = true;
+  }
+
+  $("startQuizButton").textContent = "CHALLENGE COMPLETED";
+  $("startQuizButton").disabled = true;
+}
+
+async function submitQuizAnswer(questionId,optionId) {
+  if (quizBusy) return;
   quizBusy = true;
 
-  [...$("quizOptions").children].forEach(button => {
-    button.disabled = true;
-  });
-
+  [...$("quizOptions").children].forEach(button => button.disabled = true);
   showMessage($("quizMessage"), "Submitting your answer...");
 
   try {
     const result = await apiRequest("/api/quiz/answer", {
       method:"POST",
-      body:JSON.stringify({
-        questionId,
-        optionId
-      })
+      body:JSON.stringify({questionId,optionId})
     });
 
-    $("quizScore").textContent =
-      "Score: " + result.score + " | Required: " + result.requiredScore;
+    $("quizScore").textContent = `Score: ${result.score} | Required: ${result.requiredScore}`;
 
     if (result.completed) {
-      quizCompleted = true;
-
-      $("quizQuestion").textContent = "Challenge completed!";
-      $("quizOptions").replaceChildren();
-      $("progressBar").style.width = "100%";
-
-      $("quizProgress").textContent =
-        result.answered + " of " + result.total + " questions completed";
-
-      if (result.passed) {
-        showMessage(
-          $("quizMessage"),
-          "Congratulations! You passed. Your result is pending administrator review."
-        );
-
-        setStatus("Quiz passed — pending review");
-        $("payoutButton").disabled = false;
-      } else {
-        showMessage(
-          $("quizMessage"),
-          "You did not reach the passing score. You can use the skip-payment route if available."
-        );
-
-        setStatus("Quiz completed — not passed");
-      }
-
-      $("startQuizButton").textContent = "CHALLENGE COMPLETED";
-      $("startQuizButton").disabled = true;
+      displayQuizCompletion(result);
       return;
     }
 
-    showMessage(
-      $("quizMessage"),
-      result.correct ? "Correct answer!" : "Answer submitted."
-    );
+    showMessage($("quizMessage"), result.correct ? "Correct answer!" : "Answer submitted.");
+    await new Promise(resolve => setTimeout(resolve,500));
 
-    await new Promise(resolve => setTimeout(resolve, 650));
-
-    const next = await apiRequest("/api/quiz/current", {
-      method:"GET"
-    });
-
-    if (next.completed) {
-      quizCompleted = true;
-      $("quizQuestion").textContent = "Challenge completed!";
-      $("quizOptions").replaceChildren();
-      $("progressBar").style.width = "100%";
-
-      $("quizProgress").textContent =
-        next.answered + " of " + next.total + " questions completed";
-
-      $("quizScore").textContent =
-        "Your score: " + next.score + " out of " + next.total;
-
-      if (next.passed) {
-        showMessage(
-          $("quizMessage"),
-          "Congratulations! You passed. Your result is pending administrator review."
-        );
-        setStatus("Quiz passed — pending review");
-        $("payoutButton").disabled = false;
-      } else {
-        showMessage(
-          $("quizMessage"),
-          "You did not reach the passing score. You can use the skip-payment route if available."
-        );
-        setStatus("Quiz completed — not passed");
-      }
-
-      $("startQuizButton").disabled = true;
-      return;
-    }
-
-    renderServerQuestion(next);
+    const next = await apiRequest("/api/quiz/current");
+    if (next.completed) displayQuizCompletion(next);
+    else renderServerQuestion(next);
 
   } catch (error) {
     showMessage($("quizMessage"), error.message);
-    await loadCurrentQuestion();
+    try {
+      const current = await apiRequest("/api/quiz/current");
+      if (current.completed) displayQuizCompletion(current);
+      else renderServerQuestion(current);
+    } catch (reloadError) {
+      showMessage($("quizMessage"), reloadError.message);
+    }
   } finally {
     quizBusy = false;
   }
 }
 
-/* PAYOUT METHOD FIELDS */
+/* PAYOUT DESTINATION FIELDS */
 
-const payoutMethod = $("payoutMethod");
-
-function setRequired(elementIds, required) {
-  elementIds.forEach(id => {
-    $(id).required = required;
-  });
+function setRequired(ids,required) {
+  ids.forEach(id => $(id).required = required);
 }
 
 function updatePayoutFields() {
-  const method = payoutMethod.value;
+  const method = $("payoutMethod").value;
 
-  $("bankFields").classList.toggle("hidden", method !== "bank_transfer");
-  $("paypalFields").classList.toggle("hidden", method !== "paypal");
-  $("cryptoFields").classList.toggle("hidden", method !== "crypto");
-  $("otherFields").classList.toggle("hidden", method !== "other");
+  $("bankFields").classList.toggle("hidden",method !== "bank_transfer");
+  $("paypalFields").classList.toggle("hidden",method !== "paypal");
+  $("cryptoFields").classList.toggle("hidden",method !== "crypto");
+  $("otherFields").classList.toggle("hidden",method !== "other");
 
-  setRequired(
-    ["bankName", "accountHolder", "accountNumber"],
-    method === "bank_transfer"
-  );
-
-  setRequired(["paypalEmail"], method === "paypal");
-  setRequired(["bitcoinAddress"], method === "crypto");
-
-  setRequired(
-    ["otherDestination", "otherDetails"],
-    method === "other"
-  );
+  setRequired(["bankName","accountHolder","accountNumber"],method === "bank_transfer");
+  setRequired(["paypalEmail"],method === "paypal");
+  setRequired(["bitcoinAddress"],method === "crypto");
+  setRequired(["otherDestination","otherDetails"],method === "other");
 }
 
-payoutMethod.addEventListener("change", updatePayoutFields);
+$("payoutMethod").addEventListener("change",updatePayoutFields);
 
-/* PAYOUT SECTION */
+/* OPEN PAYOUT */
 
-$("payoutButton").addEventListener("click", () => {
-  if (!confirmedWin) return;
-
+$("payoutButton").addEventListener("click",() => {
+  if (!confirmedWin || $("payoutButton").disabled) return;
   $("payoutSection").classList.remove("hidden");
+  $("payoutAmount").value = confirmedWin.prizeLabel;
   $("payoutSection").scrollIntoView({behavior:"smooth"});
 });
 
-/* PAYOUT SUBMISSION */
+/* SUBMIT PAYOUT */
 
-$("payoutForm").addEventListener("submit", async event => {
+$("payoutForm").addEventListener("submit",async event => {
   event.preventDefault();
 
   if (!confirmedWin) {
-    showMessage($("payoutMessage"), "No confirmed prize is available.");
+    showMessage($("payoutMessage"),"No confirmed prize is available.");
     return;
   }
 
-  const method = payoutMethod.value;
-
+  const method = $("payoutMethod").value;
   if (!method) {
-    showMessage($("payoutMessage"), "Select a payout destination.");
+    showMessage($("payoutMessage"),"Select a payout destination.");
     return;
   }
 
   const payload = {
-    fullName: $("fullName").value.trim(),
-    email: $("email").value.trim(),
-    whatsapp: $("whatsapp").value.trim(),
-    payoutMethod: method
+    fullName:$("fullName").value.trim(),
+    email:$("email").value.trim(),
+    whatsapp:$("whatsapp").value.trim(),
+    payoutMethod:method
   };
 
   if (method === "bank_transfer") {
@@ -1395,9 +728,7 @@ $("payoutForm").addEventListener("submit", async event => {
     payload.accountNumber = $("accountNumber").value.trim();
   }
 
-  if (method === "paypal") {
-    payload.paypalEmail = $("paypalEmail").value.trim();
-  }
+  if (method === "paypal") payload.paypalEmail = $("paypalEmail").value.trim();
 
   if (method === "crypto") {
     payload.cryptoNetwork = $("cryptoNetwork").value;
@@ -1409,10 +740,8 @@ $("payoutForm").addEventListener("submit", async event => {
     payload.otherDetails = $("otherDetails").value.trim();
   }
 
-  const button = $("submitPayout");
-  button.disabled = true;
-
-  showMessage($("payoutMessage"), "Submitting your payout request...");
+  $("submitPayout").disabled = true;
+  showMessage($("payoutMessage"),"Submitting your payout request...");
 
   try {
     const result = await apiRequest("/api/payout/submit", {
@@ -1420,42 +749,81 @@ $("payoutForm").addEventListener("submit", async event => {
       body:JSON.stringify(payload)
     });
 
-    showMessage(
-      $("payoutMessage"),
-      result.message ||
-      "Your payout request has been submitted for administrator review."
-    );
-
-    setStatus("Payout request submitted — pending review");
+    showMessage($("payoutMessage"),result.message || "Your payout request has been submitted for administrator review.");
+    setStatus("Payout request submitted");
+    $("eligibilityStatus").textContent = "Payout submitted";
     $("payoutForm").reset();
     updatePayoutFields();
-
-    $("payoutAmount").value = confirmedWin.prizeLabel ||
-      formatMoney(
-        confirmedWin.displayedAmount,
-        confirmedWin.currency,
-        confirmedWin.currencySymbol
-      );
-
+    $("payoutAmount").value = confirmedWin.prizeLabel;
   } catch (error) {
-    showMessage($("payoutMessage"), error.message);
+    showMessage($("payoutMessage"),error.message);
   } finally {
-    button.disabled = false;
+    $("submitPayout").disabled = false;
   }
 });
 
-/* COMMUNITY MESSAGES */
+/* COMMUNITY CHAT */
 
-$("chatForm").addEventListener("submit", async event => {
+function formatChatTime(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleString([], {dateStyle:"short",timeStyle:"short"});
+}
+
+function renderCommunityMessages(messages) {
+  const container = $("chatMessages");
+  container.replaceChildren();
+
+  if (!messages.length) {
+    const empty = document.createElement("div");
+    empty.className = "chat-empty";
+    empty.textContent = "No community messages yet. Be the first to start a conversation.";
+    container.appendChild(empty);
+    return;
+  }
+
+  messages.forEach(message => {
+    const item = document.createElement("div");
+    item.className = "chat-message";
+
+    const name = document.createElement("strong");
+    name.textContent = message.display_name || "Player";
+
+    const content = document.createElement("p");
+    content.textContent = message.message || "";
+
+    const time = document.createElement("time");
+    time.textContent = formatChatTime(message.created_at);
+
+    item.append(name,content,time);
+    container.appendChild(item);
+  });
+
+  container.scrollTop = container.scrollHeight;
+}
+
+async function loadCommunityMessages() {
+  try {
+    const result = await apiRequest("/api/community/messages");
+    renderCommunityMessages(Array.isArray(result.messages) ? result.messages : []);
+  } catch (error) {
+    console.error("Community loading error:",error);
+    if (!$("chatMessages").children.length) {
+      $("chatMessages").textContent = "Community chat is temporarily unavailable.";
+    }
+  }
+}
+
+$("chatForm").addEventListener("submit",async event => {
   event.preventDefault();
 
   const input = $("chatInput");
   const message = input.value.trim();
-
   if (!message) return;
 
-  const button = $("chatForm").querySelector("button");
-  button.disabled = true;
+  $("sendChatButton").disabled = true;
+  showMessage($("chatMessage"),"Sending message...");
 
   try {
     const result = await apiRequest("/api/community/messages", {
@@ -1464,67 +832,29 @@ $("chatForm").addEventListener("submit", async event => {
     });
 
     input.value = "";
-
-    alert(
-      result.message ||
-      "Your comment has been submitted for administrator review."
-    );
-
+    showMessage($("chatMessage"),result.message || "Message submitted.");
     await loadCommunityMessages();
-
   } catch (error) {
-    alert(error.message);
+    showMessage($("chatMessage"),error.message);
   } finally {
-    button.disabled = false;
+    $("sendChatButton").disabled = false;
+    input.focus();
   }
 });
 
-async function loadCommunityMessages() {
-  try {
-    const result = await apiRequest("/api/community/messages", {
-      method:"GET"
-    });
-
-    const container = $("chatMessages");
-    container.replaceChildren();
-
-    const messages = Array.isArray(result.messages)
-      ? result.messages
-      : [];
-
-    if (!messages.length) {
-      const empty = document.createElement("p");
-      empty.className = "muted";
-      empty.textContent = "No approved messages yet. Start the conversation.";
-      container.appendChild(empty);
-      return;
-    }
-
-    messages.forEach(message => {
-      const item = document.createElement("div");
-      item.className = "chat-message";
-
-      const name = document.createElement("strong");
-      name.textContent = message.display_name || "Player";
-
-      const content = document.createElement("p");
-      content.textContent = message.message || "";
-
-      item.append(name, content);
-      container.appendChild(item);
-    });
-
-  } catch {
-    $("chatMessages").textContent =
-      "Community chat is temporarily unavailable.";
-  }
-}
-
-/* START PAGE */
+/* START */
 
 updatePayoutFields();
 initializeSession();
 loadCommunityMessages();
+
+setInterval(() => {
+  if (!document.hidden) loadCommunityMessages();
+},15000);
+
+document.addEventListener("visibilitychange",() => {
+  if (!document.hidden) loadCommunityMessages();
+});
 </script>
 
 </body>
