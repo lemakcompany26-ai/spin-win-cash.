@@ -610,6 +610,154 @@ async function apiRequest(path, options = {}) {
   return data;
 }
 
+const demoNames = [
+  "Daniel Okafor","Sarah Williams","Michael Johnson","Grace Adeyemi",
+  "David Ibrahim","Victoria James","Samuel Brown","Esther Bello",
+  "Joshua Anderson","Faith Emmanuel","Benjamin Clark","Mary Thompson",
+  "Daniel Mensah","Ruth Johnson","Peter Williams","Deborah Musa",
+  "Christopher Lee","Blessing Okoro","Andrew Smith","Joy Eze",
+  "Nathaniel Cole","Rebecca Adams","Emmanuel David","Hannah Wilson",
+  "Joseph Taylor","Chidinma Obi","Matthew Harris","Precious Adebayo",
+  "Anthony Martin","Sophia White","Isaac Ojo","Abigail Green",
+  "Gabriel Young","Mercy Nwosu","Jonathan King","Elizabeth Moore",
+  "Stephen Allen","Amara Okafor","Henry Scott","Patience James",
+  "Caleb Lewis","Jennifer Hall","Daniel Peter","Linda Robinson",
+  "Francis Umeh","Michelle Walker","Paul Edwards","Olivia Thomas",
+  "Kenneth George","Rebecca Samuel"
+];
+
+const demoComments = [
+  "Welcome everyone. Good luck with the game!",
+  "Just checking out the Spin and Win page.",
+  "The wheel design looks interesting.",
+  "Hope everyone enjoys playing today.",
+  "Remember to check your details before submitting a request.",
+  "Hello everyone, wishing you a great day!",
+  "I like the community section.",
+  "Good luck to all the players!",
+  "Just joined the community.",
+  "Enjoying the game experience today."
+];
+
+function createCommunityBubble(name, message, isDemo = false) {
+  const bubble = document.createElement("div");
+  bubble.className = "chat-bubble";
+
+  const heading = document.createElement("small");
+  heading.textContent = isDemo ? "DEMO EXAMPLE · " + name : name;
+
+  const body = document.createElement("p");
+  body.textContent = message;
+
+  bubble.append(heading, body);
+  return bubble;
+}
+
+async function loadCommunityMessages() {
+  const container = document.getElementById("chatMessages");
+
+  try {
+    const result = await apiRequest("/api/community/messages");
+
+    if (!result || !Array.isArray(result.messages)) {
+      throw new Error("Unexpected community response format.");
+    }
+
+    container.innerHTML = "";
+
+    // Genuine messages retrieved from the database.
+    result.messages.forEach(item => {
+      container.appendChild(
+        createCommunityBubble(
+          item.display_name || "Visitor",
+          item.message || "",
+          false
+        )
+      );
+    });
+
+    // Clearly labelled demonstration messages.
+    const demoHeading = document.createElement("div");
+    demoHeading.className = "message";
+    demoHeading.textContent =
+      "50 DEMONSTRATION COMMENTS — These are examples, not real visitor messages.";
+
+    container.appendChild(demoHeading);
+
+    demoNames.forEach((name, index) => {
+      container.appendChild(
+        createCommunityBubble(
+          name,
+          demoComments[index % demoComments.length],
+          true
+        )
+      );
+    });
+
+  } catch (error) {
+    console.error("Community loading error:", error);
+
+    // Still show the examples if the API is unavailable.
+    container.innerHTML = "";
+
+    const warning = document.createElement("div");
+    warning.className = "message error";
+    warning.textContent =
+      "Live community comments are temporarily unavailable. Showing demonstration examples.";
+
+    container.appendChild(warning);
+
+    demoNames.forEach((name, index) => {
+      container.appendChild(
+        createCommunityBubble(
+          name,
+          demoComments[index % demoComments.length],
+          true
+        )
+      );
+    });
+  }
+}
+
+document.getElementById("chatForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const input = document.getElementById("chatInput");
+  const button = event.currentTarget.querySelector("button");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  button.disabled = true;
+
+  try {
+    const result = await apiRequest("/api/community/messages", {
+      method: "POST",
+      body: {
+        displayName: "Player",
+        message
+      }
+    });
+
+    if (!result.success) {
+      throw new Error(result.message || "Message could not be published.");
+    }
+
+    input.value = "";
+    await loadCommunityMessages();
+
+  } catch (error) {
+    console.error("Comment submission error:", error);
+    alert(error.message || "Unable to publish your comment.");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+// Load comments immediately and refresh every 10 seconds.
+loadCommunityMessages();
+setInterval(loadCommunityMessages, 10000);
+
 function showMessage(element, message, type = "") {
   if (!element) return;
   element.textContent = message;
