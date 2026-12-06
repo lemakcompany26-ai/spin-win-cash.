@@ -368,7 +368,7 @@
 
 <div class="game-background">
   <video autoplay muted loop playsinline poster="assets/images/hero-poster.svg">
-    <source src="assets/videos/hero.mp4" type="video/mp4">
+    <source src="assets/videos/.mp4" type="video/mp4">
   </video>
 </div>
 
@@ -689,7 +689,7 @@
       <li>Country selection is required before spinning.</li>
       <li>Each session is allowed one spin.</li>
       <li>Only server-confirmed prizes are valid.</li>
-      <li>After a winning spin, complete the quiz or use the skip-payment route.</li>
+      <li>After a winning spin, complete the quiz ore skip-payment route.</li>
       <li>Quiz pass mark: 32 correct answers out of 40.</li>
       <li>Skipped quiz payments must be verified by an administrator.</li>
       <li>Payout requests are subject to review.</li>
@@ -756,16 +756,62 @@ function formatMoney(amount, currency, symbol) {
 }
 
 async function apiRequest(path, options = {}) {
-  const response = await fetch(`${API_BASE}${path}`, {
-    ...options,
-    credentials: "include",
-    cache: "no-store",
-    headers: {
-      Accept: "application/json",
-      ...(options.body ? {"Content-Type": "application/json"} : {}),
-      ...(options.headers || {})
-    }
-  });
+  const base = "https://spin-win-cash-api.onrender.com";
+
+  const isFormData =
+    typeof FormData !== "undefined" &&
+    options.body instanceof FormData;
+
+  const headers = {
+    Accept: "application/json",
+    ...(isFormData || !options.body
+      ? {}
+      : { "Content-Type": "application/json" }),
+    ...(options.headers || {})
+  };
+
+  let response;
+
+  try {
+    response = await fetch(
+      `${base}${path.startsWith("/") ? path : "/" + path}`,
+      {
+        ...options,
+        headers,
+        credentials: "include",
+        cache: "no-store"
+      }
+    );
+  } catch (error) {
+    console.error("Backend connection error:", error);
+
+    throw new Error(
+      "Cannot connect to the game server. Please check the backend CORS settings and connection."
+    );
+  }
+
+  const contentType = response.headers.get("content-type") || "";
+  let data;
+
+  if (contentType.includes("application/json")) {
+    data = await response.json();
+  } else {
+    const message = await response.text();
+    throw new Error(
+      message || `Server returned an unexpected response (${response.status}).`
+    );
+  }
+
+  if (!response.ok || data.success === false) {
+    throw new Error(
+      data.message ||
+      data.error ||
+      `Request failed (${response.status}).`
+    );
+  }
+
+  return data;
+}
 
   let data;
 
