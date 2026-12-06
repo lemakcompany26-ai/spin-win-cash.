@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07111f">
   <title>Play & Win | Spin & Win Cash</title>
-  <meta name="description" content="Play Spin & Win Cash, spin the prize wheel and participate in our 40-question challenge.">
+  <meta name="description" content="Play Spin & Win Cash and participate in the prize wheel and knowledge challenge.">
 
   <link rel="stylesheet" href="assets/css/styles.css">
 
@@ -384,9 +385,37 @@
     <span class="eyebrow">GAME CENTRE</span>
     <h1>Play. Spin. Win.</h1>
     <p class="muted">
-      Start playing immediately. No compulsory quiz before your first spin.
-      All prizes are subject to server verification and published game rules.
+      Select your country and currency before playing. The server determines
+      every spin result. The knowledge challenge is available after a winning spin.
     </p>
+  </section>
+
+  <!-- COUNTRY SELECTION -->
+  <section class="panel">
+    <h2>🌍 Select Your Country</h2>
+    <p class="muted">Choose your country before spinning. Your prize display will use its currency.</p>
+
+    <div class="form-group">
+      <label for="countrySelect">Country</label>
+      <select id="countrySelect" required>
+        <option value="">Select your country</option>
+        <option value="NG">Nigeria — NGN (₦)</option>
+        <option value="US">United States — USD ($)</option>
+        <option value="GB">United Kingdom — GBP (£)</option>
+        <option value="CA">Canada — CAD (C$)</option>
+        <option value="GH">Ghana — GHS (GH₵)</option>
+        <option value="ZA">South Africa — ZAR (R)</option>
+        <option value="KE">Kenya — KES (KSh)</option>
+        <option value="IN">India — INR (₹)</option>
+        <option value="AU">Australia — AUD (A$)</option>
+      </select>
+    </div>
+
+    <button class="btn secondary-btn btn-full" id="saveCountryButton" type="button">
+      CONFIRM COUNTRY
+    </button>
+    <p class="form-message" id="countryMessage" aria-live="polite"></p>
+    <p class="small-note">Your country cannot be changed after your spin.</p>
   </section>
 
   <section class="game-layout">
@@ -394,13 +423,13 @@
     <!-- WHEEL -->
     <article class="panel wheel-panel">
       <h2>🎡 Prize Wheel</h2>
-      <p class="muted">Press the button to play.</p>
+      <p class="muted">Press the button to play once.</p>
 
       <div class="wheel-wrap">
         <div class="wheel-pointer"></div>
 
         <div class="wheel" id="prizeWheel" aria-label="Prize wheel">
-          <div class="wheel-labels">
+          <div class="wheel-labels" id="wheelLabels">
             <span>₦1,000</span>
             <span>₦2,000</span>
             <span>₦5,000</span>
@@ -415,31 +444,30 @@
         <div class="wheel-center"></div>
       </div>
 
-      <button class="btn btn-full" id="spinButton" type="button">
-        SPIN NOW
+      <button class="btn btn-full" id="spinButton" type="button" disabled>
+        SELECT COUNTRY FIRST
       </button>
 
       <p class="form-message" id="spinMessage" aria-live="polite"></p>
 
       <p class="small-note">
-        A displayed result is not a confirmed prize until validated by the
-        server. The animation does not determine the result.
+        The server determines the result. Wheel animation is only a visual display.
       </p>
     </article>
 
     <!-- GAME INFORMATION -->
     <article class="panel">
       <h2>🏆 Your Game Status</h2>
-      <p class="muted">Play without completing a quiz first.</p>
+      <p class="muted">Your game result will appear here after your spin.</p>
 
       <div class="form-group">
         <label>Game status</label>
-        <input id="gameStatus" value="Ready to play" readonly>
+        <input id="gameStatus" value="Select your country" readonly>
       </div>
 
       <div class="form-group">
         <label>Confirmed prize</label>
-        <input id="confirmedPrize" value="₦0" readonly>
+        <input id="confirmedPrize" value="0" readonly>
       </div>
 
       <button class="btn btn-full" id="payoutButton" disabled>
@@ -447,110 +475,32 @@
       </button>
 
       <p class="small-note">
-        Payout becomes available only after the server confirms a winning result.
+        Payout requests are subject to the server's eligibility checks and administrator review.
       </p>
     </article>
 
   </section>
 
-  <!-- PAYOUT -->
-  <section class="panel hidden" id="payoutSection">
-    <h2>💰 Claim Your Confirmed Prize</h2>
+  <!-- QUIZ AND SKIP -->
+  <section class="panel hidden" id="quizPanel">
+    <h2>🧠 40-Question Challenge</h2>
     <p class="muted">
-      Enter your details to request payment of a server-confirmed prize.
-      Never share your PIN, password or OTP.
+      Complete 40 questions and score at least 32 correct answers to qualify
+      through the quiz route.
     </p>
 
-    <div class="form-group">
-      <label>Confirmed prize amount</label>
-      <input id="payoutAmount" readonly>
-    </div>
-
-    <form id="payoutForm">
-
-      <div class="form-group">
-        <label for="fullName">Account holder's full name</label>
-        <input id="fullName" name="fullName" maxlength="100" required>
-      </div>
-
-      <div class="form-group">
-        <label for="phone">Phone number</label>
-        <input id="phone" name="phone" type="tel" maxlength="20" required>
-      </div>
-
-      <div class="form-group">
-        <label for="bankName">Nigerian bank</label>
-        <select id="bankName" name="bankName" required>
-          <option value="">Select your bank</option>
-          <option>Access Bank</option>
-          <option>Citibank Nigeria</option>
-          <option>Ecobank Nigeria</option>
-          <option>Fidelity Bank</option>
-          <option>First Bank of Nigeria</option>
-          <option>FCMB</option>
-          <option>Globus Bank</option>
-          <option>Guaranty Trust Bank</option>
-          <option>Heritage Bank</option>
-          <option>Keystone Bank</option>
-          <option>Moniepoint MFB</option>
-          <option>OPay</option>
-          <option>Palmpay</option>
-          <option>Polaris Bank</option>
-          <option>PremiumTrust Bank</option>
-          <option>Providus Bank</option>
-          <option>Stanbic IBTC</option>
-          <option>Standard Chartered Bank</option>
-          <option>Sterling Bank</option>
-          <option>SunTrust Bank</option>
-          <option>TAJBank</option>
-          <option>Union Bank</option>
-          <option>United Bank for Africa</option>
-          <option>Unity Bank</option>
-          <option>Wema Bank</option>
-          <option>Zenith Bank</option>
-          <option>Other</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="accountNumber">Account number</label>
-        <input
-          id="accountNumber"
-          name="accountNumber"
-          type="text"
-          inputmode="numeric"
-          pattern="[0-9]{10}"
-          maxlength="10"
-          minlength="10"
-          placeholder="Enter 10-digit account number"
-          required
-        >
-      </div>
-
-      <button class="btn btn-full" type="submit" id="submitPayout">
-        SUBMIT PAYOUT REQUEST
-      </button>
-
-      <p class="form-message" id="payoutMessage" aria-live="polite"></p>
-      <p class="small-note">
-        Your details are submitted securely to the payout API. A request is
-        not a payment confirmation. No payment or deposit is required to claim
-        a confirmed prize.
-      </p>
-    </form>
-  </section>
-
-  <!-- OPTIONAL 40 QUESTION QUIZ -->
-  <section class="panel">
-    <h2>🧠 Optional 40-Question Challenge</h2>
-    <p class="muted">
-      You can play this separate knowledge challenge whenever you want.
-      It is not required to spin or request a confirmed prize.
-    </p>
-
-    <button class="btn secondary-btn" id="startQuizButton">
-      START 40-QUESTION CHALLENGE
+    <button class="btn" id="startQuizButton" type="button">
+      START CHALLENGE
     </button>
+
+    <button class="btn secondary-btn" id="skipQuizButton" type="button">
+      SKIP QUIZ — GO TO DEPOSIT
+    </button>
+
+    <p class="small-note">
+      If you skip, you will be redirected to the deposit page to submit the required
+      payment proof. Your skip is not approved until the administrator verifies it.
+    </p>
 
     <div id="quizSection" class="hidden">
       <div class="progress-track">
@@ -563,6 +513,147 @@
       <p class="form-message" id="quizMessage" aria-live="polite"></p>
       <p id="quizScore" class="muted"></p>
     </div>
+  </section>
+
+  <!-- PAYOUT -->
+  <section class="panel hidden" id="payoutSection">
+    <h2>💰 Claim Your Confirmed Prize</h2>
+    <p class="muted">
+      Enter your contact and destination details. Your payout request will be
+      submitted for administrator review.
+    </p>
+
+    <div class="form-group">
+      <label>Confirmed prize amount</label>
+      <input id="payoutAmount" readonly>
+    </div>
+
+    <form id="payoutForm">
+
+      <div class="form-group">
+        <label for="fullName">Full name</label>
+        <input id="fullName" name="fullName" maxlength="100" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" maxlength="254" required>
+      </div>
+
+      <div class="form-group">
+        <label for="whatsapp">WhatsApp number</label>
+        <input id="whatsapp" name="whatsapp" type="tel" maxlength="30" required>
+      </div>
+
+      <div class="form-group">
+        <label for="payoutMethod">Select payout destination</label>
+        <select id="payoutMethod" name="payoutMethod" required>
+          <option value="">Choose payout method</option>
+          <option value="bank_transfer">Local bank transfer</option>
+          <option value="paypal">PayPal</option>
+          <option value="crypto">Bitcoin (BTC)</option>
+          <option value="other">Other destination</option>
+        </select>
+      </div>
+
+      <!-- BANK TRANSFER -->
+      <div id="bankFields" class="hidden">
+        <div class="form-group">
+          <label for="bankName">Bank name</label>
+          <select id="bankName" name="bankName">
+            <option value="">Select your bank</option>
+            <option>Access Bank</option>
+            <option>Citibank Nigeria</option>
+            <option>Ecobank Nigeria</option>
+            <option>Fidelity Bank</option>
+            <option>First Bank of Nigeria</option>
+            <option>FCMB</option>
+            <option>Globus Bank</option>
+            <option>Guaranty Trust Bank</option>
+            <option>Keystone Bank</option>
+            <option>Moniepoint MFB</option>
+            <option>OPay</option>
+            <option>Palmpay</option>
+            <option>Polaris Bank</option>
+            <option>PremiumTrust Bank</option>
+            <option>Providus Bank</option>
+            <option>Stanbic IBTC</option>
+            <option>Standard Chartered Bank</option>
+            <option>Sterling Bank</option>
+            <option>SunTrust Bank</option>
+            <option>TAJBank</option>
+            <option>Union Bank</option>
+            <option>United Bank for Africa</option>
+            <option>Unity Bank</option>
+            <option>Wema Bank</option>
+            <option>Zenith Bank</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="bankCode">Bank code (optional)</label>
+          <input id="bankCode" name="bankCode" maxlength="30">
+        </div>
+
+        <div class="form-group">
+          <label for="accountHolder">Account holder name</label>
+          <input id="accountHolder" name="accountHolder" maxlength="100">
+        </div>
+
+        <div class="form-group">
+          <label for="accountNumber">Account number</label>
+          <input id="accountNumber" name="accountNumber" maxlength="50">
+        </div>
+      </div>
+
+      <!-- PAYPAL -->
+      <div id="paypalFields" class="hidden">
+        <div class="form-group">
+          <label for="paypalEmail">PayPal email</label>
+          <input id="paypalEmail" name="paypalEmail" type="email" maxlength="254">
+        </div>
+      </div>
+
+      <!-- BITCOIN -->
+      <div id="cryptoFields" class="hidden">
+        <div class="form-group">
+          <label for="cryptoNetwork">Network</label>
+          <input id="cryptoNetwork" name="cryptoNetwork" value="Bitcoin" readonly>
+        </div>
+
+        <div class="form-group">
+          <label for="bitcoinAddress">Bitcoin wallet address</label>
+          <input id="bitcoinAddress" name="bitcoinAddress" maxlength="200">
+        </div>
+      </div>
+
+      <!-- OTHER DESTINATION -->
+      <div id="otherFields" class="hidden">
+        <div class="form-group">
+          <label for="otherDestination">Destination type</label>
+          <input id="otherDestination" name="otherDestination" maxlength="100"
+                 placeholder="Enter destination type">
+        </div>
+
+        <div class="form-group">
+          <label for="otherDetails">Destination details</label>
+          <input id="otherDetails" name="otherDetails" maxlength="500"
+                 placeholder="Enter your destination details">
+        </div>
+      </div>
+
+      <button class="btn btn-full" type="submit" id="submitPayout">
+        SUBMIT PAYOUT REQUEST
+      </button>
+
+      <p class="form-message" id="payoutMessage" aria-live="polite"></p>
+
+      <p class="small-note">
+        Submission does not mean payment has been made. Your request remains
+        pending until administrator review and confirmation.
+      </p>
+    </form>
   </section>
 
   <!-- COMMUNITY -->
@@ -579,7 +670,7 @@
         id="chatInput"
         name="message"
         type="text"
-        maxlength="1000"
+        maxlength="500"
         placeholder="Write a comment..."
         required
       >
@@ -587,6 +678,7 @@
     </form>
 
     <p class="small-note">
+      Messages are submitted for review before appearing publicly.
       Do not post passwords, OTPs, PINs or private banking details.
     </p>
   </section>
@@ -594,11 +686,13 @@
   <section class="panel">
     <h2>📋 Game Rules</h2>
     <ul class="muted">
-      <li>Players can start without answering compulsory quiz questions.</li>
+      <li>Country selection is required before spinning.</li>
+      <li>Each session is allowed one spin.</li>
       <li>Only server-confirmed prizes are valid.</li>
-      <li>Prize amounts, odds and eligibility rules must be published.</li>
-      <li>Never pay a fee to unlock a prize or claim a confirmed payout.</li>
-      <li>Do not share your banking PIN, OTP or password.</li>
+      <li>After a winning spin, complete the quiz or use the skip-payment route.</li>
+      <li>Quiz pass mark: 32 correct answers out of 40.</li>
+      <li>Skipped quiz payments must be verified by an administrator.</li>
+      <li>Payout requests are subject to review.</li>
     </ul>
     <p class="small-note">
       Read our <a href="terms.html">Terms</a> and
@@ -627,20 +721,39 @@ $("year").textContent = new Date().getFullYear();
 
 let confirmedWin = null;
 let spinning = false;
-let spinCount = 0;
+let spinCompleted = false;
+let countrySelected = false;
+let selectedCountry = null;
+let quizBusy = false;
+let quizCompleted = false;
 
 const wheel = $("prizeWheel");
 const spinButton = $("spinButton");
 const spinMessage = $("spinMessage");
 
+const prizeAmountsNGN = [
+  1000, 2000, 5000, 10000,
+  20000, 50000, 100000, 0
+];
+
 function showMessage(element, message) {
-  element.textContent = message;
+  element.textContent = message || "";
 }
 
 function setStatus(message) {
   $("gameStatus").value = message;
 }
 
+function formatMoney(amount, currency, symbol) {
+  const number = Number(amount);
+
+  if (!Number.isFinite(number)) return String(amount);
+
+  return (symbol || "") + number.toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }) + (symbol ? "" : " " + (currency || ""));
+}
 
 async function apiRequest(path, options = {}) {
   const response = await fetch(`${API_BASE}${path}`, {
@@ -671,68 +784,160 @@ async function apiRequest(path, options = {}) {
   return data;
 }
 
-  let data;
+/* INITIALIZE SESSION */
+
+async function initializeSession() {
   try {
-    data = await response.json();
-  } catch {
-    throw new Error("The server returned an invalid response.");
+    await apiRequest("/api/session", {method:"GET"});
+    setStatus("Select your country");
+  } catch (error) {
+    setStatus("Session initialization required");
+    showMessage(spinMessage, error.message);
   }
-
-  if (!response.ok || data.success === false) {
-    throw new Error(data.error || "Request failed. Please try again.");
-  }
-
-  return data;
 }
 
-/*
- * The prize wheel cannot award money on its own.
- * The server must determine and confirm the actual outcome.
- */
+/* COUNTRY SELECTION */
+
+$("saveCountryButton").addEventListener("click", async () => {
+  const countryCode = $("countrySelect").value;
+  const button = $("saveCountryButton");
+
+  if (!countryCode) {
+    showMessage($("countryMessage"), "Please select your country.");
+    return;
+  }
+
+  if (spinCompleted) {
+    showMessage(
+      $("countryMessage"),
+      "Your country cannot be changed after your spin."
+    );
+    return;
+  }
+
+  button.disabled = true;
+  showMessage($("countryMessage"), "Saving your country...");
+
+  try {
+    const result = await apiRequest("/api/country/select", {
+      method:"POST",
+      body:JSON.stringify({countryCode})
+    });
+
+    if (!result.country) {
+      throw new Error("The server did not return your country information.");
+    }
+
+    selectedCountry = result.country;
+    countrySelected = true;
+
+    $("countrySelect").disabled = true;
+    button.disabled = true;
+    spinButton.disabled = false;
+    spinButton.textContent = "SPIN NOW";
+
+    setStatus("Country selected: " + selectedCountry.name);
+
+    showMessage(
+      $("countryMessage"),
+      "Country saved. Currency: " +
+      selectedCountry.currency + " " + selectedCountry.symbol
+    );
+
+  } catch (error) {
+    button.disabled = false;
+    showMessage($("countryMessage"), error.message);
+  }
+});
+
+/* WHEEL LABEL CURRENCY */
+
+function updateWheelLabels(exchangeRate, currency, symbol) {
+  if (!Number.isFinite(exchangeRate) || exchangeRate <= 0) return;
+
+  const labels = $("wheelLabels").querySelectorAll("span");
+
+  prizeAmountsNGN.forEach((amount, index) => {
+    if (index === 7) {
+      labels[index].textContent = "Try Again";
+      return;
+    }
+
+    const converted = amount / exchangeRate;
+    labels[index].textContent =
+      formatMoney(converted, currency, symbol);
+  });
+}
+
+/* SERVER-CONTROLLED SPIN */
+
 spinButton.addEventListener("click", async () => {
-  if (spinning) return;
+  if (spinning || spinCompleted) return;
+
+  if (!countrySelected) {
+    showMessage(spinMessage, "Select and confirm your country first.");
+    return;
+  }
 
   spinning = true;
   spinButton.disabled = true;
-  confirmedWin = null;
   $("payoutButton").disabled = true;
   $("payoutSection").classList.add("hidden");
-  $("confirmedPrize").value = "₦0";
+  $("quizPanel").classList.add("hidden");
+
+  confirmedWin = null;
   setStatus("Checking spin eligibility...");
-  showMessage(spinMessage, "Please wait while your spin is validated.");
+  showMessage(spinMessage, "Please wait while the server validates your spin.");
 
   try {
-    const result = await apiRequest("/api/spin", {
-      method: "POST",
-      body: JSON.stringify({})
+    const result = await apiRequest("/api/game/spin", {
+      method:"POST",
+      body:JSON.stringify({})
     });
 
-    if (!result.success) {
-      throw new Error(result.error || "Spin was not approved.");
+    if (
+      !Number.isInteger(Number(result.segmentIndex)) ||
+      Number(result.segmentIndex) < 0 ||
+      Number(result.segmentIndex) > 7
+    ) {
+      throw new Error("The server returned an invalid wheel result.");
     }
 
-    const amount = Number(result.amount ?? result.prize?.amount ?? 0);
-    const won = result.won === true || amount > 0;
+    const amount = Number(result.prizeAmount);
+    const displayedAmount = Number(result.displayedPrizeAmount);
+    const segment = Number(result.segmentIndex);
 
-    if (!Number.isFinite(amount) || amount < 0) {
-      throw new Error("The server returned an invalid prize.");
+    if (
+      !Number.isFinite(amount) ||
+      amount < 0 ||
+      !Number.isFinite(displayedAmount) ||
+      displayedAmount < 0
+    ) {
+      throw new Error("The server returned an invalid prize amount.");
     }
 
-    spinCount++;
+    if (!result.spinId) {
+      throw new Error("The server did not return a spin reference.");
+    }
 
-    const segments = 8;
-    const selectedSegment = Number(result.segmentIndex);
-    const segment = Number.isInteger(selectedSegment) &&
-      selectedSegment >= 0 && selectedSegment < segments
-      ? selectedSegment
-      : Math.floor(Math.random() * segments);
+    spinCompleted = true;
 
-    const segmentAngle = 360 / segments;
-    const targetAngle = 360 - (segment * segmentAngle + segmentAngle / 2);
+    $("countrySelect").disabled = true;
+    $("saveCountryButton").disabled = true;
 
-    const currentRotation = Number(
-      wheel.dataset.rotation || 0
-    );
+    if (result.exchangeRate) {
+      updateWheelLabels(
+        Number(result.exchangeRate),
+        result.currency,
+        result.currencySymbol
+      );
+    }
+
+    const segmentAngle = 360 / 8;
+    const targetAngle =
+      360 - (segment * segmentAngle + segmentAngle / 2);
+
+    const currentRotation = Number(wheel.dataset.rotation || 0);
 
     const finalRotation =
       currentRotation +
@@ -744,35 +949,44 @@ spinButton.addEventListener("click", async () => {
 
     await new Promise(resolve => setTimeout(resolve, 5100));
 
-    if (won) {
-      if (!result.winId && !result.id) {
-        throw new Error(
-          "The server did not provide a verified win reference. Contact support."
-        );
-      }
-
+    if (result.won === true && amount > 0) {
       confirmedWin = {
-        winId: result.winId || result.id,
-        amount
+        spinId: result.spinId,
+        amount,
+        displayedAmount,
+        currency: result.currency,
+        currencySymbol: result.currencySymbol,
+        prizeLabel: result.prizeLabel,
+        resultStatus: result.resultStatus
       };
 
-      $("confirmedPrize").value =
-        "₦" + amount.toLocaleString("en-NG");
+      $("confirmedPrize").value = result.prizeLabel ||
+        formatMoney(displayedAmount, result.currency, result.currencySymbol);
 
-      $("payoutAmount").value =
-        "₦" + amount.toLocaleString("en-NG");
+      $("payoutAmount").value = $("confirmedPrize").value;
 
-      $("payoutButton").disabled = false;
-      setStatus("Win confirmed by server");
+      $("quizPanel").classList.remove("hidden");
+      $("startQuizButton").disabled = false;
+      $("skipQuizButton").disabled = false;
+
+      setStatus("Winning spin confirmed — eligibility pending");
+
       showMessage(
         spinMessage,
-        "Congratulations! Your prize was confirmed. Continue to payout."
+        "Congratulations! Your result is " +
+        (result.prizeLabel || $("confirmedPrize").value) +
+        ". Complete the quiz or choose the skip-payment route."
       );
+
+      $("quizPanel").scrollIntoView({behavior:"smooth"});
+
     } else {
-      setStatus("Spin completed");
+      $("confirmedPrize").value = "0 " + (result.currency || "");
+      setStatus("Spin completed — no prize");
+
       showMessage(
         spinMessage,
-        result.message || "No prize this time. You can try again when eligible."
+        result.prizeLabel || "No prize this time."
       );
     }
 
@@ -781,9 +995,321 @@ spinButton.addEventListener("click", async () => {
     showMessage(spinMessage, error.message);
   } finally {
     spinning = false;
-    spinButton.disabled = false;
+
+    if (spinCompleted) {
+      spinButton.disabled = true;
+      spinButton.textContent = "SPIN ALREADY USED";
+    } else {
+      spinButton.disabled = !countrySelected;
+    }
   }
 });
+
+/* SKIP QUIZ — DEPOSIT PAGE */
+
+$("skipQuizButton").addEventListener("click", () => {
+  if (!confirmedWin) {
+    showMessage($("quizMessage"), "A confirmed winning spin is required.");
+    return;
+  }
+
+  const proceed = confirm(
+    "You are choosing to skip the quiz. You will be redirected to the deposit page to submit the required payment proof. Your skip will remain pending until an administrator approves it. Continue?"
+  );
+
+  if (!proceed) return;
+
+  window.location.href = "deposit.html?purpose=quiz_skip";
+});
+
+/* QUIZ API INTEGRATION */
+
+$("startQuizButton").addEventListener("click", async () => {
+  if (!confirmedWin) {
+    showMessage($("quizMessage"), "You must win a spin before taking the quiz.");
+    return;
+  }
+
+  if (quizBusy || quizCompleted) return;
+
+  $("startQuizButton").disabled = true;
+  $("quizSection").classList.remove("hidden");
+  $("quizPanel").scrollIntoView({behavior:"smooth"});
+
+  await loadCurrentQuestion();
+});
+
+function normalizeOption(option) {
+  if (typeof option === "string" || typeof option === "number") {
+    return {
+      id: String(option),
+      label: String(option)
+    };
+  }
+
+  if (!option || typeof option !== "object") {
+    return null;
+  }
+
+  const id = option.id ??
+    option.optionId ??
+    option.option_id ??
+    option.value;
+
+  const label = option.text ??
+    option.label ??
+    option.name ??
+    option.value;
+
+  if (id === undefined || label === undefined) {
+    return null;
+  }
+
+  return {
+    id: String(id),
+    label: String(label)
+  };
+}
+
+async function loadCurrentQuestion() {
+  if (quizBusy) return;
+
+  quizBusy = true;
+  showMessage($("quizMessage"), "Loading your question...");
+
+  try {
+    const result = await apiRequest("/api/quiz/current", {
+      method:"GET"
+    });
+
+    if (result.completed) {
+      quizCompleted = true;
+      $("quizQuestion").textContent = "Challenge completed!";
+      $("quizOptions").replaceChildren();
+      $("progressBar").style.width = "100%";
+
+      $("quizProgress").textContent = "40 of 40 questions completed";
+
+      $("quizScore").textContent =
+        "Your score: " + result.score + " out of " + result.total +
+        ". Passing score: " + result.requiredScore + ".";
+
+      if (result.passed) {
+        showMessage(
+          $("quizMessage"),
+          "Congratulations! You passed. Your result is pending administrator review."
+        );
+
+        setStatus("Quiz passed — pending review");
+        $("payoutButton").disabled = false;
+      } else {
+        showMessage(
+          $("quizMessage"),
+          "You did not reach the passing score. You can use the skip-payment route if available."
+        );
+
+        setStatus("Quiz completed — not passed");
+      }
+
+      $("startQuizButton").textContent = "CHALLENGE COMPLETED";
+      $("startQuizButton").disabled = true;
+      return;
+    }
+
+    if (!result.question || !result.question.id) {
+      throw new Error("The server did not return a valid quiz question.");
+    }
+
+    renderServerQuestion(result);
+
+  } catch (error) {
+    showMessage($("quizMessage"), error.message);
+    $("startQuizButton").disabled = false;
+  } finally {
+    quizBusy = false;
+  }
+}
+
+function renderServerQuestion(result) {
+  const question = result.question;
+  const options = Array.isArray(question.options)
+    ? question.options.map(normalizeOption).filter(Boolean)
+    : [];
+
+  if (!options.length) {
+    throw new Error("This quiz question has no valid answer options.");
+  }
+
+  $("quizProgress").textContent =
+    "Question " + (result.answered + 1) + " of " + result.total;
+
+  $("progressBar").style.width =
+    (result.answered / result.total * 100) + "%";
+
+  $("quizQuestion").textContent = question.text;
+  $("quizScore").textContent =
+    "Score: " + result.score + " | Required: " + result.requiredScore;
+
+  $("quizOptions").replaceChildren();
+  showMessage($("quizMessage"), "");
+
+  options.forEach(option => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "quiz-option";
+    button.textContent = option.label;
+
+    button.addEventListener("click", () => {
+      submitQuizAnswer(question.id, option.id);
+    });
+
+    $("quizOptions").appendChild(button);
+  });
+}
+
+async function submitQuizAnswer(questionId, optionId) {
+  if (quizBusy) return;
+
+  quizBusy = true;
+
+  [...$("quizOptions").children].forEach(button => {
+    button.disabled = true;
+  });
+
+  showMessage($("quizMessage"), "Submitting your answer...");
+
+  try {
+    const result = await apiRequest("/api/quiz/answer", {
+      method:"POST",
+      body:JSON.stringify({
+        questionId,
+        optionId
+      })
+    });
+
+    $("quizScore").textContent =
+      "Score: " + result.score + " | Required: " + result.requiredScore;
+
+    if (result.completed) {
+      quizCompleted = true;
+
+      $("quizQuestion").textContent = "Challenge completed!";
+      $("quizOptions").replaceChildren();
+      $("progressBar").style.width = "100%";
+
+      $("quizProgress").textContent =
+        result.answered + " of " + result.total + " questions completed";
+
+      if (result.passed) {
+        showMessage(
+          $("quizMessage"),
+          "Congratulations! You passed. Your result is pending administrator review."
+        );
+
+        setStatus("Quiz passed — pending review");
+        $("payoutButton").disabled = false;
+      } else {
+        showMessage(
+          $("quizMessage"),
+          "You did not reach the passing score. You can use the skip-payment route if available."
+        );
+
+        setStatus("Quiz completed — not passed");
+      }
+
+      $("startQuizButton").textContent = "CHALLENGE COMPLETED";
+      $("startQuizButton").disabled = true;
+      return;
+    }
+
+    showMessage(
+      $("quizMessage"),
+      result.correct ? "Correct answer!" : "Answer submitted."
+    );
+
+    await new Promise(resolve => setTimeout(resolve, 650));
+
+    const next = await apiRequest("/api/quiz/current", {
+      method:"GET"
+    });
+
+    if (next.completed) {
+      quizCompleted = true;
+      $("quizQuestion").textContent = "Challenge completed!";
+      $("quizOptions").replaceChildren();
+      $("progressBar").style.width = "100%";
+
+      $("quizProgress").textContent =
+        next.answered + " of " + next.total + " questions completed";
+
+      $("quizScore").textContent =
+        "Your score: " + next.score + " out of " + next.total;
+
+      if (next.passed) {
+        showMessage(
+          $("quizMessage"),
+          "Congratulations! You passed. Your result is pending administrator review."
+        );
+        setStatus("Quiz passed — pending review");
+        $("payoutButton").disabled = false;
+      } else {
+        showMessage(
+          $("quizMessage"),
+          "You did not reach the passing score. You can use the skip-payment route if available."
+        );
+        setStatus("Quiz completed — not passed");
+      }
+
+      $("startQuizButton").disabled = true;
+      return;
+    }
+
+    renderServerQuestion(next);
+
+  } catch (error) {
+    showMessage($("quizMessage"), error.message);
+    await loadCurrentQuestion();
+  } finally {
+    quizBusy = false;
+  }
+}
+
+/* PAYOUT METHOD FIELDS */
+
+const payoutMethod = $("payoutMethod");
+
+function setRequired(elementIds, required) {
+  elementIds.forEach(id => {
+    $(id).required = required;
+  });
+}
+
+function updatePayoutFields() {
+  const method = payoutMethod.value;
+
+  $("bankFields").classList.toggle("hidden", method !== "bank_transfer");
+  $("paypalFields").classList.toggle("hidden", method !== "paypal");
+  $("cryptoFields").classList.toggle("hidden", method !== "crypto");
+  $("otherFields").classList.toggle("hidden", method !== "other");
+
+  setRequired(
+    ["bankName", "accountHolder", "accountNumber"],
+    method === "bank_transfer"
+  );
+
+  setRequired(["paypalEmail"], method === "paypal");
+  setRequired(["bitcoinAddress"], method === "crypto");
+
+  setRequired(
+    ["otherDestination", "otherDetails"],
+    method === "other"
+  );
+}
+
+payoutMethod.addEventListener("change", updatePayoutFields);
+
+/* PAYOUT SECTION */
 
 $("payoutButton").addEventListener("click", () => {
   if (!confirmedWin) return;
@@ -792,10 +1318,8 @@ $("payoutButton").addEventListener("click", () => {
   $("payoutSection").scrollIntoView({behavior:"smooth"});
 });
 
-/*
- * Payouts require a verified win reference.
- * The backend must validate ownership, amount and eligibility.
- */
+/* PAYOUT SUBMISSION */
+
 $("payoutForm").addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -804,32 +1328,68 @@ $("payoutForm").addEventListener("submit", async event => {
     return;
   }
 
-  const button = $("submitPayout");
-  button.disabled = true;
-  showMessage($("payoutMessage"), "Submitting your payout request...");
+  const method = payoutMethod.value;
+
+  if (!method) {
+    showMessage($("payoutMessage"), "Select a payout destination.");
+    return;
+  }
 
   const payload = {
-    winId: confirmedWin.winId,
     fullName: $("fullName").value.trim(),
-    phone: $("phone").value.trim(),
-    bankName: $("bankName").value,
-    accountNumber: $("accountNumber").value.trim()
+    email: $("email").value.trim(),
+    whatsapp: $("whatsapp").value.trim(),
+    payoutMethod: method
   };
 
+  if (method === "bank_transfer") {
+    payload.bankName = $("bankName").value;
+    payload.bankCode = $("bankCode").value.trim();
+    payload.accountHolder = $("accountHolder").value.trim();
+    payload.accountNumber = $("accountNumber").value.trim();
+  }
+
+  if (method === "paypal") {
+    payload.paypalEmail = $("paypalEmail").value.trim();
+  }
+
+  if (method === "crypto") {
+    payload.cryptoNetwork = $("cryptoNetwork").value;
+    payload.bitcoinAddress = $("bitcoinAddress").value.trim();
+  }
+
+  if (method === "other") {
+    payload.otherDestination = $("otherDestination").value.trim();
+    payload.otherDetails = $("otherDetails").value.trim();
+  }
+
+  const button = $("submitPayout");
+  button.disabled = true;
+
+  showMessage($("payoutMessage"), "Submitting your payout request...");
+
   try {
-    const result = await apiRequest("/api/payout", {
-      method: "POST",
-      body: JSON.stringify(payload)
+    const result = await apiRequest("/api/payout/submit", {
+      method:"POST",
+      body:JSON.stringify(payload)
     });
 
     showMessage(
       $("payoutMessage"),
-      result.message || "Payout request submitted for verification."
+      result.message ||
+      "Your payout request has been submitted for administrator review."
     );
 
+    setStatus("Payout request submitted — pending review");
     $("payoutForm").reset();
-    $("payoutAmount").value =
-      "₦" + confirmedWin.amount.toLocaleString("en-NG");
+    updatePayoutFields();
+
+    $("payoutAmount").value = confirmedWin.prizeLabel ||
+      formatMoney(
+        confirmedWin.displayedAmount,
+        confirmedWin.currency,
+        confirmedWin.currencySymbol
+      );
 
   } catch (error) {
     showMessage($("payoutMessage"), error.message);
@@ -838,127 +1398,7 @@ $("payoutForm").addEventListener("submit", async event => {
   }
 });
 
-/* OPTIONAL 40-QUESTION CHALLENGE */
-
-const questions = [
-  {q:"What is the capital of Nigeria?",o:["Lagos","Abuja","Kano","Ibadan"],a:1},
-  {q:"Which planet is known as the Red Planet?",o:["Venus","Mars","Jupiter","Mercury"],a:1},
-  {q:"How many days are in a leap year?",o:["365","366","364","360"],a:1},
-  {q:"What is the largest ocean?",o:["Atlantic","Indian","Pacific","Arctic"],a:2},
-  {q:"Which language is used to structure web pages?",o:["HTML","SQL","Python","C++"],a:0},
-  {q:"What is 12 × 8?",o:["86","96","108","88"],a:1},
-  {q:"Which animal is the largest land mammal?",o:["Lion","Elephant","Giraffe","Rhino"],a:1},
-  {q:"How many colours are in a traditional rainbow?",o:["5","6","7","8"],a:2},
-  {q:"Which gas do plants absorb?",o:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],a:2},
-  {q:"What is the currency of Japan?",o:["Yuan","Yen","Won","Dollar"],a:1},
-  {q:"Which is the largest continent?",o:["Africa","Europe","Asia","Australia"],a:2},
-  {q:"What is H2O commonly called?",o:["Salt","Water","Oxygen","Hydrogen"],a:1},
-  {q:"Which organ pumps blood?",o:["Liver","Heart","Lungs","Kidney"],a:1},
-  {q:"How many sides does a hexagon have?",o:["5","6","7","8"],a:1},
-  {q:"Which country is famous for the Eiffel Tower?",o:["Italy","France","Spain","Germany"],a:1},
-  {q:"What is 100 divided by 4?",o:["20","25","30","40"],a:1},
-  {q:"Which device stores computer data?",o:["Monitor","SSD","Keyboard","Mouse"],a:1},
-  {q:"What is the opposite of ancient?",o:["Old","Modern","Historic","Past"],a:1},
-  {q:"Which is a primary colour of light?",o:["Red","Brown","Pink","Grey"],a:0},
-  {q:"How many hours are in one day?",o:["12","18","24","36"],a:2},
-  {q:"Which country has the city of Cairo?",o:["Egypt","Kenya","Ghana","Morocco"],a:0},
-  {q:"What is the boiling point of water at sea level?",o:["50°C","75°C","100°C","120°C"],a:2},
-  {q:"Which bird is known for mimicking sounds?",o:["Eagle","Parrot","Owl","Penguin"],a:1},
-  {q:"What is the first month of the year?",o:["March","January","June","April"],a:1},
-  {q:"Which tool is used to measure temperature?",o:["Ruler","Thermometer","Compass","Scale"],a:1},
-  {q:"Which is the fastest land animal?",o:["Cheetah","Horse","Lion","Leopard"],a:0},
-  {q:"How many minutes are in an hour?",o:["30","45","60","90"],a:2},
-  {q:"Which planet is closest to the Sun?",o:["Earth","Mercury","Mars","Saturn"],a:1},
-  {q:"What is the main language spoken in Brazil?",o:["Spanish","Portuguese","French","English"],a:1},
-  {q:"Which shape has three sides?",o:["Square","Triangle","Circle","Pentagon"],a:1},
-  {q:"What does CPU stand for?",o:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Power Unit"],a:0},
-  {q:"Which ocean is between Africa and Australia?",o:["Pacific","Atlantic","Indian","Arctic"],a:2},
-  {q:"What is the square root of 81?",o:["7","8","9","10"],a:2},
-  {q:"Which metal is liquid at room temperature?",o:["Iron","Mercury","Copper","Gold"],a:1},
-  {q:"Which season comes after summer?",o:["Spring","Winter","Autumn","Monsoon"],a:2},
-  {q:"What is the largest planet in our solar system?",o:["Earth","Saturn","Jupiter","Neptune"],a:2},
-  {q:"Which instrument has black and white keys?",o:["Guitar","Piano","Drum","Flute"],a:1},
-  {q:"What is the capital of Ghana?",o:["Accra","Kumasi","Tamale","Lagos"],a:0},
-  {q:"How many continents are commonly recognized?",o:["5","6","7","8"],a:2},
-  {q:"Which part of a plant usually absorbs water?",o:["Flower","Leaf","Root","Fruit"],a:2}
-];
-
-let quizIndex = 0;
-let quizScore = 0;
-let quizStarted = false;
-
-$("startQuizButton").addEventListener("click", () => {
-  quizIndex = 0;
-  quizScore = 0;
-  quizStarted = true;
-  $("quizSection").classList.remove("hidden");
-  $("startQuizButton").classList.add("hidden");
-  renderQuestion();
-  $("quizSection").scrollIntoView({behavior:"smooth"});
-});
-
-function renderQuestion() {
-  if (quizIndex >= questions.length) {
-    $("quizQuestion").textContent = "Challenge completed!";
-    $("quizOptions").innerHTML = "";
-    $("quizProgress").textContent = "40 of 40 questions completed";
-    $("progressBar").style.width = "100%";
-    $("quizScore").textContent =
-      "Your score: " + quizScore + " out of 40.";
-    $("quizMessage").textContent =
-      "Thank you for completing the optional challenge.";
-    $("startQuizButton").textContent = "PLAY AGAIN";
-    $("startQuizButton").classList.remove("hidden");
-    return;
-  }
-
-  const question = questions[quizIndex];
-
-  $("quizProgress").textContent =
-    "Question " + (quizIndex + 1) + " of 40";
-
-  $("progressBar").style.width =
-    (quizIndex / 40 * 100) + "%";
-
-  $("quizQuestion").textContent = question.q;
-  $("quizOptions").innerHTML = "";
-  $("quizMessage").textContent = "";
-  $("quizScore").textContent = "Score: " + quizScore;
-
-  question.o.forEach((option,index) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "quiz-option";
-    button.textContent = option;
-
-    button.addEventListener("click", () => {
-      if (button.disabled) return;
-
-      [...$("quizOptions").children].forEach(b => {
-        b.disabled = true;
-      });
-
-      if (index === question.a) {
-        quizScore++;
-        $("quizMessage").textContent = "Correct answer!";
-      } else {
-        $("quizMessage").textContent =
-          "Not quite. The correct answer is " + question.o[question.a] + ".";
-      }
-
-      $("quizScore").textContent = "Score: " + quizScore;
-
-      setTimeout(() => {
-        quizIndex++;
-        renderQuestion();
-      }, 900);
-    });
-
-    $("quizOptions").appendChild(button);
-  });
-}
-
-/* COMMUNITY API INTEGRATION */
+/* COMMUNITY MESSAGES */
 
 $("chatForm").addEventListener("submit", async event => {
   event.preventDefault();
@@ -972,13 +1412,19 @@ $("chatForm").addEventListener("submit", async event => {
   button.disabled = true;
 
   try {
-    await apiRequest("/api/comments", {
+    const result = await apiRequest("/api/community/messages", {
       method:"POST",
       body:JSON.stringify({message})
     });
 
     input.value = "";
-    await loadComments();
+
+    alert(
+      result.message ||
+      "Your comment has been submitted for administrator review."
+    );
+
+    await loadCommunityMessages();
 
   } catch (error) {
     alert(error.message);
@@ -987,38 +1433,38 @@ $("chatForm").addEventListener("submit", async event => {
   }
 });
 
-async function loadComments() {
+async function loadCommunityMessages() {
   try {
-    const result = await apiRequest("/api/comments", {
+    const result = await apiRequest("/api/community/messages", {
       method:"GET"
     });
 
     const container = $("chatMessages");
     container.replaceChildren();
 
-    const comments = Array.isArray(result.comments)
-      ? result.comments
+    const messages = Array.isArray(result.messages)
+      ? result.messages
       : [];
 
-    if (!comments.length) {
+    if (!messages.length) {
       const empty = document.createElement("p");
       empty.className = "muted";
-      empty.textContent = "No messages yet. Start the conversation.";
+      empty.textContent = "No approved messages yet. Start the conversation.";
       container.appendChild(empty);
       return;
     }
 
-    comments.forEach(comment => {
+    messages.forEach(message => {
       const item = document.createElement("div");
       item.className = "chat-message";
 
       const name = document.createElement("strong");
-      name.textContent = comment.name || "Player";
+      name.textContent = message.display_name || "Player";
 
       const content = document.createElement("p");
-      content.textContent = comment.message || "";
+      content.textContent = message.message || "";
 
-      item.append(name,content);
+      item.append(name, content);
       container.appendChild(item);
     });
 
@@ -1028,8 +1474,12 @@ async function loadComments() {
   }
 }
 
-loadComments();
+/* START PAGE */
+
+updatePayoutFields();
+initializeSession();
+loadCommunityMessages();
 </script>
 
 </body>
-        </html>
+</html>
