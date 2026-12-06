@@ -1,3 +1,4 @@
+
 import crypto from "node:crypto";
 import { sql } from "./db.js";
 
@@ -8,7 +9,9 @@ function secret() {
   const value = process.env.SESSION_SECRET;
 
   if (!value || value.length < 32) {
-    throw new Error("SESSION_SECRET must be at least 32 characters.");
+    throw new Error(
+      "SESSION_SECRET must be at least 32 characters."
+    );
   }
 
   return value;
@@ -25,8 +28,10 @@ function safeEqual(a, b) {
   const left = Buffer.from(String(a));
   const right = Buffer.from(String(b));
 
-  return left.length === right.length &&
-    crypto.timingSafeEqual(left, right);
+  return (
+    left.length === right.length &&
+    crypto.timingSafeEqual(left, right)
+  );
 }
 
 function parseCookies(req) {
@@ -38,20 +43,37 @@ function parseCookies(req) {
 
       if (index < 0) return ["", ""];
 
-      return [
-        part.slice(0, index).trim(),
-        decodeURIComponent(part.slice(index + 1).trim())
-      ];
+      try {
+        return [
+          part.slice(0, index).trim(),
+          decodeURIComponent(part.slice(index + 1).trim())
+        ];
+      } catch {
+        return ["", ""];
+      }
     })
   );
 }
 
 function cookieOptions() {
-  const secure = process.env.NODE_ENV === "production"
-    ? "; Secure"
-    : "";
+  const production = process.env.NODE_ENV === "production";
 
-  return `Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}${secure}`;
+  if (production) {
+    return [
+      "Path=/",
+      "HttpOnly",
+      "Secure",
+      "SameSite=None",
+      `Max-Age=${SESSION_DAYS * 86400}`
+    ].join("; ");
+  }
+
+  return [
+    "Path=/",
+    "HttpOnly",
+    "SameSite=Lax",
+    `Max-Age=${SESSION_DAYS * 86400}`
+  ].join("; ");
 }
 
 async function findSession(token) {
@@ -96,6 +118,7 @@ export async function getOrCreateSession(req, res) {
   }
 
   const token = crypto.randomBytes(32).toString("hex");
+
   const tokenHash = crypto
     .createHash("sha256")
     .update(token)
@@ -114,7 +137,9 @@ export async function getOrCreateSession(req, res) {
 
   res.setHeader(
     "Set-Cookie",
-    `${COOKIE_NAME}=${encodeURIComponent(token + "." + sign(token))}; ${cookieOptions()}`
+    `${COOKIE_NAME}=${encodeURIComponent(
+      token + "." + sign(token)
+    )}; ${cookieOptions()}`
   );
 
   return rows[0];
