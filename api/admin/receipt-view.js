@@ -1,10 +1,8 @@
 
 import { v2 as cloudinary } from "cloudinary";
 import { sql } from "../_lib/db.js";
-import {
-  methodNotAllowed
-} from "../_lib/http.js";
-import { requireAdmin } from "../_lib/admin-session.js";
+import { methodNotAllowed } from "../_lib/http.js";
+import { requireAdmin } from "../_lib/admin-auth.js";
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -20,9 +18,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const admin = await requireAdmin(req);
-
-    if (!admin) {
+    if (!requireAdmin(req)) {
       return res.status(401).json({
         success: false,
         message: "Admin authentication required."
@@ -32,9 +28,7 @@ export default async function handler(req, res) {
     const depositId = String(req.query?.id || "").trim();
 
     if (
-      !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-        depositId
-      )
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(depositId)
     ) {
       return res.status(400).json({
         success: false,
@@ -97,7 +91,6 @@ export default async function handler(req, res) {
     }
 
     const format = extension === "jpeg" ? "jpg" : extension;
-
     const expiresAt = Math.floor(Date.now() / 1000) + 300;
 
     const signedUrl = cloudinary.utils.private_download_url(
