@@ -1,3 +1,4 @@
+
 import {
   setJson,
   methodNotAllowed,
@@ -7,15 +8,20 @@ import {
 } from "../_lib/http.js";
 
 import { sql } from "../_lib/db.js";
-import { getOrCreateSession, requireSession } from "../_lib/session.js";
+import { getOrCreateSession } from "../_lib/session.js";
 
 export default async function handler(req, res) {
   try {
     const db = sql();
 
+    // GET: Return publicly visible community messages.
     if (req.method === "GET") {
       const rows = await db`
-        SELECT id, display_name, message, created_at
+        SELECT
+          id,
+          display_name,
+          message,
+          created_at
         FROM community_messages
         WHERE status = 'approved'
         ORDER BY created_at DESC
@@ -28,19 +34,40 @@ export default async function handler(req, res) {
       });
     }
 
+    // POST: Publish a new text message immediately.
     if (req.method === "POST") {
       const session = await getOrCreateSession(req, res);
-      const body = readJson(req);
 
-      const message = String(body.message || "").trim();
-      const displayName = String(body.displayName || "Visitor").trim();
+      if (!session || !session.id) {
+        return fail(res, 401, "Unable to create your community session. Please try again.");
+      }
+
+      const body = readJson(req) || {};
+
+      const message =
+        typeof body.message === "string"
+          ? body.message.trim()
+          : "";
+
+      const displayName =
+        typeof body.displayName === "string"
+          ? body.displayName.trim()
+          : "Visitor";
 
       if (!message || message.length > 500) {
-        return fail(res, 400, "Message must contain 1 to 500 characters.");
+        return fail(
+          res,
+          400,
+          "Message must contain 1 to 500 characters."
+        );
       }
 
       if (displayName.length > 40) {
-        return fail(res, 400, "Display name is too long.");
+        return fail(
+          res,
+          400,
+          "Display name must not exceed 40 characters."
+        );
       }
 
       const rows = await db`
@@ -54,20 +81,27 @@ export default async function handler(req, res) {
           ${session.id},
           ${displayName || "Visitor"},
           ${message},
-          'pending'
+          'approved'
         )
-        RETURNING id
+        RETURNING
+          id,
+          display_name,
+          message,
+          created_at
       `;
 
       return setJson(res, 201, {
         success: true,
-        message: "Your comment has been submitted for review.",
-        id: rows[0].id
+        message: "Your message has been published successfully!",
+        published: true,
+        data: rows[0]
       });
     }
 
     return methodNotAllowed(res, ["GET", "POST"]);
+
   } catch (error) {
+    console.error("Community messages error:", error);
     return serverError(res, error);
   }
 }
