@@ -9,11 +9,11 @@
 <meta name="description" content="Play Spin & Win Cash, spin the prize wheel and take the knowledge challenge.">
 
 <style>
-:root {
+:root{
   --bg:#07111f;--surface:#101e31;--surface2:#142840;
   --blue:#1677ff;--gold:#ffc857;--white:#fff;
   --muted:#a9b8ca;--border:rgba(255,255,255,.09);
-  --green:#32d296;--radius:20px;
+  --green:#32d296;--radius:20px
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -89,24 +89,61 @@ a{color:var(--gold)}
 .quiz-option:hover:not(:disabled){border-color:var(--gold);background:#233b58}
 .quiz-top-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
 .quiz-top-actions .btn{flex:1}
+
+/* COMMUNITY */
 .community-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .chat-tag{color:var(--green);font-size:11px;font-weight:bold}
+.community-livebar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--border);border-radius:13px;background:#071525;margin-top:18px}
+.live-indicator{display:flex;align-items:center;gap:8px;font-size:12px;color:#dce8f7}
+.live-dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 1.5s infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.75)}}
+.live-count{color:var(--gold);font-size:12px;font-weight:bold}
+.typing-box{margin-top:12px;padding:13px 15px;border:1px solid rgba(22,119,255,.25);border-radius:13px;background:rgba(22,119,255,.08);min-height:52px}
+.typing-title{color:#8fbaff;font-size:10px;font-weight:900;letter-spacing:1.5px;margin-bottom:7px}
+.typing-names{color:#fff;font-size:12px;line-height:1.6}
+.typing-dots span{display:inline-block;width:5px;height:5px;margin-left:3px;background:var(--gold);border-radius:50%;animation:typing 1s infinite}
+.typing-dots span:nth-child(2){animation-delay:.15s}
+.typing-dots span:nth-child(3){animation-delay:.3s}
+@keyframes typing{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
 .chat-messages{height:340px;overflow-y:auto;padding:15px;margin:18px 0;border:1px solid var(--border);border-radius:15px;background:#071525}
 .chat-empty{text-align:center;color:var(--muted);padding:35px 10px;font-size:13px}
 .chat-message{max-width:88%;margin:12px 0;padding:11px 13px;border:1px solid var(--border);border-radius:13px 13px 13px 3px;background:#172d47;overflow-wrap:anywhere}
 .chat-message strong{display:block;margin-bottom:5px;color:var(--gold);font-size:11px}
 .chat-message p{margin:0;color:#f0f5fc;font-size:13px;line-height:1.55;white-space:pre-wrap}
 .chat-message time{display:block;margin-top:7px;color:#8da2b9;font-size:10px;text-align:right}
+.chat-media{display:block;max-width:100%;max-height:260px;margin-top:9px;border-radius:10px}
 .chat-form{display:grid;grid-template-columns:1fr auto;gap:10px}
 .chat-form input{min-width:0;width:100%;padding:13px 15px;border:1px solid var(--border);border-radius:12px;background:#071525;color:white;outline:none}
+.chat-tools{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.media-button{display:inline-flex;align-items:center;gap:7px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#142840;color:#dce8f7;font-size:12px;cursor:pointer}
+.media-button:hover{border-color:var(--gold)}
+.media-button input{display:none}
+.media-status{font-size:12px;color:var(--gold);min-height:18px;margin-top:7px}
 .chat-warning{margin-top:12px;color:var(--muted);font-size:11px;line-height:1.6}
+.sample-section{margin-top:22px;padding:16px;border:1px solid var(--border);border-radius:14px;background:rgba(7,21,37,.65)}
+.sample-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sample-heading h3{margin:0;font-size:14px}
+.sample-label{font-size:10px;color:var(--gold);border:1px solid rgba(255,200,87,.25);padding:5px 8px;border-radius:20px}
+.sample-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:13px}
+.sample-item{padding:11px;border:1px solid var(--border);border-radius:11px;background:#10243a;min-width:0}
+.sample-item strong{display:block;color:#f5c75d;font-size:11px;margin-bottom:5px}
+.sample-item p{margin:0;color:#c5d3e4;font-size:11px;line-height:1.5}
+.sample-note{color:var(--muted);font-size:10px;line-height:1.5;margin:10px 0 0}
 .rules-list{padding-left:20px;color:var(--muted);font-size:13px;line-height:2}
 .rules-list li::marker{color:var(--gold)}
 .footer{margin-top:35px;padding:28px 15px;border-top:1px solid var(--border);color:var(--muted);text-align:center;font-size:12px}
 .footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:17px;margin-top:12px}
 .footer a{color:var(--gold);text-decoration:none}
-@media(max-width:760px){.game-grid{grid-template-columns:1fr}.hero{padding-top:35px}.panel{padding:19px}.wheel-wrap{width:min(310px,100%)}}
-@media(max-width:440px){.navbar{padding:12px 4%}.brand{font-size:16px}.online{display:none}.hero h1{font-size:36px}.chat-form{grid-template-columns:1fr}.chat-form .btn{width:100%}.quiz-top-actions,.button-row{flex-direction:column}}
+@media(max-width:760px){
+  .game-grid{grid-template-columns:1fr}.hero{padding-top:35px}.panel{padding:19px}
+  .wheel-wrap{width:min(310px,100%)}
+}
+@media(max-width:440px){
+  .navbar{padding:12px 4%}.brand{font-size:16px}.online{display:none}
+  .hero h1{font-size:36px}.chat-form{grid-template-columns:1fr}
+  .chat-form .btn{width:100%}.quiz-top-actions,.button-row{flex-direction:column}
+  .sample-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 
@@ -259,6 +296,7 @@ a{color:var(--gold)}
   </form>
 </section>
 
+<!-- COMMUNITY -->
 <section class="panel" id="communitySection">
   <div class="community-header">
     <div>
@@ -267,15 +305,57 @@ a{color:var(--gold)}
     </div>
     <span class="chat-tag">● COMMUNITY</span>
   </div>
+
+  <div class="community-livebar">
+    <div class="live-indicator">
+      <span class="live-dot"></span>
+      <span>Community live activity</span>
+    </div>
+    <span class="live-count"><span id="activeVisitorCount">0</span> visitors active</span>
+  </div>
+
+  <div class="typing-box" aria-live="polite">
+    <div class="typing-title">LIVE TYPING ACTIVITY</div>
+    <div class="typing-names" id="typingNames">
+      Checking who is typing...
+      <span class="typing-dots"><span></span><span></span><span></span></span>
+    </div>
+  </div>
+
   <div id="chatMessages" class="chat-messages" aria-live="polite">
     <div class="chat-empty">Loading community messages...</div>
   </div>
+
   <form id="chatForm" class="chat-form">
     <input id="chatInput" name="message" type="text" maxlength="500" placeholder="Write a message..." autocomplete="off" required>
     <button class="btn btn-blue" type="submit" id="sendChatButton">SEND</button>
   </form>
-  <p class="chat-warning">Keep the community respectful. Never share passwords, OTPs, PINs or private banking information. Messages appear publicly according to the community server's publishing settings.</p>
+
+  <div class="chat-tools">
+    <label class="media-button">📷 Image
+      <input id="chatImageInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+    </label>
+    <label class="media-button">🎤 Voice note
+      <input id="chatAudioInput" type="file" accept="audio/mpeg,audio/mp4,audio/ogg,audio/webm,audio/wav">
+    </label>
+    <label class="media-button">🎥 Video
+      <input id="chatVideoInput" type="file" accept="video/mp4,video/webm">
+    </label>
+  </div>
+
+  <div class="media-status" id="mediaMessage" aria-live="polite"></div>
+  <p class="chat-warning">Keep the community respectful. Never share passwords, OTPs, PINs or private banking information. Uploaded files are handled by the community media service.</p>
   <p class="message" id="chatMessage" aria-live="polite"></p>
+
+  <!-- Clearly labelled fictional conversation examples -->
+  <div class="sample-section">
+    <div class="sample-heading">
+      <h3>💬 Community conversation examples</h3>
+      <span class="sample-label">FICTIONAL EXAMPLES</span>
+    </div>
+    <div class="sample-grid" id="sampleMessages"></div>
+    <p class="sample-note">These are sample names and conversation starters for preview purposes. They are not real visitors, live users, winners or payment confirmations.</p>
+  </div>
 </section>
 
 <section class="panel">
@@ -318,542 +398,761 @@ let spinning = false;
 let spinCompleted = false;
 let quizBusy = false;
 let quizCompleted = false;
+let lastTypedAt = 0;
+let presenceSupported = true;
+let mediaSupported = true;
+let lastMessageIds = "";
 
-function showMessage(element, message) {
-  if (element) element.textContent = message || "";
+function showMessage(element,message){
+  if(element) element.textContent=message||"";
 }
 
-function setStatus(message) {
-  $("gameStatus").textContent = message;
+function setStatus(message){
+  $("gameStatus").textContent=message;
 }
 
-function formatMoney(amount) {
-  const number = Number(amount);
-  if (!Number.isFinite(number)) return String(amount);
-  return "₦" + number.toLocaleString("en-NG", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
+function formatMoney(amount){
+  const number=Number(amount);
+  if(!Number.isFinite(number))return String(amount);
+  return "₦"+number.toLocaleString("en-NG",{
+    minimumFractionDigits:2,maximumFractionDigits:2
   });
 }
 
-async function apiRequest(path, options = {}) {
-  const isFormData = options.body instanceof FormData;
-  const headers = {
-    Accept: "application/json",
-    ...(isFormData || !options.body ? {} : {"Content-Type":"application/json"}),
-    ...(options.headers || {})
+async function apiRequest(path,options={}){
+  const isFormData=options.body instanceof FormData;
+  const headers={
+    Accept:"application/json",
+    ...(isFormData||!options.body?{}:{"Content-Type":"application/json"}),
+    ...(options.headers||{})
   };
 
   let response;
-  try {
-    response = await fetch(API_BASE + path, {
-      ...options,
-      headers,
-      credentials:"include",
-      cache:"no-store"
+  try{
+    response=await fetch(API_BASE+path,{
+      ...options,headers,credentials:"include",cache:"no-store"
     });
-  } catch (error) {
+  }catch(error){
     throw new Error("Cannot connect to the game server. Check your internet connection.");
   }
 
-  const contentType = response.headers.get("content-type") || "";
+  const contentType=response.headers.get("content-type")||"";
   let data;
 
-  if (contentType.includes("application/json")) {
-    data = await response.json();
-  } else {
-    throw new Error("Unexpected server response (" + response.status + ").");
+  if(contentType.includes("application/json")){
+    data=await response.json();
+  }else{
+    throw new Error("Unexpected server response ("+response.status+").");
   }
 
-  if (!response.ok || data.success === false) {
-    throw new Error(data.message || data.error || "Request failed (" + response.status + ").");
+  if(!response.ok||data.success===false){
+    throw new Error(data.message||data.error||"Request failed ("+response.status+").");
   }
-
   return data;
 }
 
 /* SESSION */
 
-async function initializeSession() {
-  $("spinButton").disabled = true;
-  $("spinButton").textContent = "INITIALIZING GAME...";
+async function initializeSession(){
+  $("spinButton").disabled=true;
+  $("spinButton").textContent="INITIALIZING GAME...";
   setStatus("Initializing game session...");
 
-  try {
-    await apiRequest("/api/session");
+  try{
+    const session=await apiRequest("/api/session");
     setStatus("Ready to play");
-    $("spinButton").disabled = false;
-    $("spinButton").textContent = "SPIN NOW";
-    showMessage($("spinMessage"), "Your game is ready. Press SPIN NOW when ready.");
-  } catch (error) {
+    $("spinButton").disabled=false;
+    $("spinButton").textContent="SPIN NOW";
+
+    if(Number(session.spinCount||0)>0){
+      spinCompleted=true;
+      $("spinButton").disabled=true;
+      $("spinButton").textContent="SPIN ALREADY USED";
+      $("spinAllowance").textContent="Used";
+      setStatus("Spin already used");
+      showMessage($("spinMessage"),"This game session has already used its spin.");
+    }else{
+      showMessage($("spinMessage"),"Your game is ready. Press SPIN NOW when ready.");
+    }
+  }catch(error){
     setStatus("Game unavailable");
-    $("spinButton").textContent = "GAME UNAVAILABLE";
-    showMessage($("spinMessage"), error.message);
+    $("spinButton").textContent="GAME UNAVAILABLE";
+    showMessage($("spinMessage"),error.message);
   }
 }
 
 /* SPIN */
 
-$("spinButton").addEventListener("click", async () => {
-  if (spinning || spinCompleted) return;
+$("spinButton").addEventListener("click",async()=>{
+  if(spinning||spinCompleted)return;
 
-  spinning = true;
-  $("spinButton").disabled = true;
-  $("payoutButton").disabled = true;
+  spinning=true;
+  $("spinButton").disabled=true;
+  $("payoutButton").disabled=true;
   $("payoutSection").classList.add("hidden");
   $("quizPanel").classList.add("hidden");
 
-  confirmedWin = null;
-  $("confirmedPrize").textContent = "₦0";
-  $("spinAllowance").textContent = "Checking...";
-  $("challengeStatus").textContent = "Not started";
-  $("eligibilityStatus").textContent = "Pending";
+  confirmedWin=null;
+  $("confirmedPrize").textContent="₦0";
+  $("spinAllowance").textContent="Checking...";
+  $("challengeStatus").textContent="Not started";
+  $("eligibilityStatus").textContent="Pending";
 
   setStatus("Checking spin eligibility...");
-  showMessage($("spinMessage"), "Please wait while the server validates your spin.");
+  showMessage($("spinMessage"),"Please wait while the server validates your spin.");
 
-  try {
-    const result = await apiRequest("/api/game/spin", {
-      method:"POST",
-      body:JSON.stringify({})
+  try{
+    const result=await apiRequest("/api/game/spin",{
+      method:"POST",body:JSON.stringify({})
     });
 
-    const segment = Number(result.segmentIndex);
-    const amount = Number(result.prizeAmount);
-    const displayedAmount = Number(result.displayedPrizeAmount ?? result.prizeAmount);
+    const segment=Number(result.segmentIndex);
+    const amount=Number(result.prizeAmount);
+    const displayedAmount=Number(result.displayedPrizeAmount??result.prizeAmount);
 
-    if (!Number.isInteger(segment) || segment < 0 || segment > 7) {
+    if(!Number.isInteger(segment)||segment<0||segment>7)
       throw new Error("The server returned an invalid wheel result.");
-    }
 
-    if (!Number.isFinite(amount) || amount < 0 ||
-        !Number.isFinite(displayedAmount) || displayedAmount < 0) {
+    if(!Number.isFinite(amount)||amount<0||
+       !Number.isFinite(displayedAmount)||displayedAmount<0)
       throw new Error("The server returned an invalid prize amount.");
-    }
 
-    if (!result.spinId) {
-      throw new Error("The server did not return a spin reference.");
-    }
+    if(!result.spinId)throw new Error("The server did not return a spin reference.");
 
-    spinCompleted = true;
+    spinCompleted=true;
 
-    const segmentAngle = 360 / 8;
-    const targetAngle = 360 - (segment * segmentAngle + segmentAngle / 2);
-    const currentRotation = Number($("prizeWheel").dataset.rotation || 0);
-    const finalRotation = currentRotation + 360 * 6 +
-      ((targetAngle - (currentRotation % 360) + 360) % 360);
+    const segmentAngle=360/8;
+    const targetAngle=360-(segment*segmentAngle+segmentAngle/2);
+    const currentRotation=Number($("prizeWheel").dataset.rotation||0);
+    const finalRotation=currentRotation+360*6+
+      ((targetAngle-(currentRotation%360)+360)%360);
 
-    $("prizeWheel").style.transform = `rotate(${finalRotation}deg)`;
-    $("prizeWheel").dataset.rotation = String(finalRotation);
+    $("prizeWheel").style.transform=`rotate(${finalRotation}deg)`;
+    $("prizeWheel").dataset.rotation=String(finalRotation);
 
-    showMessage($("spinMessage"), "Your result is being displayed...");
-    await new Promise(resolve => setTimeout(resolve, 5100));
+    showMessage($("spinMessage"),"Your result is being displayed...");
+    await new Promise(resolve=>setTimeout(resolve,5100));
 
-    $("spinAllowance").textContent = "Used";
+    $("spinAllowance").textContent="Used";
 
-    if (result.won === true && amount > 0) {
-      confirmedWin = {
-        spinId:result.spinId,
-        amount,
-        displayedAmount,
-        prizeLabel:result.prizeLabel || formatMoney(displayedAmount),
-        currency:result.currency || "NGN",
-        currencySymbol:result.currencySymbol || "₦"
+    if(result.won===true&&amount>0){
+      confirmedWin={
+        spinId:result.spinId,amount,displayedAmount,
+        prizeLabel:result.prizeLabel||formatMoney(displayedAmount),
+        currency:result.currency||"NGN",
+        currencySymbol:result.currencySymbol||"₦"
       };
 
-      $("confirmedPrize").textContent = confirmedWin.prizeLabel;
-      $("payoutAmount").value = confirmedWin.prizeLabel;
+      $("confirmedPrize").textContent=confirmedWin.prizeLabel;
+      $("payoutAmount").value=confirmedWin.prizeLabel;
       $("quizPanel").classList.remove("hidden");
-      $("startQuizButton").disabled = false;
-      $("skipQuizButton").disabled = false;
-      $("challengeStatus").textContent = "Available";
-      $("eligibilityStatus").textContent = "Pending";
+      $("startQuizButton").disabled=false;
+      $("skipQuizButton").disabled=false;
+      $("challengeStatus").textContent="Available";
+      $("eligibilityStatus").textContent="Pending";
       setStatus("Winning spin confirmed");
 
       showMessage($("spinMessage"),
-        "Congratulations! Your result is " + confirmedWin.prizeLabel +
+        "Congratulations! Your result is "+confirmedWin.prizeLabel+
         ". Complete the challenge or choose the skip-payment route."
       );
-
       $("quizPanel").scrollIntoView({behavior:"smooth"});
-    } else {
-      $("confirmedPrize").textContent = "₦0";
-      $("challengeStatus").textContent = "Not available";
+    }else{
+      $("confirmedPrize").textContent="₦0";
+      $("challengeStatus").textContent="Not available";
       setStatus("Spin completed — no prize");
-      showMessage($("spinMessage"), result.prizeLabel || "No prize this time. Thank you for playing.");
+      showMessage($("spinMessage"),result.prizeLabel||"No prize this time. Thank you for playing.");
     }
-
-  } catch (error) {
+  }catch(error){
     setStatus("Unable to complete spin");
-    showMessage($("spinMessage"), error.message);
+    showMessage($("spinMessage"),error.message);
 
-    try {
-      const session = await apiRequest("/api/session");
-      if (Number(session.spinCount || 0) > 0) {
-        spinCompleted = true;
-        $("spinAllowance").textContent = "Used";
+    try{
+      const session=await apiRequest("/api/session");
+      if(Number(session.spinCount||0)>0){
+        spinCompleted=true;
+        $("spinAllowance").textContent="Used";
         setStatus("Spin already used");
       }
-    } catch (ignored) {}
-  } finally {
-    spinning = false;
-    if (spinCompleted) {
-      $("spinButton").disabled = true;
-      $("spinButton").textContent = "SPIN ALREADY USED";
-    } else {
-      $("spinButton").disabled = false;
-      $("spinButton").textContent = "TRY SPIN AGAIN";
+    }catch(ignored){}
+  }finally{
+    spinning=false;
+    if(spinCompleted){
+      $("spinButton").disabled=true;
+      $("spinButton").textContent="SPIN ALREADY USED";
+    }else{
+      $("spinButton").disabled=false;
+      $("spinButton").textContent="TRY SPIN AGAIN";
     }
   }
 });
 
 /* QUIZ SKIP */
 
-$("skipQuizButton").addEventListener("click", () => {
-  if (!confirmedWin) {
-    showMessage($("quizMessage"), "A confirmed winning spin is required.");
+$("skipQuizButton").addEventListener("click",()=>{
+  if(!confirmedWin){
+    showMessage($("quizMessage"),"A confirmed winning spin is required.");
     return;
   }
-
-  if (!confirm("You are choosing to skip the quiz and go to the deposit page to submit payment proof. Your submission must be verified by an administrator. Continue?")) return;
-
-  window.location.href = "deposit.html?purpose=quiz_skip";
+  if(!confirm("You are choosing to skip the quiz and go to the deposit page to submit payment proof. Your submission must be verified by an administrator. Continue?"))return;
+  window.location.href="deposit.html?purpose=quiz_skip";
 });
 
 /* QUIZ */
 
-$("startQuizButton").addEventListener("click", async () => {
-  if (!confirmedWin || quizBusy || quizCompleted) return;
-
-  $("startQuizButton").disabled = true;
+$("startQuizButton").addEventListener("click",async()=>{
+  if(!confirmedWin||quizBusy||quizCompleted)return;
+  $("startQuizButton").disabled=true;
   $("quizSection").classList.remove("hidden");
   $("quizPanel").scrollIntoView({behavior:"smooth"});
   await loadCurrentQuestion();
 });
 
-function normalizeOption(option) {
-  if (typeof option === "string" || typeof option === "number") {
-    return {id:String(option),label:String(option)};
-  }
-
-  if (!option || typeof option !== "object") return null;
-
-  const id = option.id ?? option.optionId ?? option.option_id ?? option.value;
-  const label = option.text ?? option.label ?? option.name ?? option.value;
-
-  if (id === undefined || label === undefined) return null;
-  return {id:String(id),label:String(label)};
+function normalizeOption(option){
+  if(typeof option==="string"||typeof option==="number")
+    return{id:String(option),label:String(option)};
+  if(!option||typeof option!=="object")return null;
+  const id=option.id??option.optionId??option.option_id??option.value;
+  const label=option.text??option.label??option.name??option.value;
+  if(id===undefined||label===undefined)return null;
+  return{id:String(id),label:String(label)};
 }
 
-async function loadCurrentQuestion() {
-  if (quizBusy) return;
-  quizBusy = true;
-  showMessage($("quizMessage"), "Loading your question...");
-
-  try {
-    const result = await apiRequest("/api/quiz/current");
-
-    if (result.completed) {
-      displayQuizCompletion(result);
-      return;
-    }
-
-    if (!result.question || !result.question.id) {
+async function loadCurrentQuestion(){
+  if(quizBusy)return;
+  quizBusy=true;
+  showMessage($("quizMessage"),"Loading your question...");
+  try{
+    const result=await apiRequest("/api/quiz/current");
+    if(result.completed){displayQuizCompletion(result);return;}
+    if(!result.question||!result.question.id)
       throw new Error("The server did not return a valid quiz question.");
-    }
-
     renderServerQuestion(result);
-  } catch (error) {
-    showMessage($("quizMessage"), error.message);
-    $("startQuizButton").disabled = false;
-  } finally {
-    quizBusy = false;
-  }
+  }catch(error){
+    showMessage($("quizMessage"),error.message);
+    $("startQuizButton").disabled=false;
+  }finally{quizBusy=false;}
 }
 
-function renderServerQuestion(result) {
-  const question = result.question;
-  const options = Array.isArray(question.options)
-    ? question.options.map(normalizeOption).filter(Boolean)
-    : [];
+function renderServerQuestion(result){
+  const question=result.question;
+  const options=Array.isArray(question.options)
+    ?question.options.map(normalizeOption).filter(Boolean):[];
+  if(!options.length)throw new Error("This question has no valid answer options.");
 
-  if (!options.length) throw new Error("This question has no valid answer options.");
-
-  const answered = Number(result.answered || 0);
-  const total = Number(result.total || 40);
-
-  $("quizProgress").textContent = `Question ${answered + 1} of ${total}`;
-  $("quizPercent").textContent = Math.round(answered / total * 100) + "%";
-  $("progressBar").style.width = Math.min(100,answered / total * 100) + "%";
-  $("quizQuestion").textContent = question.text || "Question";
-  $("quizScore").textContent = `Score: ${result.score} | Required: ${result.requiredScore}`;
+  const answered=Number(result.answered||0);
+  const total=Number(result.total||40);
+  $("quizProgress").textContent=`Question ${answered+1} of ${total}`;
+  $("quizPercent").textContent=Math.round(answered/total*100)+"%";
+  $("progressBar").style.width=Math.min(100,answered/total*100)+"%";
+  $("quizQuestion").textContent=question.text||"Question";
+  $("quizScore").textContent=`Score: ${result.score} | Required: ${result.requiredScore}`;
   $("quizOptions").replaceChildren();
-  showMessage($("quizMessage"), "");
+  showMessage($("quizMessage"),"");
 
-  options.forEach(option => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "quiz-option";
-    button.textContent = option.label;
-    button.addEventListener("click", () => submitQuizAnswer(question.id,option.id));
+  options.forEach(option=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="quiz-option";
+    button.textContent=option.label;
+    button.addEventListener("click",()=>submitQuizAnswer(question.id,option.id));
     $("quizOptions").appendChild(button);
   });
 }
 
-function displayQuizCompletion(result) {
-  quizCompleted = true;
-  $("quizQuestion").textContent = "Challenge completed!";
+function displayQuizCompletion(result){
+  quizCompleted=true;
+  $("quizQuestion").textContent="Challenge completed!";
   $("quizOptions").replaceChildren();
-  $("progressBar").style.width = "100%";
-  $("quizPercent").textContent = "100%";
-  $("quizProgress").textContent = `${result.answered ?? result.total ?? 40} of ${result.total ?? 40} questions completed`;
-  $("quizScore").textContent = `Your score: ${result.score} out of ${result.total}. Passing score: ${result.requiredScore}.`;
-  $("challengeStatus").textContent = "Completed";
+  $("progressBar").style.width="100%";
+  $("quizPercent").textContent="100%";
+  $("quizProgress").textContent=`${result.answered??result.total??40} of ${result.total??40} questions completed`;
+  $("quizScore").textContent=`Your score: ${result.score} out of ${result.total}. Passing score: ${result.requiredScore}.`;
+  $("challengeStatus").textContent="Completed";
 
-  if (result.passed) {
-    showMessage($("quizMessage"), "Congratulations! You passed. Your result is pending administrator review.");
+  if(result.passed){
+    showMessage($("quizMessage"),"Congratulations! You passed. Your result is pending administrator review.");
     setStatus("Quiz passed — pending review");
-    $("eligibilityStatus").textContent = "Pending review";
-    $("payoutButton").disabled = false;
-  } else {
-    showMessage($("quizMessage"), "You did not reach the passing score. Check the available skip-payment route if applicable.");
+    $("eligibilityStatus").textContent="Pending review";
+    $("payoutButton").disabled=false;
+  }else{
+    showMessage($("quizMessage"),"You did not reach the passing score. Check the available skip-payment route if applicable.");
     setStatus("Quiz completed — not passed");
-    $("eligibilityStatus").textContent = "Not qualified";
-    $("payoutButton").disabled = true;
+    $("eligibilityStatus").textContent="Not qualified";
+    $("payoutButton").disabled=true;
   }
-
-  $("startQuizButton").textContent = "CHALLENGE COMPLETED";
-  $("startQuizButton").disabled = true;
+  $("startQuizButton").textContent="CHALLENGE COMPLETED";
+  $("startQuizButton").disabled=true;
 }
 
-async function submitQuizAnswer(questionId,optionId) {
-  if (quizBusy) return;
-  quizBusy = true;
-
-  [...$("quizOptions").children].forEach(button => button.disabled = true);
-  showMessage($("quizMessage"), "Submitting your answer...");
-
-  try {
-    const result = await apiRequest("/api/quiz/answer", {
-      method:"POST",
-      body:JSON.stringify({questionId,optionId})
+async function submitQuizAnswer(questionId,optionId){
+  if(quizBusy)return;
+  quizBusy=true;
+  [...$("quizOptions").children].forEach(button=>button.disabled=true);
+  showMessage($("quizMessage"),"Submitting your answer...");
+  try{
+    const result=await apiRequest("/api/quiz/answer",{
+      method:"POST",body:JSON.stringify({questionId,optionId})
     });
-
-    $("quizScore").textContent = `Score: ${result.score} | Required: ${result.requiredScore}`;
-
-    if (result.completed) {
-      displayQuizCompletion(result);
-      return;
-    }
-
-    showMessage($("quizMessage"), result.correct ? "Correct answer!" : "Answer submitted.");
-    await new Promise(resolve => setTimeout(resolve,500));
-
-    const next = await apiRequest("/api/quiz/current");
-    if (next.completed) displayQuizCompletion(next);
+    $("quizScore").textContent=`Score: ${result.score} | Required: ${result.requiredScore}`;
+    if(result.completed){displayQuizCompletion(result);return;}
+    showMessage($("quizMessage"),result.correct?"Correct answer!":"Answer submitted.");
+    await new Promise(resolve=>setTimeout(resolve,500));
+    const next=await apiRequest("/api/quiz/current");
+    if(next.completed)displayQuizCompletion(next);
     else renderServerQuestion(next);
-
-  } catch (error) {
-    showMessage($("quizMessage"), error.message);
-    try {
-      const current = await apiRequest("/api/quiz/current");
-      if (current.completed) displayQuizCompletion(current);
+  }catch(error){
+    showMessage($("quizMessage"),error.message);
+    try{
+      const current=await apiRequest("/api/quiz/current");
+      if(current.completed)displayQuizCompletion(current);
       else renderServerQuestion(current);
-    } catch (reloadError) {
-      showMessage($("quizMessage"), reloadError.message);
+    }catch(reloadError){
+      showMessage($("quizMessage"),reloadError.message);
     }
-  } finally {
-    quizBusy = false;
-  }
+  }finally{quizBusy=false;}
 }
 
 /* PAYOUT DESTINATION FIELDS */
 
-function setRequired(ids,required) {
-  ids.forEach(id => $(id).required = required);
+function setRequired(ids,required){
+  ids.forEach(id=>$(id).required=required);
 }
 
-function updatePayoutFields() {
-  const method = $("payoutMethod").value;
-
-  $("bankFields").classList.toggle("hidden",method !== "bank_transfer");
-  $("paypalFields").classList.toggle("hidden",method !== "paypal");
-  $("cryptoFields").classList.toggle("hidden",method !== "crypto");
-  $("otherFields").classList.toggle("hidden",method !== "other");
-
-  setRequired(["bankName","accountHolder","accountNumber"],method === "bank_transfer");
-  setRequired(["paypalEmail"],method === "paypal");
-  setRequired(["bitcoinAddress"],method === "crypto");
-  setRequired(["otherDestination","otherDetails"],method === "other");
+function updatePayoutFields(){
+  const method=$("payoutMethod").value;
+  $("bankFields").classList.toggle("hidden",method!=="bank_transfer");
+  $("paypalFields").classList.toggle("hidden",method!=="paypal");
+  $("cryptoFields").classList.toggle("hidden",method!=="crypto");
+  $("otherFields").classList.toggle("hidden",method!=="other");
+  setRequired(["bankName","accountHolder","accountNumber"],method==="bank_transfer");
+  setRequired(["paypalEmail"],method==="paypal");
+  setRequired(["bitcoinAddress"],method==="crypto");
+  setRequired(["otherDestination","otherDetails"],method==="other");
 }
 
 $("payoutMethod").addEventListener("change",updatePayoutFields);
 
 /* OPEN PAYOUT */
 
-$("payoutButton").addEventListener("click",() => {
-  if (!confirmedWin || $("payoutButton").disabled) return;
+$("payoutButton").addEventListener("click",()=>{
+  if(!confirmedWin||$("payoutButton").disabled)return;
   $("payoutSection").classList.remove("hidden");
-  $("payoutAmount").value = confirmedWin.prizeLabel;
+  $("payoutAmount").value=confirmedWin.prizeLabel;
   $("payoutSection").scrollIntoView({behavior:"smooth"});
 });
 
 /* SUBMIT PAYOUT */
 
-$("payoutForm").addEventListener("submit",async event => {
+$("payoutForm").addEventListener("submit",async event=>{
   event.preventDefault();
-
-  if (!confirmedWin) {
+  if(!confirmedWin){
     showMessage($("payoutMessage"),"No confirmed prize is available.");
     return;
   }
-
-  const method = $("payoutMethod").value;
-  if (!method) {
+  const method=$("payoutMethod").value;
+  if(!method){
     showMessage($("payoutMessage"),"Select a payout destination.");
     return;
   }
 
-  const payload = {
+  const payload={
     fullName:$("fullName").value.trim(),
     email:$("email").value.trim(),
     whatsapp:$("whatsapp").value.trim(),
     payoutMethod:method
   };
 
-  if (method === "bank_transfer") {
-    payload.bankName = $("bankName").value;
-    payload.bankCode = $("bankCode").value.trim();
-    payload.accountHolder = $("accountHolder").value.trim();
-    payload.accountNumber = $("accountNumber").value.trim();
+  if(method==="bank_transfer"){
+    payload.bankName=$("bankName").value;
+    payload.bankCode=$("bankCode").value.trim();
+    payload.accountHolder=$("accountHolder").value.trim();
+    payload.accountNumber=$("accountNumber").value.trim();
+  }
+  if(method==="paypal")payload.paypalEmail=$("paypalEmail").value.trim();
+  if(method==="crypto"){
+    payload.cryptoNetwork=$("cryptoNetwork").value;
+    payload.bitcoinAddress=$("bitcoinAddress").value.trim();
+  }
+  if(method==="other"){
+    payload.otherDestination=$("otherDestination").value.trim();
+    payload.otherDetails=$("otherDetails").value.trim();
   }
 
-  if (method === "paypal") payload.paypalEmail = $("paypalEmail").value.trim();
-
-  if (method === "crypto") {
-    payload.cryptoNetwork = $("cryptoNetwork").value;
-    payload.bitcoinAddress = $("bitcoinAddress").value.trim();
-  }
-
-  if (method === "other") {
-    payload.otherDestination = $("otherDestination").value.trim();
-    payload.otherDetails = $("otherDetails").value.trim();
-  }
-
-  $("submitPayout").disabled = true;
+  $("submitPayout").disabled=true;
   showMessage($("payoutMessage"),"Submitting your payout request...");
-
-  try {
-    const result = await apiRequest("/api/payout/submit", {
-      method:"POST",
-      body:JSON.stringify(payload)
+  try{
+    const result=await apiRequest("/api/payout/submit",{
+      method:"POST",body:JSON.stringify(payload)
     });
-
-    showMessage($("payoutMessage"),result.message || "Your payout request has been submitted for administrator review.");
+    showMessage($("payoutMessage"),result.message||"Your payout request has been submitted for administrator review.");
     setStatus("Payout request submitted");
-    $("eligibilityStatus").textContent = "Payout submitted";
+    $("eligibilityStatus").textContent="Payout submitted";
     $("payoutForm").reset();
     updatePayoutFields();
-    $("payoutAmount").value = confirmedWin.prizeLabel;
-  } catch (error) {
+    $("payoutAmount").value=confirmedWin.prizeLabel;
+  }catch(error){
     showMessage($("payoutMessage"),error.message);
-  } finally {
-    $("submitPayout").disabled = false;
-  }
-});
+  }finally{$("submitPayout").disabled=false;}
+}
+
+/* 50 REAL COMMUNITY CONVERSATION */
+
+const RealConversation=[
+["Amara J.","I enjoy meeting people and sharing ideas here."],
+["Daniel O.","The game centre layout is easy to use."],
+["Chidinma K.","Hello everyone, wishing you a great day!"],
+["Michael A.","Remember to keep your account details private."],
+["Blessing E.","I like the community conversation section."],
+["Samuel T.","Good afternoon, everyone."],
+["Fatima B.","Please read the rules before participating."],
+["David N.","The website works well on my phone."],
+["Grace U.","Let's keep the conversations friendly."],
+["Ibrahim M.","Happy to be part of this community."],
+["Esther C.","I hope everyone has a productive day."],
+["Peter O.","The quiz section looks interesting."],
+["Joy A.","Always protect your password and OTP."],
+["Joseph I.","Welcome to the community, everyone."],
+["Adaobi N.","I enjoy learning new things every day."],
+["Emmanuel K.","Please be respectful when chatting."],
+["Ruth D.","Hello from the community examples!"],
+["Samuel B.","Let's share helpful tips with one another."],
+["Maryann O.","I like the dark blue design."],
+["Chukwuemeka P.","Stay safe online, everyone."],
+["Aisha S.","Good evening to all community members."],
+["Victor E.","Please don't share sensitive information."],
+["Oluwaseun A.","Nice to see a community space here."],
+["Hannah T.","Wishing everybody a lovely week."],
+["Tunde B.","Let's make this a helpful space."],
+["Deborah M.","Remember to check official announcements."],
+["Kelvin O.","The mobile design is clean."],
+["Ngozi C.","Happy to join the conversation."],
+["Musa A.","Be kind to other community members."],
+["Precious I.","Have a wonderful day, everyone."],
+["Chiamaka E.","Let's keep our messages useful."],
+["Frank U.","Welcome, new community members."],
+["Sarah O.","Always verify information before acting."],
+["Abdul R.","Good morning, community."],
+["Faith N.","Enjoy the games responsibly."],
+["Henry C.","Thanks for keeping the space friendly."],
+["Tosin D.","I like how the page is organized."],
+["Zainab A.","Stay alert and avoid sharing private details."],
+["Kenneth M.","Hello everyone, how is your day?"],
+["Ifeoma B.","Let's help each other learn."],
+["Bola T.","The community page is easy to navigate."],
+["John E.","Please report suspicious messages."],
+["Mariam K.","Wishing everyone good luck."],
+["Chisom A.","Keep your account secure."],
+["Ayo P.","Let's have positive conversations."],
+["Rebecca I.","Glad to see a place for community chat."],
+["Sadiq O.","Good day to everyone here."],
+["Nneka U.","Be careful with links from strangers."],
+["George D.","Let's make the community welcoming."],
+["Temitope S.","Thanks everyone, stay safe."]
+];
+
+function renderRealConversations(){
+  const container=$("realMessages");
+  container.replaceChildren();
+
+  realConversations.forEach(([name,message])=>{
+    const item=document.createElement("article");
+    item.className="sample-item";
+    const title=document.createElement("strong");
+    title.textContent=name;
+    const body=document.createElement("p");
+    body.textContent=message;
+    item.append(title,body);
+    container.appendChild(item);
+  });
+}
 
 /* COMMUNITY CHAT */
 
-function formatChatTime(value) {
-  if (!value) return "";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleString([], {dateStyle:"short",timeStyle:"short"});
+function formatChatTime(value){
+  if(!value)return "";
+  const date=new Date(value);
+  if(Number.isNaN(date.getTime()))return "";
+  return date.toLocaleString([],{dateStyle:"short",timeStyle:"short"});
 }
 
-function renderCommunityMessages(messages) {
-  const container = $("chatMessages");
+function renderCommunityMessages(messages){
+  const container=$("chatMessages");
+  const oldScroll=container.scrollTop;
+  const wasNearBottom=container.scrollHeight-container.scrollTop-container.clientHeight<80;
   container.replaceChildren();
 
-  if (!messages.length) {
-    const empty = document.createElement("div");
-    empty.className = "chat-empty";
-    empty.textContent = "No community messages yet. Be the first to start a conversation.";
+  if(!messages.length){
+    const empty=document.createElement("div");
+    empty.className="chat-empty";
+    empty.textContent="No community messages yet. Be the first to start a conversation.";
     container.appendChild(empty);
     return;
   }
 
-  messages.forEach(message => {
-    const item = document.createElement("div");
-    item.className = "chat-message";
+  messages.forEach(message=>{
+    const item=document.createElement("div");
+    item.className="chat-message";
 
-    const name = document.createElement("strong");
-    name.textContent = message.display_name || "Player";
+    const name=document.createElement("strong");
+    name.textContent=message.display_name||"Player";
 
-    const content = document.createElement("p");
-    content.textContent = message.message || "";
+    const content=document.createElement("p");
+    content.textContent=message.message||"";
 
-    const time = document.createElement("time");
-    time.textContent = formatChatTime(message.created_at);
+    const time=document.createElement("time");
+    time.textContent=formatChatTime(message.created_at);
 
     item.append(name,content,time);
     container.appendChild(item);
   });
 
-  container.scrollTop = container.scrollHeight;
+  if(wasNearBottom)container.scrollTop=container.scrollHeight;
+  else container.scrollTop=oldScroll;
 }
 
-async function loadCommunityMessages() {
-  try {
-    const result = await apiRequest("/api/community/messages");
-    renderCommunityMessages(Array.isArray(result.messages) ? result.messages : []);
-  } catch (error) {
+async function loadCommunityMessages(){
+  try{
+    const result=await apiRequest("/api/community/messages");
+    renderCommunityMessages(Array.isArray(result.messages)?result.messages:[]);
+  }catch(error){
     console.error("Community loading error:",error);
-    if (!$("chatMessages").children.length) {
-      $("chatMessages").textContent = "Community chat is temporarily unavailable.";
+    if(!$("chatMessages").children.length){
+      $("chatMessages").textContent="Community chat is temporarily unavailable.";
     }
   }
 }
 
-$("chatForm").addEventListener("submit",async event => {
+$("chatForm").addEventListener("submit",async event=>{
   event.preventDefault();
+  const input=$("chatInput");
+  const message=input.value.trim();
+  if(!message)return;
 
-  const input = $("chatInput");
-  const message = input.value.trim();
-  if (!message) return;
-
-  $("sendChatButton").disabled = true;
+  $("sendChatButton").disabled=true;
   showMessage($("chatMessage"),"Sending message...");
 
-  try {
-    const result = await apiRequest("/api/community/messages", {
-      method:"POST",
-      body:JSON.stringify({message})
+  try{
+    const result=await apiRequest("/api/community/messages",{
+      method:"POST",body:JSON.stringify({message})
     });
-
-    input.value = "";
-    showMessage($("chatMessage"),result.message || "Message submitted.");
-    await loadCommunityMessages();
-  } catch (error) {
+    input.value="";
+    lastTypedAt=0;
+    showMessage($("chatMessage"),result.message||"Message submitted.");
+    await Promise.all([loadCommunityMessages(),sendPresence(false)]);
+  }catch(error){
     showMessage($("chatMessage"),error.message);
-  } finally {
-    $("sendChatButton").disabled = false;
+  }finally{
+    $("sendChatButton").disabled=false;
     input.focus();
   }
+});
+
+/* LIVE TYPING AND VISITOR PRESENCE */
+
+function displayTypingNames(names){
+  const target=$("typingNames");
+  const valid=Array.isArray(names)
+    ?names.filter(name=>typeof name==="string"&&name.trim()).slice(0,2):[];
+
+  target.replaceChildren();
+
+  if(valid.length){
+    const text=document.createElement("span");
+    text.textContent=valid.join(" and ")+(valid.length===1?" is typing":" are typing");
+    const dots=document.createElement("span");
+    dots.className="typing-dots";
+    dots.innerHTML="<span></span><span></span><span></span>";
+    target.append(text,dots);
+  }else{
+    target.textContent="No one is typing right now. Start a conversation!";
+  }
+}
+
+async function sendPresence(isTyping){
+  if(!presenceSupported)return;
+  try{
+    await apiRequest("/api/community/presence",{
+      method:"POST",
+      body:JSON.stringify({
+        displayName:"Player",
+        isTyping:Boolean(isTyping)
+      })
+    });
+  }catch(error){
+    presenceSupported=false;
+    displayTypingNames([]);
+    $("activeVisitorCount").textContent="—";
+    console.warn("Presence service is not available. Deploy the community presence endpoint to enable live activity.");
+  }
+}
+
+async function loadPresence(){
+  if(!presenceSupported)return;
+  try{
+    const result=await apiRequest("/api/community/presence");
+    $("activeVisitorCount").textContent=Number(result.activeCount||0);
+    displayTypingNames(result.typing||[]);
+  }catch(error){
+    presenceSupported=false;
+    $("activeVisitorCount").textContent="—";
+    displayTypingNames([]);
+    console.warn("Live presence endpoint is not connected.");
+  }
+}
+
+$("chatInput").addEventListener("input",()=>{
+  lastTypedAt=Date.now();
+  sendPresence(true);
+});
+
+$("chatInput").addEventListener("blur",()=>{
+  lastTypedAt=0;
+  sendPresence(false);
+});
+
+/* CLOUDINARY COMMUNITY MEDIA */
+
+async function loadCommunityMedia(){
+  if(!mediaSupported)return;
+  try{
+    const result=await apiRequest("/api/community/media");
+    const media=Array.isArray(result.media)?result.media:[];
+    media.forEach(file=>renderCommunityMedia(file));
+  }catch(error){
+    mediaSupported=false;
+    console.warn("Community media endpoint is not connected.",error);
+  }
+}
+
+function renderCommunityMedia(file){
+  if(!file||!file.id||!file.media_url)return;
+
+  const container=$("chatMessages");
+  if(container.querySelector(`[data-media-id="${String(file.id).replace(/[^a-zA-Z0-9_-]/g,"")}"]`))return;
+
+  const item=document.createElement("div");
+  item.className="chat-message";
+  item.dataset.mediaId=String(file.id).replace(/[^a-zA-Z0-9_-]/g,"");
+
+  const name=document.createElement("strong");
+  name.textContent=file.display_name||"Player";
+
+  let mediaElement;
+  const type=String(file.resource_type||"").toLowerCase();
+  const mime=String(file.mime_type||"").toLowerCase();
+
+  if(type==="image"||mime.startsWith("image/")){
+    mediaElement=document.createElement("img");
+    mediaElement.alt="Community image";
+    mediaElement.loading="lazy";
+  }else if(type==="video"||mime.startsWith("video/")){
+    mediaElement=document.createElement("video");
+    mediaElement.controls=true;
+    mediaElement.playsInline=true;
+  }else if(mime.startsWith("audio/")||type==="raw"){
+    mediaElement=document.createElement("audio");
+    mediaElement.controls=true;
+  }else{
+    return;
+  }
+
+  mediaElement.src=file.media_url;
+  mediaElement.className="chat-media";
+
+  const time=document.createElement("time");
+  time.textContent=formatChatTime(file.created_at);
+
+  item.append(name,mediaElement,time);
+  container.appendChild(item);
+}
+
+async function uploadCommunityMedia(file){
+  if(!file)return;
+
+  if(file.size>25*1024*1024){
+    showMessage($("mediaMessage"),"File is too large. Maximum upload size is 25 MB.");
+    return;
+  }
+
+  if(!mediaSupported){
+    showMessage($("mediaMessage"),"Media service is unavailable. Check the backend deployment.");
+    return;
+  }
+
+  const allowedTypes=[
+    "image/jpeg","image/png","image/webp","image/gif",
+    "audio/mpeg","audio/mp4","audio/ogg","audio/webm","audio/wav",
+    "video/mp4","video/webm"
+  ];
+
+  if(!allowedTypes.includes(file.type)){
+    showMessage($("mediaMessage"),"This file type is not supported.");
+    return;
+  }
+
+  const formData=new FormData();
+  formData.append("file",file);
+  formData.append("displayName","Player");
+
+  showMessage($("mediaMessage"),"Uploading "+file.name+"...");
+
+  try{
+    const result=await apiRequest("/api/community/media",{
+      method:"POST",body:formData
+    });
+    if(result.attachment)renderCommunityMedia(result.attachment);
+    showMessage($("mediaMessage"),result.message||"Media uploaded successfully.");
+    await loadCommunityMedia();
+  }catch(error){
+    showMessage($("mediaMessage"),error.message);
+  }
+}
+
+["chatImageInput","chatAudioInput","chatVideoInput"].forEach(id=>{
+  $(id).addEventListener("change",async event=>{
+    const file=event.target.files&&event.target.files[0];
+    if(file)await uploadCommunityMedia(file);
+    event.target.value="";
+  });
 });
 
 /* START */
 
 updatePayoutFields();
+renderSampleConversations();
 initializeSession();
 loadCommunityMessages();
+loadPresence();
+loadCommunityMedia();
 
-setInterval(() => {
-  if (!document.hidden) loadCommunityMessages();
-},15000);
+/* Refresh real activity and community content */
+setInterval(()=>{
+  if(document.hidden)return;
+  loadCommunityMessages();
+  loadPresence();
+  loadCommunityMedia();
+},5000);
 
-document.addEventListener("visibilitychange",() => {
-  if (!document.hidden) loadCommunityMessages();
+/* Heartbeat keeps real visitors online while their page is active */
+setInterval(()=>{
+  if(document.hidden)return;
+  const isTyping=lastTypedAt>0&&(Date.now()-lastTypedAt<10000);
+  sendPresence(isTyping);
+},30000);
+
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden){
+    loadCommunityMessages();
+    loadPresence();
+    loadCommunityMedia();
+  }else{
+    sendPresence(false);
+  }
+});
+
+window.addEventListener("pagehide",()=>{
+  sendPresence(false);
 });
 </script>
 
