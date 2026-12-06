@@ -1,15 +1,16 @@
 
 /*
-  SPIN & WIN CASH — FRONTEND API
+  SPIN & WIN CASH
+  FRONTEND API CONNECTION
 
-  If frontend and backend are hosted on the same Vercel domain,
-  leave API_BASE empty.
+  Frontend: Vercel
+  Backend: Render
+  Database: Neon PostgreSQL
 
-  If backend is hosted separately, enter its URL:
-  const API_BASE = "https://your-backend-domain.com";
+  Replace the URL below with your actual Render service URL.
 */
 
-const API_BASE = "";
+const API_BASE = "https://spin-win-cash-api.onrender.com";
 
 async function apiRequest(path, options = {}) {
   const headers = {
@@ -28,14 +29,19 @@ async function apiRequest(path, options = {}) {
   let response;
 
   try {
-    response = await fetch(`${API_BASE}${path}`, {
-      ...options,
-      headers,
-      credentials: "include",
-      cache: "no-store"
-    });
-  } catch (error) {
-    throw new Error("Unable to connect to the game server. Check your internet connection.");
+    response = await fetch(
+      `${API_BASE.replace(/\/$/, "")}${path.startsWith("/") ? path : "/" + path}`,
+      {
+        ...options,
+        headers,
+        credentials: "include",
+        cache: "no-store"
+      }
+    );
+  } catch {
+    throw new Error(
+      "Unable to connect to the game server. Please try again."
+    );
   }
 
   const contentType = response.headers.get("content-type") || "";
@@ -45,16 +51,16 @@ async function apiRequest(path, options = {}) {
   if (contentType.includes("application/json")) {
     data = await response.json();
   } else {
-    data = await response.text();
+    const text = await response.text();
+    data = { message: text };
   }
 
-  if (!response.ok) {
-    const message =
-      data && typeof data === "object" && data.message
-        ? data.message
-        : `Server request failed (${response.status})`;
-
-    throw new Error(message);
+  if (!response.ok || data.success === false) {
+    throw new Error(
+      data.message ||
+      data.error ||
+      `Server request failed (${response.status})`
+    );
   }
 
   return data;
@@ -62,9 +68,7 @@ async function apiRequest(path, options = {}) {
 
 const API = {
 
-  // ANONYMOUS GAME SESSION
-  // The backend should create or resume an anonymous session
-  // and set a secure session cookie.
+  // SESSION
   session: () =>
     apiRequest("/api/session"),
 
@@ -81,14 +85,14 @@ const API = {
       })
     }),
 
-  // PRIZE WHEEL
+  // SPIN
   spin: () =>
     apiRequest("/api/game/spin", {
       method: "POST",
       body: JSON.stringify({})
     }),
 
-  // COMMUNITY MESSAGES
+  // COMMUNITY
   messages: () =>
     apiRequest("/api/community/messages?limit=50"),
 
@@ -98,10 +102,12 @@ const API = {
       body: JSON.stringify({ message })
     }),
 
-  // IMAGE AND VOICE UPLOADS
+  // COMMUNITY MEDIA
   sendMedia: (file) => {
     if (!(file instanceof File)) {
-      return Promise.reject(new Error("Please select a valid file."));
+      return Promise.reject(
+        new Error("Please select a valid file.")
+      );
     }
 
     const allowedTypes = [
@@ -116,7 +122,7 @@ const API = {
 
     if (!allowedTypes.includes(file.type)) {
       return Promise.reject(
-        new Error("This image or audio format is not supported.")
+        new Error("Unsupported image or audio format.")
       );
     }
 
