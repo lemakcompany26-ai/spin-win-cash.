@@ -37,20 +37,28 @@ const app = express();
 
 app.set("trust proxy", 1);
 
-// CORS
+// CORS CONFIGURATION
+const allowedOrigins = [
+  process.env.FRONTEND_URL,
+  ...(process.env.FRONTEND_URLS || "").split(",")
+]
+  .map(origin => origin?.trim().replace(/\/$/, ""))
+  .filter(Boolean);
+
 app.use((req, res, next) => {
-  const allowedOrigin = process.env.FRONTEND_URL;
   const origin = req.headers.origin;
 
   res.vary("Origin");
 
-  if (origin && allowedOrigin && origin === allowedOrigin) {
+  if (origin && allowedOrigins.includes(origin)) {
     res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Access-Control-Allow-Credentials", "true");
+
     res.setHeader(
       "Access-Control-Allow-Methods",
       "GET, POST, OPTIONS"
     );
+
     res.setHeader(
       "Access-Control-Allow-Headers",
       "Content-Type, Authorization"
@@ -64,9 +72,10 @@ app.use((req, res, next) => {
   next();
 });
 
+// REQUEST BODY PARSING
 app.use(express.json({ limit: "1mb" }));
 
-// Health checks
+// HEALTH CHECK
 app.get("/health", (req, res) => {
   res.status(200).json({
     success: true,
@@ -74,14 +83,15 @@ app.get("/health", (req, res) => {
   });
 });
 
+// API HOME
 app.get("/", (req, res) => {
-  res.json({
+  res.status(200).json({
     success: true,
     service: "Cash & Win API"
   });
 });
 
-// API route registration
+// ROUTE REGISTRATION
 function registerRoute(path, methods, handler) {
   app.all(path, async (req, res) => {
     if (!methods.includes(req.method)) {
@@ -96,39 +106,40 @@ function registerRoute(path, methods, handler) {
     try {
       await handler(req, res);
     } catch (error) {
+      console.error(`Route error: ${path}`, error);
       return serverError(res, error);
     }
   });
 }
 
-// User session
+// USER SESSION
 registerRoute("/api/session", ["GET"], sessionHandler);
 
-// Country selection
+// COUNTRY SELECTION
 registerRoute(
   "/api/country/select",
   ["POST"],
   countrySelectHandler
 );
 
-// Banks
+// BANKS
 registerRoute("/api/banks", ["GET"], banksHandler);
 
-// Game
+// GAME
 registerRoute("/api/game/spin", ["POST"], spinHandler);
 
-// Quiz
+// QUIZ
 registerRoute("/api/quiz/current", ["GET"], quizCurrentHandler);
 registerRoute("/api/quiz/answer", ["POST"], quizAnswerHandler);
 
-// Community
+// COMMUNITY
 registerRoute(
   "/api/community/messages",
   ["GET", "POST"],
   communityMessagesHandler
 );
 
-// Deposits and payouts
+// DEPOSITS AND PAYOUTS
 registerRoute(
   "/api/deposit/submit",
   ["POST"],
@@ -141,14 +152,14 @@ registerRoute(
   payoutSubmitHandler
 );
 
-// User account history
+// USER ACCOUNT
 registerRoute(
   "/api/account/status",
   ["GET"],
   accountStatusHandler
 );
 
-// Admin authentication
+// ADMIN AUTHENTICATION
 registerRoute(
   "/api/admin/login",
   ["POST"],
@@ -167,14 +178,14 @@ registerRoute(
   adminLogoutHandler
 );
 
-// Admin dashboard
+// ADMIN DASHBOARD
 registerRoute(
   "/api/admin/dashboard",
   ["GET"],
   adminDashboardHandler
 );
 
-// Admin deposits
+// ADMIN DEPOSITS
 registerRoute(
   "/api/admin/deposits",
   ["GET"],
@@ -187,25 +198,18 @@ registerRoute(
   adminDepositReviewHandler
 );
 
-// Secure receipt viewing
+// ADMIN RECEIPTS
 registerRoute(
   "/api/admin/receipt-view",
   ["GET"],
   adminReceiptViewHandler
 );
 
-// Admin payouts
+// ADMIN PAYOUTS
 registerRoute(
   "/api/admin/payouts",
   ["GET"],
   adminPayoutsHandler
-);
-
-// Admin community comments management
-registerRoute(
-  "/api/admin/comments",
-  ["GET", "POST"],
-  adminCommentsHandler
 );
 
 registerRoute(
@@ -214,15 +218,16 @@ registerRoute(
   adminPayoutUpdateHandler
 );
 
-// Start server
-const PORT = process.env.PORT || 10000;
-
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Cash & Win API listening on port ${PORT}`);
-});
-// Admin community comments management
+// ADMIN COMMUNITY COMMENTS
 registerRoute(
   "/api/admin/comments",
   ["GET", "POST"],
   adminCommentsHandler
 );
+
+// START SERVER
+const PORT = process.env.PORT || 10000;
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Cash & Win API listening on port ${PORT}`);
+});
