@@ -10,7 +10,6 @@ import sessionHandler from "./api/session.js";
 import banksHandler from "./api/banks.js";
 
 import spinHandler from "./api/game/spin.js";
-import countrySelectHandler from "./api/country/select.js";
 
 import quizCurrentHandler from "./api/quiz/current.js";
 import quizAnswerHandler from "./api/quiz/answer.js";
@@ -37,7 +36,6 @@ const app = express();
 
 app.set("trust proxy", 1);
 
-// CORS CONFIGURATION
 const allowedOrigins = [
   process.env.FRONTEND_URL,
   ...(process.env.FRONTEND_URLS || "").split(",")
@@ -53,12 +51,10 @@ app.use((req, res, next) => {
   if (origin && allowedOrigins.includes(origin)) {
     res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Access-Control-Allow-Credentials", "true");
-
     res.setHeader(
       "Access-Control-Allow-Methods",
       "GET, POST, OPTIONS"
     );
-
     res.setHeader(
       "Access-Control-Allow-Headers",
       "Content-Type, Authorization"
@@ -72,10 +68,8 @@ app.use((req, res, next) => {
   next();
 });
 
-// REQUEST BODY PARSING
 app.use(express.json({ limit: "1mb" }));
 
-// HEALTH CHECK
 app.get("/health", (req, res) => {
   res.status(200).json({
     success: true,
@@ -83,7 +77,6 @@ app.get("/health", (req, res) => {
   });
 });
 
-// API HOME
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
@@ -91,7 +84,6 @@ app.get("/", (req, res) => {
   });
 });
 
-// ROUTE REGISTRATION
 function registerRoute(path, methods, handler) {
   app.all(path, async (req, res) => {
     if (!methods.includes(req.method)) {
@@ -114,13 +106,6 @@ function registerRoute(path, methods, handler) {
 
 // USER SESSION
 registerRoute("/api/session", ["GET"], sessionHandler);
-
-// COUNTRY SELECTION
-registerRoute(
-  "/api/country/select",
-  ["POST"],
-  countrySelectHandler
-);
 
 // BANKS
 registerRoute("/api/banks", ["GET"], banksHandler);
@@ -160,23 +145,9 @@ registerRoute(
 );
 
 // ADMIN AUTHENTICATION
-registerRoute(
-  "/api/admin/login",
-  ["POST"],
-  adminLoginHandler
-);
-
-registerRoute(
-  "/api/admin/me",
-  ["GET"],
-  adminMeHandler
-);
-
-registerRoute(
-  "/api/admin/logout",
-  ["POST"],
-  adminLogoutHandler
-);
+registerRoute("/api/admin/login", ["POST"], adminLoginHandler);
+registerRoute("/api/admin/me", ["GET"], adminMeHandler);
+registerRoute("/api/admin/logout", ["POST"], adminLogoutHandler);
 
 // ADMIN DASHBOARD
 registerRoute(
