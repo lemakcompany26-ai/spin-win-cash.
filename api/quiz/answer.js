@@ -1,3 +1,4 @@
+
 import {
   setJson,
   methodNotAllowed,
@@ -26,10 +27,10 @@ export default async function handler(req, res) {
 
     const body = readJson(req);
     const questionId = Number(body.questionId);
-    const optionId = String(body.optionId || "");
+    const optionId = String(body.optionId || "").trim();
 
     if (
-      !Number.isInteger(questionId) ||
+      !Number.isSafeInteger(questionId) ||
       questionId <= 0 ||
       !optionId ||
       optionId.length > 100
@@ -39,8 +40,21 @@ export default async function handler(req, res) {
 
     const db = sql();
 
+    // Lock the session row so simultaneous submissions
+    // for the same session cannot advance the quiz together.
+    const locked = await db`
+      SELECT id
+      FROM game_sessions
+      WHERE id = ${session.id}
+      FOR UPDATE
+    `;
+
+    if (!locked.length) {
+      return fail(res, 401, "Your session has expired.");
+    }
+
     const spins = await db`
-      SELECT prize_amount
+      SELECT prize_amount, result_status
       FROM game_spins
       WHERE session_id = ${session.id}
       LIMIT 1
@@ -62,7 +76,6 @@ export default async function handler(req, res) {
       return fail(res, 409, "Your quiz attempt is already finished.");
     }
 
-    // Only the next unanswered active question may be answered.
     const next = await db`
       SELECT id, correct_option_id
       FROM quiz_questions q
@@ -81,7 +94,8 @@ export default async function handler(req, res) {
       return fail(res, 409, "That is not the current quiz question.");
     }
 
-    const isCorrect = String(next[0].correct_option_id) === optionId;
+    const isCorrect =
+      String(next[0].correct_option_id) === optionId;
 
     await db`
       INSERT INTO quiz_answers (
@@ -108,7 +122,7 @@ export default async function handler(req, res) {
 
     const answered = updated[0].answered;
     const score = updated[0].correct;
-    const completed = answered >= TOTAL_QUESTIONS;
+    const completed = answered === TOTAL_QUESTIONS;
     const passed = completed && score >= PASS_SCORE;
 
     if (completed) {
@@ -118,6 +132,7 @@ export default async function handler(req, res) {
           passed ? "quiz_passed_pending_review" : "quiz_failed"
         }
         WHERE session_id = ${session.id}
+          AND result_status = 'pending_verification'
       `;
     }
 
@@ -131,7 +146,8 @@ export default async function handler(req, res) {
       completed,
       passed
     });
+
   } catch (error) {
     return serverError(res, error);
   }
-            }
+}
