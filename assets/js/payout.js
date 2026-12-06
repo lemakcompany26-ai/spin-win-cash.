@@ -31,18 +31,33 @@ function safe(value) {
 }
 
 function feedback(id, message) {
-  $(id).textContent = message;
+  const element = $(id);
+  if (element) element.textContent = message;
+}
+
+function setRequired(ids, required) {
+  ids.forEach(id => {
+    const element = $(id);
+    if (element) element.required = required;
+  });
 }
 
 async function initializeSession() {
-  await request("/api/session");
+  return request("/api/session");
 }
+
+/* BANK LIST */
 
 async function loadBanks() {
   const select = $("bankSelect");
+  if (!select) return;
 
   try {
     const data = await request("/api/banks");
+
+    if (!Array.isArray(data.banks) || !data.banks.length) {
+      throw new Error("No banks are currently available.");
+    }
 
     select.innerHTML = '<option value="">Select your bank</option>';
 
@@ -54,41 +69,64 @@ async function loadBanks() {
       select.appendChild(option);
     });
   } catch (error) {
-    select.innerHTML = '<option value="">Bank list unavailable - try again</option>';
+    select.innerHTML =
+      '<option value="">Bank list unavailable - try again</option>';
     feedback("payoutFeedback", error.message);
   }
 }
 
+/* QUIZ SKIP PAYMENT */
+
 function updateDepositMethod() {
   const method = $("depositMethod").value;
+
   $("wemaDetails").hidden = method !== "wema_bank";
   $("paypalDetails").hidden = method !== "paypal";
 }
 
-function updatePayoutCountry() {
-  const nigeria = $("country").value === "Nigeria";
+/* PAYOUT DESTINATION */
 
-  $("bankFields").hidden = !nigeria;
-  $("paypalFields").hidden = nigeria;
+function updatePayoutMethod() {
+  const method = $("payoutMethod").value;
 
-  $("bankSelect").required = nigeria;
-  $("accountHolder").required = nigeria;
-  $("accountNumber").required = nigeria;
-  $("paypalEmail").required = !nigeria;
+  $("bankFields").hidden = method !== "bank_transfer";
+  $("paypalFields").hidden = method !== "paypal";
+  $("cryptoFields").hidden = method !== "crypto";
+  $("otherFields").hidden = method !== "other";
+
+  setRequired(
+    ["bankSelect", "accountHolder", "accountNumber"],
+    method === "bank_transfer"
+  );
+
+  setRequired(
+    ["paypalEmail"],
+    method === "paypal"
+  );
+
+  setRequired(
+    ["bitcoinAddress"],
+    method === "crypto"
+  );
+
+  setRequired(
+    ["otherDestination", "otherDetails"],
+    method === "other"
+  );
 }
 
-$("depositMethod").addEventListener("change", updateDepositMethod);
-$("country").addEventListener("change", updatePayoutCountry);
+/* COPY PAYMENT DETAILS */
 
 document.querySelectorAll("[data-copy]").forEach(button => {
   button.addEventListener("click", async () => {
+    const originalText = button.textContent;
+
     try {
       await navigator.clipboard.writeText(button.dataset.copy);
       button.textContent = "Copied";
+
       setTimeout(() => {
-        button.textContent = button.dataset.copy === "0440877006"
-          ? "Copy account number"
-          : "Copy PayPal email";
+        button.textContent = originalText;
       }, 1500);
     } catch {
       alert("Copy is unavailable. Please copy the displayed details manually.");
@@ -96,8 +134,18 @@ document.querySelectorAll("[data-copy]").forEach(button => {
   });
 });
 
+/* DEPOSIT SUBMISSION */
+
+$("depositMethod").addEventListener("change", updateDepositMethod);
+
 $("depositForm").addEventListener("submit", async event => {
   event.preventDefault();
+
+  const submitButton = $("depositForm").querySelector(
+    'button[type="submit"]'
+  );
+
+  submitButton.disabled = true;
   feedback("depositFeedback", "Submitting payment reference...");
 
   try {
@@ -111,38 +159,63 @@ $("depositForm").addEventListener("submit", async event => {
       })
     });
 
-    feedback("depositFeedback", data.message);
+    feedback("depositFeedback", data.message || "Payment submitted.");
+
     $("depositForm").reset();
     updateDepositMethod();
+
     await loadHistory();
   } catch (error) {
     feedback("depositFeedback", error.message);
+  } finally {
+    submitButton.disabled = false;
   }
 });
 
+/* PAYOUT SUBMISSION */
+
+$("payoutMethod").addEventListener("change", updatePayoutMethod);
+
 $("payoutForm").addEventListener("submit", async event => {
   event.preventDefault();
+
+  const submitButton = $("payoutForm").querySelector(
+    'button[type="submit"]'
+  );
+
+  submitButton.disabled = true;
   feedback("payoutFeedback", "Submitting your payout request...");
 
-  const country = $("country").value;
-  const nigeria = country === "Nigeria";
-  const selectedBank = $("bankSelect").selectedOptions[0];
+  const method = $("payoutMethod").value;
 
   const payload = {
     fullName: $("fullName").value.trim(),
     email: $("email").value.trim(),
     whatsapp: $("whatsapp").value.trim(),
-    country,
-    payoutMethod: nigeria ? "bank_transfer" : "paypal"
+    payoutMethod: method
   };
 
-  if (nigeria) {
+  if (method === "bank_transfer") {
+    const selectedBank = $("bankSelect").selectedOptions[0];
+
     payload.bankCode = $("bankSelect").value;
     payload.bankName = selectedBank?.dataset.name || "";
     payload.accountHolder = $("accountHolder").value.trim();
     payload.accountNumber = $("accountNumber").value.trim();
-  } else {
+  }
+
+  if (method === "paypal") {
     payload.paypalEmail = $("paypalEmail").value.trim();
+  }
+
+  if (method === "crypto") {
+    payload.bitcoinAddress = $("bitcoinAddress").value.trim();
+    payload.cryptoNetwork = $("cryptoNetwork").value;
+  }
+
+  if (method === "other") {
+    payload.otherDestination = $("otherDestination").value.trim();
+    payload.otherDetails = $("otherDetails").value.trim();
   }
 
   try {
@@ -151,18 +224,25 @@ $("payoutForm").addEventListener("submit", async event => {
       body: JSON.stringify(payload)
     });
 
+    const requestId = data.payout?.id || data.claimId || "";
+
     feedback(
       "payoutFeedback",
-      `${data.message} Request ID: ${data.payout.id}`
+      `${data.message || "Payout request submitted."} Request ID: ${requestId}`
     );
 
     $("payoutForm").reset();
-    updatePayoutCountry();
+    updatePayoutMethod();
+
     await loadHistory();
   } catch (error) {
     feedback("payoutFeedback", error.message);
+  } finally {
+    submitButton.disabled = false;
   }
 });
+
+/* HISTORY DISPLAY */
 
 function historyCard(title, item, extra = "") {
   return `
@@ -170,7 +250,11 @@ function historyCard(title, item, extra = "") {
       <h3>${safe(title)}</h3>
       <p>Amount: ${safe(item.currency)} ${safe(item.amount)}</p>
       <p class="status">Status: ${safe(item.status)}</p>
-      <p>Submitted: ${safe(new Date(item.created_at).toLocaleString())}</p>
+      <p>Submitted: ${safe(
+        item.created_at
+          ? new Date(item.created_at).toLocaleString()
+          : "Not available"
+      )}</p>
       ${item.admin_notes
         ? `<p>Admin note: ${safe(item.admin_notes)}</p>`
         : ""}
@@ -184,56 +268,69 @@ async function loadHistory() {
     const data = await request("/api/account/status");
     const items = [];
 
-    data.deposits.forEach(item => {
-      items.push(historyCard(
-        `Deposit - ${item.payment_method}`,
-        item
-      ));
+    (data.deposits || []).forEach(item => {
+      items.push(
+        historyCard(`Deposit - ${item.payment_method}`, item)
+      );
     });
 
-    data.payouts.forEach(item => {
+    (data.payouts || []).forEach(item => {
       const reference = item.transfer_reference
         ? `<p>Transfer reference: ${safe(item.transfer_reference)}</p>`
         : "";
 
-      items.push(historyCard(
-        `Payout - ${item.payout_method}`,
-        item,
-        reference
-      ));
+      items.push(
+        historyCard(`Payout - ${item.payout_method}`, item, reference)
+      );
     });
 
     $("history").innerHTML = items.length
       ? items.join("")
       : '<p class="muted">You have no payment requests yet.</p>';
 
-    $("userMessages").innerHTML = data.messages.length
-      ? data.messages.map(message => `
+    const messages = data.messages || [];
+
+    $("userMessages").innerHTML = messages.length
+      ? messages.map(message => `
           <article class="history-item">
             <h3>${safe(message.subject)}</h3>
             <p>${safe(message.message)}</p>
             <p class="status">${safe(message.status)}</p>
-            <p>${safe(new Date(message.created_at).toLocaleString())}</p>
+            <p>${safe(
+              new Date(message.created_at).toLocaleString()
+            )}</p>
           </article>
         `).join("")
       : '<p class="muted">No administrator messages yet.</p>';
+
   } catch (error) {
     $("history").textContent = error.message;
   }
 }
 
+/* REFRESH */
+
 $("refreshStatus").addEventListener("click", loadHistory);
+
+/* PAGE INITIALIZATION */
 
 async function start() {
   updateDepositMethod();
-  updatePayoutCountry();
+  updatePayoutMethod();
 
   try {
     await initializeSession();
-    await Promise.all([loadBanks(), loadHistory()]);
+
+    await Promise.all([
+      loadBanks(),
+      loadHistory()
+    ]);
   } catch (error) {
     feedback("payoutFeedback", error.message);
-    feedback("depositFeedback", "Could not initialize your session. Refresh the page.");
+    feedback(
+      "depositFeedback",
+      "Could not initialize your session. Refresh the page."
+    );
   }
 }
 
