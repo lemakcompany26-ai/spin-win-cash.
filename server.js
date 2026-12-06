@@ -4,9 +4,7 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-import {
-  serverError
-} from "./api/_lib/http.js";
+import { serverError } from "./api/_lib/http.js";
 
 import sessionHandler from "./api/session.js";
 import banksHandler from "./api/banks.js";
@@ -28,6 +26,7 @@ import adminDepositsHandler from "./api/admin/deposits.js";
 import adminDepositReviewHandler from "./api/admin/deposit-review.js";
 import adminPayoutsHandler from "./api/admin/payouts.js";
 import adminPayoutUpdateHandler from "./api/admin/payout-update.js";
+import adminReceiptViewHandler from "./api/admin/receipt-view.js";
 
 const app = express();
 
@@ -128,14 +127,23 @@ registerRoute("/api/admin/dashboard", ["GET"], adminDashboardHandler);
 
 // Admin deposit management
 registerRoute("/api/admin/deposits", ["GET"], adminDepositsHandler);
+
 registerRoute(
   "/api/admin/deposit-review",
   ["POST"],
   adminDepositReviewHandler
 );
 
+// Secure admin receipt viewing
+registerRoute(
+  "/api/admin/receipt-view",
+  ["GET"],
+  adminReceiptViewHandler
+);
+
 // Admin payout management
 registerRoute("/api/admin/payouts", ["GET"], adminPayoutsHandler);
+
 registerRoute(
   "/api/admin/payout-update",
   ["POST"],
