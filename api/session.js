@@ -1,3 +1,4 @@
+
 import {
   setJson,
   methodNotAllowed,
@@ -22,6 +23,7 @@ export default async function handler(req, res) {
       }
     });
   } catch (error) {
+    console.error("SESSION API ERROR:", error);
     return serverError(res, error);
   }
 }
